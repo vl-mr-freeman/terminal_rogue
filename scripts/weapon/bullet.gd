@@ -19,14 +19,14 @@ func _physics_process(delta) -> void:
 	var movement = _direction * _speed * delta
 	position += movement
 
-	_distance_traveled += movement.length()	
+	_distance_traveled += movement.length()
 	if _distance_traveled >= _max_distance:
 		_on_damage(null)
 
 func _on_damage(damaged: Node2D) -> void:
 	if damaged:
-		if damaged.has_method("take_damage"):
-			damaged.take_damage(damage)
+		if damaged.has_method("damage"):
+			damaged.damage(damage)
 	queue_free()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

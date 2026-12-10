@@ -9,7 +9,8 @@ class_name PlayerController extends Node2D
 @onready var weapon_detector: ActorDetector = $"Weapon Detector"
 @onready var sprite: AnimatedSprite2D = $"AnimatedSprite2D"
 @onready var camera: Camera2D = $"Camera2D"
-@onready var effector: ActorEffector = $"ActorEffector"
+@onready var effector_health: ActorEffector = $"ActorEffector (Health)"
+@onready var effector_protection: ActorEffector = $"ActorEffector (Protection)"
 @onready var camera_shake: ActorShake = $"ActorShake"
 @onready var ability: ActorAbility = $"ActorAbility"
 @onready var audio_stream_heal: AudioStreamPlayer2D = $"AudioStreamPlayer2D (Heal)"
@@ -31,13 +32,13 @@ func _setup_aimer_target_position() -> void:
 func _setup_animator_state() -> void:
 	animator.movement_blend_position = movement._direction
 
-func _input(event: InputEvent) -> void:	
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("equip"):
 		var nearest_target = weapon_detector.get_nearest_target()
 		if nearest_target:
 			equipment.pickup_weapon(nearest_target.get_parent())
 		else:
-			equipment.switch_to_next_weapon()	
+			equipment.switch_to_next_weapon()
 
 	if Input.is_action_pressed("ability"):
 		var activate := ability.activate()
@@ -50,34 +51,27 @@ func _process(_delta: float) -> void:
 	_setup_aimer_target_position()
 	_setup_animator_state()
 	
-	for target in aim_detector.get_targets():
-		if target == aim_detector.get_nearest_target():
-			if target.get_parent().has_method("set_detected"):
-				target.get_parent().set_detected(true)
-		else:
-			if target.get_parent().has_method("set_detected"):
-				target.get_parent().set_detected(false)
-	
 	var current_weapons = equipment.get_current_weapons()
 	if Input.is_action_pressed("shoot") && !current_weapons.is_empty():
 		for current_weapon in current_weapons:
 			var bullets_count = current_weapon.shoot()
 			Input.vibrate_handheld(
-				current_weapon.fire_rate * 100 * SaveLoad._save_data._vibration, 
+				current_weapon.fire_rate * 100 * SaveLoad._save_data._vibration,
 				clamp(current_weapon.fire_rate * bullets_count, 0.1, 1.0) * SaveLoad._save_data._vibration
 			)
 
 func heal(heal: float) -> void:
 	audio_stream_heal.pitch_scale = randf_range(0.75, 1.25)
 	audio_stream_heal.play()
-	health.boost_heal(heal)
+	health.heal(heal)
 
 func _on_actor_health_after_take_damage(damage: float) -> void:
 	if !audio_stream_bling.playing:
 		audio_stream_bling.pitch_scale = randf_range(0.75, 1.25)
 		audio_stream_bling.play()
-	Input.vibrate_handheld(damage * 100 * SaveLoad._save_data._vibration, (damage / 2) * SaveLoad._save_data._vibration)
-	effector.blink_thickness()
+	Input.vibrate_handheld(damage * 100.0 * SaveLoad._save_data._vibration, (damage / 2) * SaveLoad._save_data._vibration)
+	effector_health.glitch(health._health_current / health._health_max)
+	effector_protection.glitch(health._protection_current / health._protection_max)
 	camera_shake.shake(damage / 2)
 
 	if health.is_dead():

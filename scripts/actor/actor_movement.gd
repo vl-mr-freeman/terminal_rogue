@@ -11,6 +11,6 @@ func _setup_velocity(delta: float) -> void:
 	var rate = acceleration if _direction != Vector2.ZERO else deceleration
 	character_body.velocity = character_body.velocity.lerp(_direction * speed, rate *  delta)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(delta: float) -> void:	
 	_setup_velocity(delta)
 	character_body.move_and_slide()

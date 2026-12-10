@@ -4,8 +4,8 @@ class_name GameMenu extends Control
 
 @export var director: Director
 
-@onready var _health_bar: TextureProgressBar = $"CanvasLayer/TextureProgressBar (Health)"
-@onready var _protection_bar: TextureProgressBar = $"CanvasLayer/TextureProgressBar (Protection)"
+@onready var _health_bar: Bar = $"CanvasLayer/Bar (Health)"
+@onready var _protection_bar: Bar = $"CanvasLayer/Bar (Protection)"
 @onready var _skill_bar: TextureProgressBar = $"CanvasLayer/TextureProgressBar (Skill)"
 @onready var _skill_button: TouchScreenButton = $"CanvasLayer/TouchScreenButton (Skill)"
 @onready var _segment_count: Label = $"CanvasLayer/Label (SegmentCount)"
@@ -17,11 +17,11 @@ func set_visibility(visible: bool) -> void:
 	_canvas_layer.visible = visible
 
 func _process(delta: float) -> void:
-	_health_bar.max_value = director._player_controller.health._health_max
-	_protection_bar.max_value = director._player_controller.health._protection_max
-	
-	_health_bar.value = director._player_controller.health._health_current
-	_protection_bar.value = director._player_controller.health._protection_current
+	_health_bar.set_max_value(director._player_controller.health._health_max)
+	_health_bar.set_current_value(director._player_controller.health._health_current)
+
+	_protection_bar.set_max_value(director._player_controller.health._protection_max)
+	_protection_bar.set_current_value(director._player_controller.health._protection_current)
 	
 	_segment_count.text = str("Segment ", director._room_count)
 	

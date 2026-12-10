@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://d4g5y1mxufcyy"]
+[gd_scene format=3 uid="uid://d4g5y1mxufcyy"]
 
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_bfexm"]
 [ext_resource type="PackedScene" uid="uid://dljpl56tgwq5y" path="res://scenes/weapon/bullet/heavy_bullet.tscn" id="2_bfexm"]
@@ -9,7 +9,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
 resource_local_to_scene = true
 shader = ExtResource("3_n5kxd")
-shader_parameter/outline_color = Color(1, 0.52, 0.52, 1)
+shader_parameter/outline_color = Color(1, 1, 1, 1)
 shader_parameter/blink_color = Color(0, 0, 0, 1)
 shader_parameter/blink_intensity = 0.0
 shader_parameter/outline_thickness = 1.0
@@ -17,30 +17,30 @@ shader_parameter/outline_thickness = 1.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lanok"]
 size = Vector2(32, 11.5)
 
-[node name="Weapon (snipe)" type="Node2D" groups=["Weapon"]]
+[node name="Weapon (snipe)" type="Node2D" unique_id=367511607 groups=["Weapon"]]
 script = ExtResource("1_bfexm")
 fire_rate = 0.8
 ammo = 5
 bullet_scene = ExtResource("2_bfexm")
 scene_path = "res://scenes/weapon/snipe.tscn"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1903490310]
 material = SubResource("ShaderMaterial_ly1a2")
 texture = ExtResource("4_bfexm")
 
-[node name="Area2D (Pickup)" type="Area2D" parent="."]
+[node name="Area2D (Pickup)" type="Area2D" parent="." unique_id=1354053318]
 visible = false
 collision_layer = 8
 collision_mask = 0
 monitoring = false
 
-[node name="CollisionShape2D (Pickup)" type="CollisionShape2D" parent="Area2D (Pickup)"]
+[node name="CollisionShape2D (Pickup)" type="CollisionShape2D" parent="Area2D (Pickup)" unique_id=57233363]
 shape = SubResource("RectangleShape2D_lanok")
 
-[node name="Marker2D (Muzzle)" type="Marker2D" parent="."]
+[node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1604581086]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(28, -2)
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=308815522]
 stream = ExtResource("5_efcqr")

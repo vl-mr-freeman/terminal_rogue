@@ -7,7 +7,7 @@ class_name Director extends Node2D
 @onready var _pause_menu: PauseMenu = $"PauseMenu"
 @onready var _settings_menu: SettingsMenu = $"SettingsMenu"
 @onready var _quit_menu: QuitMenu = $"QuitMenu"
-@onready var _environment_audio: AudioStreamPlayer2D = $"AudioStreamPlayer2D"
+#@onready var _environment_audio: AudioStreamPlayer2D = $"AudioStreamPlayer2D"
 
 @onready var _player_scene: PackedScene = preload("res://scenes/actor/player/player.tscn")
 
@@ -24,8 +24,8 @@ var _is_wave_active := false
 
 var _triggers: Array[Area2D] = []
 
-var _spawned_count_range := Vector2i(6,9)
-var _spawned_count_in_wave_range := Vector2i(1,3)
+var _spawned_count_range := Vector2i(6, 9)
+var _spawned_count_in_wave_range := Vector2i(1, 3)
 var _spawned_count := 0
 var _wave_count_range := Vector2i(1, 3)
 var _wave_count := 0
@@ -95,7 +95,7 @@ func add_room_trigger(room: Rect2i):
 	var collision = CollisionPolygon2D.new()
 	trigger.z_index = 1
 
-	collision.polygon =  [
+	collision.polygon = [
 		room.position,
 		room.position + Vector2i(room.size.x, 0),
 		room.position + room.size,
@@ -141,7 +141,7 @@ func _process(delta: float) -> void:
 		var new_room = _tilemap_generator.generate_next_room()
 		add_room_trigger(new_room)
 		
-		_player_controller.health.boost_protection()
+		_player_controller.health.restore_protection()
 		
 		var previous_trigger = _triggers.front()
 		if previous_trigger:

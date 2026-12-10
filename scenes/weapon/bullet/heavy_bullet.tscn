@@ -1,25 +1,25 @@
-[gd_scene load_steps=4 format=3 uid="uid://dljpl56tgwq5y"]
+[gd_scene format=3 uid="uid://dljpl56tgwq5y"]
 
 [ext_resource type="Script" uid="uid://bu1i5wfbku855" path="res://scripts/weapon/bullet.gd" id="1_d0dyf"]
-[ext_resource type="Texture2D" uid="uid://bsuiml0fmriqe" path="res://assets/weapon/bullet/bullet.png" id="2_pxdo1"]
+[ext_resource type="Texture2D" uid="uid://3gdi82sjhdwo" path="res://assets/weapon/bullet/bullet_heavy.png" id="2_1y1br"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hxwj"]
 size = Vector2(6, 5)
 
-[node name="Bullet" type="Node2D"]
+[node name="Bullet" type="Node2D" unique_id=801324660]
 y_sort_enabled = true
 script = ExtResource("1_d0dyf")
 damage = 25
 speed_range = Vector2(600, 800)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_pxdo1")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=663731971]
+texture = ExtResource("2_1y1br")
 
-[node name="Area2D (Collider)" type="Area2D" parent="."]
+[node name="Area2D (Collider)" type="Area2D" parent="." unique_id=1933163741]
 collision_layer = 16
 collision_mask = 5
 
-[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)"]
+[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)" unique_id=1784602203]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_4hxwj")
 

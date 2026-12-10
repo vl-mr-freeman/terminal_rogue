@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://dujdionyb80hf"
+path="res://.godot/imported/enemy_triangle.aseprite-ff1ea3a1a9908e29364d55566787c28e.res"
+
+[deps]
+
+source_file="res://assets/actor/enemy/aseprite/enemy_triangle.aseprite"
+dest_files=["res://.godot/imported/enemy_triangle.aseprite-ff1ea3a1a9908e29364d55566787c28e.res"]
+
+[params]
+

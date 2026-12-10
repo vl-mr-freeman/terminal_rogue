@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://jv5xvdpohawp"
+path="res://.godot/imported/abilities.aseprite-03cb08a9f31ad8cd144487811275abb9.res"
+
+[deps]
+
+source_file="res://assets/abilities.aseprite"
+dest_files=["res://.godot/imported/abilities.aseprite-03cb08a9f31ad8cd144487811275abb9.res"]
+
+[params]
+

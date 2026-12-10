@@ -4,12 +4,12 @@ class_name Grenade extends Bullet
 
 func _on_damage(_damaged: Node2D) -> void:
 	for damaged in expolision_area.get_overlapping_areas():
-		if damaged.has_method("take_damage"):
-			damaged.take_damage(damage)
+		if damaged.has_method("damage"):
+			damaged.damage(damage)
 			
 	for damaged in expolision_area.get_overlapping_bodies():
-		if damaged.has_method("take_damage"):
-			damaged.take_damage(damage)
+		if damaged.has_method("damage"):
+			damaged.damage(damage)
 
 	queue_free()
 

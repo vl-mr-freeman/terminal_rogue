@@ -1,0 +1,56 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://34p15uib3gbx"]
+
+[ext_resource type="Shader" uid="uid://b0a0cd0soggpc" path="res://shaders/rain_glitch_tileset.gdshader" id="1_yekbv"]
+
+[sub_resource type="Image" id="Image_yekbv"]
+data = {
+"data": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"format": "Red8",
+"height": 17,
+"mipmaps": false,
+"width": 19
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_pogpv"]
+image = SubResource("Image_yekbv")
+
+[resource]
+shader = ExtResource("1_yekbv")
+shader_parameter/tile_w = 46.0
+shader_parameter/tile_h = 24.0
+shader_parameter/cell_h = 54.0
+shader_parameter/edge_heights = PackedFloat32Array(24, 0, 16, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/pixel_size = 1.0
+shader_parameter/density = 0.50000002375
+shader_parameter/speed_min = 4.0
+shader_parameter/speed_max = 16.0
+shader_parameter/trail_min = 16.0
+shader_parameter/trail_max = 32.0
+shader_parameter/sparkle = 0.6
+shader_parameter/flicker_speed = 6.0
+shader_parameter/rain_levels = 4.0
+shader_parameter/head_color = Color(1, 1, 1, 1)
+shader_parameter/trail_color = Color(0.4, 0.76862746, 0.4, 1)
+shader_parameter/dim_color = Color(0.19607843, 0.39215687, 0.19607843, 1)
+shader_parameter/line_threshold = 0.5
+shader_parameter/line_boost = 0.8
+shader_parameter/fill_rain = 0.125
+shader_parameter/grid_mask = SubResource("ImageTexture_pogpv")
+shader_parameter/mask_size = Vector2i(19, 17)
+shader_parameter/mask_origin = Vector2i(-29, -14)
+shader_parameter/grid_origin = Vector2(23, 12)
+shader_parameter/cell_u = Vector2(23, 12)
+shader_parameter/cell_v = Vector2(-23, 12)
+shader_parameter/ground_shift = Vector2(0, 0)
+shader_parameter/glitch_enabled = true
+shader_parameter/glitch_edge = 0.6500000292450601
+shader_parameter/glitch_curve = 1.0
+shader_parameter/glitch_intensity = 0.250000011875
+shader_parameter/glitch_lower_neighbors = false
+shader_parameter/glitch_fps = 15.000000665
+shader_parameter/glitch_block = 1.0
+shader_parameter/tear_height = 3.0
+shader_parameter/tear_max = 6.0
+shader_parameter/tear_amount = 0.7
+shader_parameter/glitch_noise = 0.250000011875
+shader_parameter/debug_mode = 0

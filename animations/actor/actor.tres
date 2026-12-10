@@ -1,4 +1,4 @@
-[gd_resource type="AnimationNodeStateMachine" load_steps=19 format=3 uid="uid://bd2d2emvvqapf"]
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://bd2d2emvvqapf"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_da3jf"]
 animation = &"idle_front"
@@ -16,17 +16,22 @@ animation = &"idle_front"
 animation = &"idle_front"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_dk6wj"]
+blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_da3jf")
 blend_point_0/pos = Vector2(0, 0)
+blend_point_0/name = &"0"
 blend_point_1/node = SubResource("AnimationNodeAnimation_385dm")
 blend_point_1/pos = Vector2(-1, 0)
+blend_point_1/name = &"1"
 blend_point_2/node = SubResource("AnimationNodeAnimation_fruo1")
 blend_point_2/pos = Vector2(0, 1)
+blend_point_2/name = &"2"
 blend_point_3/node = SubResource("AnimationNodeAnimation_rwg1c")
 blend_point_3/pos = Vector2(1, 0)
+blend_point_3/name = &"3"
 blend_point_4/node = SubResource("AnimationNodeAnimation_45651")
 blend_point_4/pos = Vector2(0, -1)
-blend_mode = 1
+blend_point_4/name = &"4"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ct7pk"]
 animation = &"walk_left"
@@ -53,23 +58,31 @@ animation = &"walk_top_right"
 animation = &"walk_top_left"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_u5v5w"]
+blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_ct7pk")
 blend_point_0/pos = Vector2(-1, 0)
+blend_point_0/name = &"0"
 blend_point_1/node = SubResource("AnimationNodeAnimation_g3dy0")
 blend_point_1/pos = Vector2(1, 0)
+blend_point_1/name = &"1"
 blend_point_2/node = SubResource("AnimationNodeAnimation_ab35v")
 blend_point_2/pos = Vector2(0, 1)
+blend_point_2/name = &"2"
 blend_point_3/node = SubResource("AnimationNodeAnimation_61tam")
 blend_point_3/pos = Vector2(0, -1)
+blend_point_3/name = &"3"
 blend_point_4/node = SubResource("AnimationNodeAnimation_3d01t")
 blend_point_4/pos = Vector2(-1, 1)
+blend_point_4/name = &"4"
 blend_point_5/node = SubResource("AnimationNodeAnimation_8heeg")
 blend_point_5/pos = Vector2(1, 1)
+blend_point_5/name = &"5"
 blend_point_6/node = SubResource("AnimationNodeAnimation_vtuy4")
 blend_point_6/pos = Vector2(1, -1)
+blend_point_6/name = &"6"
 blend_point_7/node = SubResource("AnimationNodeAnimation_r5x7r")
 blend_point_7/pos = Vector2(-1, -1)
-blend_mode = 1
+blend_point_7/name = &"7"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_stx4r"]
 advance_mode = 2

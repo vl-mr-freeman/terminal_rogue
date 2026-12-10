@@ -1,15 +1,23 @@
-[gd_scene load_steps=7 format=3 uid="uid://crq8j7te7os34"]
+[gd_scene format=3 uid="uid://crq8j7te7os34"]
 
 [ext_resource type="Texture2D" uid="uid://hfp8txl4ij6x" path="res://assets/weapon/rifle.png" id="1_r7d84"]
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="2_a708l"]
 [ext_resource type="PackedScene" uid="uid://86gukhbcc4xq" path="res://scenes/weapon/bullet/medium_bullet.tscn" id="2_r7d84"]
-[ext_resource type="Material" uid="uid://cv0xevsh8dnfu" path="res://shaders/purple.tres" id="3_r7d84"]
+[ext_resource type="Shader" uid="uid://s57jlne0bimo" path="res://shaders/outline_blink.tres" id="3_a708l"]
 [ext_resource type="AudioStream" uid="uid://dsgiky8wdd56t" path="res://audio/SFX_Gunshots/Retro Gun Multishots 6 Delay9 03.mp3" id="5_a708l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
+resource_local_to_scene = true
+shader = ExtResource("3_a708l")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/blink_color = Color(0, 0, 0, 1)
+shader_parameter/blink_intensity = 0.0
+shader_parameter/outline_thickness = 1.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lanok"]
 size = Vector2(32, 11.5)
 
-[node name="Weapon (Rifle)" type="Node2D" groups=["Weapon"]]
+[node name="Weapon (Rifle)" type="Node2D" unique_id=2108420852 groups=["Weapon"]]
 script = ExtResource("2_a708l")
 fire_rate = 0.13
 ammo = 20
@@ -18,21 +26,21 @@ spread = 3.0
 bullet_scene = ExtResource("2_r7d84")
 scene_path = "res://scenes/weapon/rifle.tscn"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-material = ExtResource("3_r7d84")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=905588961]
+material = SubResource("ShaderMaterial_ly1a2")
 texture = ExtResource("1_r7d84")
 
-[node name="Area2D (Pickup)" type="Area2D" parent="."]
+[node name="Area2D (Pickup)" type="Area2D" parent="." unique_id=1925677942]
 visible = false
 collision_layer = 8
 collision_mask = 0
 monitoring = false
 
-[node name="CollisionShape2D (Pickup)" type="CollisionShape2D" parent="Area2D (Pickup)"]
+[node name="CollisionShape2D (Pickup)" type="CollisionShape2D" parent="Area2D (Pickup)" unique_id=9461691]
 shape = SubResource("RectangleShape2D_lanok")
 
-[node name="Marker2D (Muzzle)" type="Marker2D" parent="."]
+[node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1410702243]
 position = Vector2(28, -1)
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=233770128]
 stream = ExtResource("5_a708l")

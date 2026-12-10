@@ -10,11 +10,8 @@ class_name EnemyController extends Node2D
 @onready var weapon_detector: ActorDetector = $"Weapon Detector"
 @onready var effector: ActorEffector = $"ActorEffector"
 
-func set_detected(detected: bool) -> void:
-	effector.outline_thickness(1.0 if detected else 0.0)
-
 func _setup_movement_direction() -> void:
-	if !navigation.is_navigation_finished(): 
+	if !navigation.is_navigation_finished():
 		movement._direction = global_position.direction_to(navigation.get_next_path_position())
 	else:
 		movement._direction = Vector2.ZERO
@@ -44,7 +41,7 @@ func _process(_delta: float) -> void:
 			current_weapon.shoot()
 
 func _on_actor_health_after_take_damage(damage: float) -> void:
-	effector.blink_thickness()
+	effector.glitch(health._health_current / health._health_max)
 	
 	if health.is_dead():
 		if equipment._weapons.size() > 0:

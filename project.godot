@@ -8,11 +8,15 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Terminal Rogue"
 run/main_scene="uid://bdf8lrfvpdl88"
-config/features=PackedStringArray("4.4", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://di7blt54xgw4"
 
 [audio]
@@ -32,9 +36,23 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"
 
+[dotnet]
+
+project/assembly_name="Terminal Rogue"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/AS2P/plugin.cfg", "res://addons/AsepriteWizard/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://animations/": "red",
+"res://assets/": "blue",
+"res://audio/": "purple",
+"res://scenes/": "orange",
+"res://scripts/": "yellow"
+}
 
 [global_group]
 

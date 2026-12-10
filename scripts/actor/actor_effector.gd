@@ -1,33 +1,63 @@
-class_name ActorEffector extends Node2D
+class_name ActorEffector
+extends Node2D
 
 @export var effectable: Node2D
+@export var min_glitch_intensity: float = 0.0
+@export var max_glitch_intensity: float = 0.5
+@export var peak_glitch_intensity: float = 1.0
 
-var _color_a: Color
-var _color_b: Color
-var _max: float
+@export var rise_time: float = 0.1
 
-func blink_thickness(intensity: float = 1.0, duration: float = 1.0) -> void:
-	get_tree().create_tween().tween_method(_set_shader_blink_intensity, intensity, 0.0, duration)
+var _mat: ShaderMaterial
+var _current := 0.0
+var _last_ratio := 1.0
+var _tween: Tween
 
-func blink_color(color: Color = Color.WHITE, duration: float = 1.0) -> void:
-	get_tree().create_tween().tween_method(_set_shader_blink_color, color, 0.0, duration)
 
-func outline_thickness(thickness: float = 1.0, duration: float = 0.5) -> void:
-	get_tree().create_tween().tween_method(_set_shader_outline_thickness, thickness, 0.0, duration)
+func _ready() -> void:
+	_mat = (effectable.material as ShaderMaterial).duplicate()
+	effectable.material = _mat
+	_set_shader_glitch_intensity(min_glitch_intensity)
 
-func _set_shader_blink_intensity(intensity: float) -> void:
-	effectable.material.set_shader_parameter("blink_intensity", intensity)
+func glitch(health_ratio: float, duration: float = 1.0) -> void:
+	health_ratio = clampf(health_ratio, 0.0, 1.0)
+	var rest := _rest_intensity(health_ratio)
+	var damaged := health_ratio < _last_ratio
+	_last_ratio = health_ratio
 
-func _set_shader_blink_color(color: Color) -> void:
-	effectable.material.set_shader_parameter("blink_color", color)
+	_kill_tween()
+	_tween = create_tween()
+	if damaged:
+		var peak := maxf(peak_glitch_intensity, rest)
+		_tween.tween_method(_set_shader_glitch_intensity, _current, peak, rise_time) \
+			.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		_tween.tween_method(_set_shader_glitch_intensity, peak, rest, duration) \
+			.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	else:
+		_tween.tween_method(_set_shader_glitch_intensity, _current, rest, duration)
 
-func _set_shader_outline_color_lerp(current: float) -> void:
-	var ratio := current / _max
-	var target_color = _color_a.lerp(_color_b, 1.0 - ratio)
-	_set_shader_outline_color(target_color)
 
-func _set_shader_outline_color(color: Color) -> void:
-	effectable.material.set_shader_parameter("outline_color", color)
+func set_immediate(health_ratio: float) -> void:
+	health_ratio = clampf(health_ratio, 0.0, 1.0)
+	_last_ratio = health_ratio
+	_kill_tween()
+	_set_shader_glitch_intensity(_rest_intensity(health_ratio))
 
-func _set_shader_outline_thickness(thickness: float) -> void:
-	effectable.material.set_shader_parameter("outline_thickness", thickness)
+func _rest_intensity(health_ratio: float) -> float:
+	return lerpf(max_glitch_intensity, min_glitch_intensity, health_ratio)
+
+func _kill_tween() -> void:
+	if _tween and _tween.is_valid():
+		_tween.kill()
+
+func _set_shader_glitch_intensity(intensity: float) -> void:
+	_current = intensity
+	_mat.set_shader_parameter("glitch_intensity", intensity)
+
+
+func _on_actor_health_after_health_change(previous: float, current: float, max: float) -> void:
+	set_immediate(current / max)
+
+
+func _on_actor_health_after_protection_change(previous: float, current: float, max: float) -> void:
+	set_immediate(current / max)
