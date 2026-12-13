@@ -13,6 +13,7 @@ class_name Weapon extends Node2D
 @onready var pickup_area := $"Area2D (Pickup)"
 @onready var shot_stream := $"AudioStreamPlayer2D"
 @onready var animation := $"AnimationPlayer"
+@onready var shadow := $"Shadow"
 
 @onready var _shoot_timer := Timer.new()
 @onready var _reload_timer := Timer.new()
@@ -37,6 +38,7 @@ func _ready():
 func set_pickable(enabled: bool):
 	pickup_area.monitorable = enabled
 	animation.active = enabled
+	shadow.visible = enabled
 
 func is_pickable() -> bool:
 	return pickup_area.monitorable

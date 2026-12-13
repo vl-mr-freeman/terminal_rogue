@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://u35cx46ff4i2" path="res://scripts/utils/tilemap_spawner.gd" id="8_1a5x7"]
 [ext_resource type="Script" uid="uid://b84pd45cngo3c" path="res://scripts/tilemap_grid.gd" id="9_6sbh7"]
 [ext_resource type="PackedScene" uid="uid://bp0ocsulst6fr" path="res://scenes/actor/enemy/enemy_square.tscn" id="9_o34t1"]
+[ext_resource type="Script" uid="uid://bplavg053r1fa" path="res://scripts/utils/tile_variant.gd" id="9_t8485"]
 [ext_resource type="PackedScene" uid="uid://csk54rbc5onda" path="res://scenes/weapon/autogun.tscn" id="10_2w7b4"]
 [ext_resource type="Material" uid="uid://34p15uib3gbx" path="res://materials/rain_glitch_tileset.tres" id="10_5gv6d"]
 [ext_resource type="PackedScene" uid="uid://dmcd4dycgxtpx" path="res://scenes/actor/enemy/enemy_circle2.tscn" id="11_6sbh7"]
@@ -26,6 +27,56 @@
 [ext_resource type="PackedScene" uid="uid://d4g5y1mxufcyy" path="res://scenes/weapon/snipe.tscn" id="20_6bpv7"]
 [ext_resource type="PackedScene" uid="uid://coiy8uy76mu4x" path="res://scenes/weapon/uzi.tscn" id="21_gg1wd"]
 [ext_resource type="PackedScene" uid="uid://dk58vsa436rir" path="res://scenes/weapon/viper.tscn" id="22_82vwx"]
+
+[sub_resource type="Resource" id="Resource_snurj"]
+script = ExtResource("9_t8485")
+atlas_coords = Vector2i(0, 1)
+metadata/_custom_type_script = "uid://bplavg053r1fa"
+
+[sub_resource type="Resource" id="Resource_gg1wd"]
+script = ExtResource("9_t8485")
+directions = 12
+metadata/_custom_type_script = "uid://bplavg053r1fa"
+
+[sub_resource type="Resource" id="Resource_mtlon"]
+script = ExtResource("9_t8485")
+atlas_coords = Vector2i(2, 0)
+directions = 3
+metadata/_custom_type_script = "uid://bplavg053r1fa"
+
+[sub_resource type="Resource" id="Resource_t8485"]
+script = ExtResource("9_t8485")
+atlas_coords = Vector2i(1, 0)
+directions = 9
+metadata/_custom_type_script = "uid://bplavg053r1fa"
+
+[sub_resource type="Resource" id="Resource_6bpv7"]
+script = ExtResource("9_t8485")
+atlas_coords = Vector2i(3, 0)
+directions = 6
+metadata/_custom_type_script = "uid://bplavg053r1fa"
+
+[sub_resource type="Resource" id="Resource_82vwx"]
+script = ExtResource("9_t8485")
+atlas_coords = Vector2i(0, 5)
+directions = 5
+metadata/_custom_type_script = "uid://bplavg053r1fa"
+
+[sub_resource type="Resource" id="Resource_yl14x"]
+script = ExtResource("9_t8485")
+atlas_coords = Vector2i(1, 5)
+directions = 10
+metadata/_custom_type_script = "uid://bplavg053r1fa"
+
+[sub_resource type="Resource" id="Resource_dl7kl"]
+script = ExtResource("9_t8485")
+atlas_coords = Vector2i(0, 2)
+metadata/_custom_type_script = "uid://bplavg053r1fa"
+
+[sub_resource type="Resource" id="Resource_xg60w"]
+script = ExtResource("9_t8485")
+atlas_coords = Vector2i(0, 3)
+metadata/_custom_type_script = "uid://bplavg053r1fa"
 
 [node name="Matrix" type="Node2D" unique_id=2128737815]
 y_sort_enabled = true
@@ -47,24 +98,48 @@ director = NodePath("..")
 
 [node name="GameoverMenu" parent="." unique_id=1843846125 instance=ExtResource("7_snurj")]
 
-[node name="Tilemap Generator" type="Node2D" parent="." unique_id=1914956526 node_paths=PackedStringArray("layers")]
+[node name="Tilemap Generator" type="Node2D" parent="." unique_id=1914956526 node_paths=PackedStringArray("floor_layer", "wall_layer", "obstacle_layer")]
 self_modulate = Color(1, 1, 1, 0)
 y_sort_enabled = true
 script = ExtResource("5_6jjd3")
-tiles = Dictionary[String, Vector2i]({
-"floor": Vector2i(0, 1),
-"obstacle": Vector2i(0, 2),
-"wall": Vector2i(0, 0)
-})
-layers = {
-"floor": NodePath("Floor"),
-"obstacle": NodePath("Floor"),
-"wall": NodePath("Floor")
-}
+floor_layer = NodePath("Floor")
+wall_layer = NodePath("Wall")
+obstacle_layer = NodePath("Obstacle")
+floor_tiles = Array[ExtResource("9_t8485")]([SubResource("Resource_snurj")])
+wall_pillars = Array[ExtResource("9_t8485")]([SubResource("Resource_gg1wd"), SubResource("Resource_mtlon"), SubResource("Resource_t8485"), SubResource("Resource_6bpv7")])
+wall_segments = Array[ExtResource("9_t8485")]([SubResource("Resource_82vwx"), SubResource("Resource_yl14x")])
+obstacles_low = Array[ExtResource("9_t8485")]([SubResource("Resource_dl7kl")])
+obstacles_high = Array[ExtResource("9_t8485")]([SubResource("Resource_xg60w")])
+body_width_range = Vector2i(16, 24)
+body_height_range = Vector2i(16, 24)
+alcove_count_range = Vector2i(1, 4)
+alcove_length_range = Vector2i(4, 8)
+alcove_depth_range = Vector2i(4, 6)
+hole_count_range = Vector2i(1, 4)
+hole_size_range = Vector2i(4, 6)
+obstacle_count_range = Vector2i(4, 8)
+obstacle_shapes = Array[String](["I", "I3", "L", "U", "T", "plus", "Z"])
+high_obstacle_chance = 0.5
 
 [node name="Floor" type="TileMapLayer" parent="Tilemap Generator" unique_id=1783689183]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAD4//b/AAABAAUAAAD4//f/AAABAAUAAAD5//j/AAABAAUAAAD5//n/AAABAAUAAAD6//n/AAAAAAUAAAD7//j/AAAAAAAAAAD7//f/AAAAAAEAAAD8//b/AAAAAAEAAAD7//X/AAAAAAEAAAD8//T/AAAAAAEAAAD8//P/AAAAAAEAAAD9//L/AAABAAUAAAD8//L/AAAAAAEAAAD7//P/AAAAAAEAAAD7//T/AAAAAAEAAAD4//X/AAAAAAEAAAD4//T/AAAAAAUAAAD4//P/AAAAAAUAAAD5//L/AAAAAAUAAAD5//H/AAAAAAUAAAD6//D/AAAAAAUAAAD6/+//AAAAAAUAAAD7/+//AAABAAUAAAD8//D/AAABAAUAAAD8//H/AAABAAUAAAD9//T/AAAAAAUAAAD8//X/AAABAAAAAQD5//b/AAAAAAEAAAD6//T/AAAAAAEAAAD6//L/AAAAAAEAAAD5//P/AAAAAAEAAAD5//T/AAAAAAEAAAD7//D/AAAAAAEAAAD7//H/AAAAAAEAAAD6//H/AAAAAAEAAAD7/+7/AAAAAAAAAAD6//r/AAACAAAAAAD3//X/AAABAAAAAQD9//P/AAABAAAAAAD6//b/AAAAAAEAAAD6//f/AAAAAAEAAAD6//j/AAAAAAEAAAD7//b/AAAAAAEAAAD6//X/AAAAAAEAAAD5//X/AAAAAAEAAAD5//f/AAAAAAEAAAD7//n/AAABAAUAAAD8//r/AAABAAUAAAD8//v/AAABAAUAAAD9//z/AAABAAUAAAD9//b/AAABAAUAAAD9//f/AAABAAUAAAD+//j/AAABAAUAAAD+//n/AAABAAUAAAD9//3/AAABAAAAAAD8//f/AAAAAAEAAAD9//j/AAAAAAEAAAD9//n/AAAAAAEAAAD+//r/AAAAAAEAAAD8//j/AAAAAAEAAAD8//n/AAAAAAEAAAD9//r/AAAAAAEAAAD9//v/AAAAAAEAAAD+//z/AAAAAAEAAAD+//v/AAAAAAEAAAD///r/AAACAAAAAAD///z/AAAAAAEAAAD///3/AAAAAAEAAAAAAP7/AAAAAAEAAAAAAP//AAAAAAEAAAAAAAAAAAAAAAEAAAD/////AAAAAAEAAAD///7/AAAAAAEAAAD+//3/AAAAAAEAAAD9//7/AAAAAAUAAAD8////AAAAAAUAAAD8/wAAAAAAAAUAAAD7/wEAAAAAAAUAAAD7/wIAAAAAAAUAAAD6/wMAAAABAAAAAQD7/wMAAAAAAAEAAAD8/wQAAAAAAAEAAAD8/wUAAAAAAAEAAAD9/wYAAAAAAAEAAAD9/wUAAAAAAAEAAAD+/wYAAAAAAAEAAAD+/wcAAAAAAAEAAAD//wYAAAAAAAEAAAD+/wUAAAAAAAEAAAD//wQAAAAAAAEAAAD//wMAAAAAAAEAAAD//wIAAAAAAAEAAAD+/wEAAAAAAAEAAAD+/wAAAAAAAAEAAAD9////AAAAAAEAAAD+//7/AAAAAAEAAAD+////AAAAAAEAAAD9/wAAAAAAAAEAAAD9/wEAAAAAAAEAAAD9/wIAAAAAAAEAAAD8/wMAAAAAAAEAAAD9/wQAAAAAAAEAAAD8/wIAAAAAAAEAAAD8/wEAAAAAAAEAAAD9/wMAAAAAAAEAAAD+/wQAAAAAAAEAAAD+/wMAAAAAAAEAAAD+/wIAAAAAAAEAAAAAAAQAAAAAAAEAAAD9/wcAAAAAAAEAAAD+/wgAAAAAAAEAAAD//wUAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAEAAAAAAAEAAAABAAAAAAAAAAEAAAABAAEAAAAAAAEAAAABAAIAAAAAAAEAAAAAAAMAAAAAAAEAAAABAP//AAAAAAEAAAABAP7/AAAAAAEAAAAAAP3/AAAAAAEAAAAAAPz/AAAAAAEAAAD///v/AAAAAAEAAAAAAPr/AAAAAAEAAAAAAPn/AAAAAAEAAAABAPj/AAAAAAQAAAABAPn/AAAAAAEAAAACAPj/AAAAAAEAAAACAPr/AAAAAAQAAAACAPv/AAAAAAEAAAADAPz/AAAAAAQAAAACAP3/AAAAAAEAAAACAP7/AAAAAAEAAAACAAAAAAAAAAEAAAACAP//AAAAAAEAAAADAPv/AAAAAAEAAAADAP7/AAAAAAEAAAADAPr/AAAAAAEAAAACAPn/AAAAAAEAAAABAPv/AAAAAAEAAAABAPz/AAAAAAEAAAAAAPv/AAAAAAEAAAABAPr/AAAAAAEAAAABAP3/AAAAAAEAAAACAPz/AAAAAAEAAAABAPf/AAAAAAEAAAD///n/AAAAAAUAAAAAAPj/AAAAAAUAAAAAAPf/AAAAAAUAAAABAPb/AAAAAAUAAAABAPX/AAAAAAAAAAACAPb/AAABAAUAAAACAPf/AAABAAUAAAADAPj/AAABAAUAAAADAPn/AAABAAUAAAAEAPr/AAABAAUAAAAEAPv/AAABAAUAAAD7/wQAAAABAAUAAAD7/wUAAAABAAUAAAD8/wYAAAABAAUAAAD8/wcAAAABAAUAAAD9/wgAAAABAAUAAAD9/wkAAAABAAUAAAD+/woAAAACAAAAAAD//wgAAAAAAAUAAAD+/wkAAAAAAAUAAAD//wcAAAAAAAUAAAAAAAYAAAAAAAUAAAAAAAUAAAAAAAUAAAABAAQAAAAAAAUAAAABAAMAAAAAAAUAAAACAAIAAAAAAAUAAAACAAEAAAAAAAUAAAADAAAAAAAAAAUAAAADAP//AAAAAAUAAAAEAP7/AAAAAAUAAAAEAP3/AAAAAAUAAAADAP3/AAAAAAEAAAAEAPz/AAAAAAEAAAAFAPz/AAABAAAAAAD7//L/AAAAAAEAAAD6//P/AAAAAAEAAAA=")
+tile_map_data = PackedByteArray("AAD9//X/AAAAAAQAAAD9//b/AAAAAAQAAAD9//f/AAAAAAQAAAD9//j/AAAAAAQAAAD+//b/AAAAAAQAAAD8//f/AAAAAAQAAAD9//n/AAAAAAQAAAD+//j/AAAAAAQAAAD+//f/AAAAAAQAAAD9//T/AAAAAAEAAAD8//X/AAAAAAEAAAD8//b/AAAAAAEAAAD7//f/AAAAAAEAAAD8//j/AAAAAAEAAAD8//n/AAAAAAEAAAD9//r/AAAAAAEAAAD9//v/AAAAAAEAAAD+//r/AAAAAAEAAAD+//n/AAAAAAEAAAD///j/AAAAAAEAAAD///f/AAAAAAEAAAD///b/AAAAAAEAAAD+//X/AAAAAAEAAAD+//T/AAAAAAEAAAD9//P/AAAAAAEAAAD///D/AAAAAAQAAAAAAPL/AAAAAAQAAAABAPT/AAAAAAQAAAA=")
+tile_set = ExtResource("6_3a53q")
+script = ExtResource("9_6sbh7")
+rain_material = ExtResource("10_5gv6d")
+edge_heights = PackedFloat32Array(40, 0, 16, 30, 0, 48)
+auto_tile_params = true
+
+[node name="Wall" type="TileMapLayer" parent="Tilemap Generator" unique_id=2012906061]
+y_sort_enabled = true
+tile_set = ExtResource("6_3a53q")
+script = ExtResource("9_6sbh7")
+rain_material = ExtResource("10_5gv6d")
+edge_heights = PackedFloat32Array(40, 0, 16, 30, 0, 48)
+auto_tile_params = true
+
+[node name="Obstacle" type="TileMapLayer" parent="Tilemap Generator" unique_id=1803980471]
+y_sort_enabled = true
 tile_set = ExtResource("6_3a53q")
 script = ExtResource("9_6sbh7")
 rain_material = ExtResource("10_5gv6d")
@@ -88,3 +163,5 @@ spawn_probabilities = Dictionary[String, float]({
 metadata/_custom_type_script = "uid://u35cx46ff4i2"
 
 [connection signal="changed" from="Tilemap Generator/Floor" to="Tilemap Generator/Floor" method="_on_changed"]
+[connection signal="changed" from="Tilemap Generator/Wall" to="Tilemap Generator/Wall" method="_on_changed"]
+[connection signal="changed" from="Tilemap Generator/Obstacle" to="Tilemap Generator/Obstacle" method="_on_changed"]

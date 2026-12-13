@@ -67,8 +67,6 @@ bullet_scene = ExtResource("2_wmbu3")
 scene_path = "res://scenes/weapon/autogun.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1919379832]
-z_as_relative = false
-y_sort_enabled = true
 material = SubResource("ShaderMaterial_ly1a2")
 texture = ExtResource("3_ly1a2")
 

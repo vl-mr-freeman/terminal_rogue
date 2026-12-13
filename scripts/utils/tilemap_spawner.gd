@@ -4,6 +4,8 @@ class_name TilemapSpawner extends Node2D
 @export var spawn_equipment: Dictionary[String, Array] = {}
 @export var spawn_probabilities: Dictionary[String, float] = {}
 
+@export var is_active: bool = true
+
 func get_random_scene() -> Dictionary:
 	var rand = randf()
 	var cumulative = 0.0
@@ -19,6 +21,9 @@ func get_random_scene() -> Dictionary:
 	return {"scene": null, "equipment": []}
 
 func spawn(spawn_count: int) -> void:
+	if not is_active:
+		return
+
 	var map_rid = get_world_2d().navigation_map
 	for _i in spawn_count:
 		var spawn_scene = get_random_scene()

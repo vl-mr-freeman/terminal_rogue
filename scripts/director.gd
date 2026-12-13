@@ -86,7 +86,7 @@ func _ready() -> void:
 
 	# Создаем первую комнату и начинаем волны
 	var first_room = _tilemap_generator.generate_next_room()
-	add_room_trigger(first_room)
+	#add_room_trigger(first_room)
 	_start_wave_spawning()
 
 func add_room_trigger(room: Rect2i):
@@ -138,18 +138,18 @@ func _start_next_wave() -> void:
 		# Все волны завершены
 		_is_wave_active = false
 
-func _process(delta: float) -> void:
-	if !_is_wave_active and get_tree().get_nodes_in_group("Enemy").size() == 0 and _triggers.size() < 2:
-		# Сразу генерируем следующую комнату
-		var new_room = _tilemap_generator.generate_next_room()
-		add_room_trigger(new_room)
-		
-		_player_controller.restore_protection()
-		
-		var previous_trigger = _triggers.front()
-		if previous_trigger:
-			previous_trigger.disconnect("area_entered", Callable(self, "_on_area_2d_area_entered"))
-			previous_trigger.disconnect("area_exited", Callable(self, "_on_area_2d_area_exited"))
+#func _process(delta: float) -> void:
+	#if !_is_wave_active and get_tree().get_nodes_in_group("Enemy").size() == 0 and _triggers.size() < 2:
+		## Сразу генерируем следующую комнату
+		#var new_room = _tilemap_generator.generate_next_room()
+		##add_room_trigger(new_room)
+		#
+		#_player_controller.restore_protection()
+		#
+		#var previous_trigger = _triggers.front()
+		#if previous_trigger:
+			#previous_trigger.disconnect("area_entered", Callable(self, "_on_area_2d_area_entered"))
+			#previous_trigger.disconnect("area_exited", Callable(self, "_on_area_2d_area_exited"))
 
 func _spawn_enemy_in_wave() -> void:
 	if _enemies_to_spawn_in_current_wave > 0 and _spawned_count > 0:
