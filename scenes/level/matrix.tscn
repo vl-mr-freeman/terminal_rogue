@@ -1,14 +1,9 @@
-[gd_scene format=4 uid="uid://bdf8lrfvpdl88"]
+[gd_scene format=3 uid="uid://bdf8lrfvpdl88"]
 
 [ext_resource type="Script" uid="uid://07p7kkqw3lnx" path="res://scripts/director.gd" id="1_5bliq"]
-[ext_resource type="PackedScene" uid="uid://ko75b6ivteet" path="res://scenes/ui/main_menu.tscn" id="2_0mfbu"]
-[ext_resource type="PackedScene" uid="uid://blqafrdnm7xks" path="res://scenes/ui/game_menu.tscn" id="2_pcbbl"]
-[ext_resource type="PackedScene" uid="uid://b854ho4dn6cdm" path="res://scenes/ui/pause_menu.tscn" id="3_0mfbu"]
-[ext_resource type="PackedScene" uid="uid://bea5pe1oljiw5" path="res://scenes/ui/settings_menu.tscn" id="4_uonyc"]
-[ext_resource type="PackedScene" uid="uid://ds2wktm4p8gsa" path="res://scenes/ui/statistics_menu.tscn" id="5_5gv6d"]
+[ext_resource type="PackedScene" uid="uid://b3vdok164iwe4" path="res://scenes/ui/menu.tscn" id="2_m1jwc"]
 [ext_resource type="Script" uid="uid://dyogwbtibuiac" path="res://scripts/utils/tilemap_generator.gd" id="5_6jjd3"]
 [ext_resource type="TileSet" uid="uid://cmaa4g43cbrhn" path="res://tilesets/floor_tileset.tres" id="6_3a53q"]
-[ext_resource type="PackedScene" uid="uid://21eowaxcj7je" path="res://scenes/ui/gameover_menu.tscn" id="7_snurj"]
 [ext_resource type="Script" uid="uid://u35cx46ff4i2" path="res://scripts/utils/tilemap_spawner.gd" id="8_1a5x7"]
 [ext_resource type="Script" uid="uid://b84pd45cngo3c" path="res://scripts/tilemap_grid.gd" id="9_6sbh7"]
 [ext_resource type="PackedScene" uid="uid://bp0ocsulst6fr" path="res://scenes/actor/enemy/enemy_square.tscn" id="9_o34t1"]
@@ -18,15 +13,23 @@
 [ext_resource type="PackedScene" uid="uid://dmcd4dycgxtpx" path="res://scenes/actor/enemy/enemy_circle2.tscn" id="11_6sbh7"]
 [ext_resource type="PackedScene" uid="uid://crq8j7te7os34" path="res://scenes/weapon/rifle.tscn" id="11_vdnif"]
 [ext_resource type="PackedScene" uid="uid://b33drci8du64q" path="res://scenes/weapon/shotgun.tscn" id="12_6sbh7"]
+[ext_resource type="TileSet" uid="uid://bgjg10qc1hx2i" path="res://tilesets/wall_tileset.tres" id="14_6bpv7"]
 [ext_resource type="PackedScene" uid="uid://c2qd662hn2ub6" path="res://scenes/weapon/coilgun.tscn" id="14_6sbh7"]
+[ext_resource type="TileSet" uid="uid://bm5ge2ot81844" path="res://tilesets/obstacle_low_tileset.tres" id="15_82vwx"]
+[ext_resource type="TileSet" uid="uid://b8kh8dcg1waaw" path="res://tilesets/interactive_tileset.tres" id="15_gg1wd"]
 [ext_resource type="PackedScene" uid="uid://x7ebogyk3nuj" path="res://scenes/weapon/launcher.tscn" id="16_3a53q"]
 [ext_resource type="PackedScene" uid="uid://cmddss8kmmnro" path="res://scenes/weapon/mp5.tscn" id="16_5gv6d"]
+[ext_resource type="TileSet" uid="uid://dwpoj0x8qxawp" path="res://tilesets/obstacle_high_tileset.tres" id="16_yl14x"]
 [ext_resource type="PackedScene" uid="uid://c8d4p641c0psv" path="res://scenes/weapon/p90.tscn" id="17_snurj"]
 [ext_resource type="PackedScene" uid="uid://d1w57o3f5434k" path="res://scenes/weapon/pioner.tscn" id="18_t8485"]
 [ext_resource type="PackedScene" uid="uid://dytgkbiy6ipuk" path="res://scenes/weapon/smg.tscn" id="19_mtlon"]
 [ext_resource type="PackedScene" uid="uid://d4g5y1mxufcyy" path="res://scenes/weapon/snipe.tscn" id="20_6bpv7"]
+[ext_resource type="PackedScene" uid="uid://c1t2t53ixcieh" path="res://scenes/actor/enemy/enemy_circle.tscn" id="20_yabhx"]
 [ext_resource type="PackedScene" uid="uid://coiy8uy76mu4x" path="res://scenes/weapon/uzi.tscn" id="21_gg1wd"]
+[ext_resource type="PackedScene" uid="uid://cr0vwgjpvbubd" path="res://scenes/actor/enemy/enemy_square2.tscn" id="21_m1jwc"]
 [ext_resource type="PackedScene" uid="uid://dk58vsa436rir" path="res://scenes/weapon/viper.tscn" id="22_82vwx"]
+[ext_resource type="PackedScene" uid="uid://bilgu83dwba1x" path="res://scenes/actor/enemy/enemy_triangle2.tscn" id="23_8ab0k"]
+[ext_resource type="PackedScene" uid="uid://c034f71ek7drv" path="res://scenes/actor/enemy/enemy_triangle.tscn" id="24_fgxf4"]
 
 [sub_resource type="Resource" id="Resource_snurj"]
 script = ExtResource("9_t8485")
@@ -58,13 +61,13 @@ metadata/_custom_type_script = "uid://bplavg053r1fa"
 
 [sub_resource type="Resource" id="Resource_82vwx"]
 script = ExtResource("9_t8485")
-atlas_coords = Vector2i(0, 5)
+atlas_coords = Vector2i(0, 4)
 directions = 5
 metadata/_custom_type_script = "uid://bplavg053r1fa"
 
 [sub_resource type="Resource" id="Resource_yl14x"]
 script = ExtResource("9_t8485")
-atlas_coords = Vector2i(1, 5)
+atlas_coords = Vector2i(1, 4)
 directions = 10
 metadata/_custom_type_script = "uid://bplavg053r1fa"
 
@@ -78,38 +81,40 @@ script = ExtResource("9_t8485")
 atlas_coords = Vector2i(0, 3)
 metadata/_custom_type_script = "uid://bplavg053r1fa"
 
+[sub_resource type="Resource" id="Resource_ey7dl"]
+script = ExtResource("9_t8485")
+source_id = 1
+alternative_tile = 2
+metadata/_custom_type_script = "uid://bplavg053r1fa"
+
+[sub_resource type="Resource" id="Resource_yabhx"]
+script = ExtResource("9_t8485")
+source_id = 1
+alternative_tile = 1
+metadata/_custom_type_script = "uid://bplavg053r1fa"
+
 [node name="Matrix" type="Node2D" unique_id=2128737815]
 y_sort_enabled = true
 script = ExtResource("1_5bliq")
 
-[node name="MainMenu" parent="." unique_id=1414975937 instance=ExtResource("2_0mfbu")]
+[node name="Menu" parent="." unique_id=1096542956 instance=ExtResource("2_m1jwc")]
 
-[node name="PauseMenu" parent="." unique_id=1982812636 node_paths=PackedStringArray("game_menu", "settings_menu") instance=ExtResource("3_0mfbu")]
-game_menu = NodePath("../GameMenu")
-settings_menu = NodePath("../SettingsMenu")
-
-[node name="SettingsMenu" parent="." unique_id=1596445244 instance=ExtResource("4_uonyc")]
-
-[node name="StatisticsMenu" parent="." unique_id=192548198 instance=ExtResource("5_5gv6d")]
-
-[node name="GameMenu" parent="." unique_id=902423702 node_paths=PackedStringArray("pause_menu", "director") instance=ExtResource("2_pcbbl")]
-pause_menu = NodePath("../PauseMenu")
-director = NodePath("..")
-
-[node name="GameoverMenu" parent="." unique_id=1843846125 instance=ExtResource("7_snurj")]
-
-[node name="Tilemap Generator" type="Node2D" parent="." unique_id=1914956526 node_paths=PackedStringArray("floor_layer", "wall_layer", "obstacle_layer")]
+[node name="Tilemap Generator" type="Node2D" parent="." unique_id=1914956526 node_paths=PackedStringArray("floor_layer", "wall_layer", "obstacle_low_layer", "obstacle_high_layer", "interactive_layer")]
 self_modulate = Color(1, 1, 1, 0)
 y_sort_enabled = true
 script = ExtResource("5_6jjd3")
 floor_layer = NodePath("Floor")
 wall_layer = NodePath("Wall")
-obstacle_layer = NodePath("Obstacle")
+obstacle_low_layer = NodePath("ObstacleLow")
+obstacle_high_layer = NodePath("ObstacleHigh")
+interactive_layer = NodePath("Inveractive")
 floor_tiles = Array[ExtResource("9_t8485")]([SubResource("Resource_snurj")])
 wall_pillars = Array[ExtResource("9_t8485")]([SubResource("Resource_gg1wd"), SubResource("Resource_mtlon"), SubResource("Resource_t8485"), SubResource("Resource_6bpv7")])
 wall_segments = Array[ExtResource("9_t8485")]([SubResource("Resource_82vwx"), SubResource("Resource_yl14x")])
 obstacles_low = Array[ExtResource("9_t8485")]([SubResource("Resource_dl7kl")])
 obstacles_high = Array[ExtResource("9_t8485")]([SubResource("Resource_xg60w")])
+trigger_tile = SubResource("Resource_ey7dl")
+terminal_tile = SubResource("Resource_yabhx")
 body_width_range = Vector2i(16, 24)
 body_height_range = Vector2i(16, 24)
 alcove_count_range = Vector2i(1, 4)
@@ -117,30 +122,43 @@ alcove_length_range = Vector2i(4, 8)
 alcove_depth_range = Vector2i(4, 6)
 hole_count_range = Vector2i(1, 4)
 hole_size_range = Vector2i(4, 6)
-obstacle_count_range = Vector2i(4, 8)
 obstacle_shapes = Array[String](["I", "I3", "L", "U", "T", "plus", "Z"])
-high_obstacle_chance = 0.5
 
 [node name="Floor" type="TileMapLayer" parent="Tilemap Generator" unique_id=1783689183]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAD9//X/AAAAAAQAAAD9//b/AAAAAAQAAAD9//f/AAAAAAQAAAD9//j/AAAAAAQAAAD+//b/AAAAAAQAAAD8//f/AAAAAAQAAAD9//n/AAAAAAQAAAD+//j/AAAAAAQAAAD+//f/AAAAAAQAAAD9//T/AAAAAAEAAAD8//X/AAAAAAEAAAD8//b/AAAAAAEAAAD7//f/AAAAAAEAAAD8//j/AAAAAAEAAAD8//n/AAAAAAEAAAD9//r/AAAAAAEAAAD9//v/AAAAAAEAAAD+//r/AAAAAAEAAAD+//n/AAAAAAEAAAD///j/AAAAAAEAAAD///f/AAAAAAEAAAD///b/AAAAAAEAAAD+//X/AAAAAAEAAAD+//T/AAAAAAEAAAD9//P/AAAAAAEAAAD///D/AAAAAAQAAAAAAPL/AAAAAAQAAAABAPT/AAAAAAQAAAA=")
 tile_set = ExtResource("6_3a53q")
 script = ExtResource("9_6sbh7")
 rain_material = ExtResource("10_5gv6d")
-edge_heights = PackedFloat32Array(40, 0, 16, 30, 0, 48)
+edge_heights = PackedFloat32Array(40, 0, 16, 30, 48)
 auto_tile_params = true
 
 [node name="Wall" type="TileMapLayer" parent="Tilemap Generator" unique_id=2012906061]
 y_sort_enabled = true
-tile_set = ExtResource("6_3a53q")
+tile_set = ExtResource("14_6bpv7")
 script = ExtResource("9_6sbh7")
 rain_material = ExtResource("10_5gv6d")
 edge_heights = PackedFloat32Array(40, 0, 16, 30, 0, 48)
 auto_tile_params = true
 
-[node name="Obstacle" type="TileMapLayer" parent="Tilemap Generator" unique_id=1803980471]
+[node name="ObstacleLow" type="TileMapLayer" parent="Tilemap Generator" unique_id=1803980471]
 y_sort_enabled = true
-tile_set = ExtResource("6_3a53q")
+tile_set = ExtResource("15_82vwx")
+script = ExtResource("9_6sbh7")
+rain_material = ExtResource("10_5gv6d")
+edge_heights = PackedFloat32Array(40, 0, 16, 30, 0, 48)
+auto_tile_params = true
+
+[node name="ObstacleHigh" type="TileMapLayer" parent="Tilemap Generator" unique_id=2071334770]
+y_sort_enabled = true
+tile_set = ExtResource("16_yl14x")
+script = ExtResource("9_6sbh7")
+rain_material = ExtResource("10_5gv6d")
+edge_heights = PackedFloat32Array(40, 0, 16, 30, 0, 48)
+auto_tile_params = true
+
+[node name="Inveractive" type="TileMapLayer" parent="Tilemap Generator" unique_id=1878834651]
+y_sort_enabled = true
+tile_set = ExtResource("15_gg1wd")
 script = ExtResource("9_6sbh7")
 rain_material = ExtResource("10_5gv6d")
 edge_heights = PackedFloat32Array(40, 0, 16, 30, 0, 48)
@@ -149,19 +167,34 @@ auto_tile_params = true
 [node name="Tilemap Spawner" type="Node2D" parent="." unique_id=1910142078]
 script = ExtResource("8_1a5x7")
 spawn_scenes = Dictionary[String, PackedScene]({
-"enemy": ExtResource("9_o34t1"),
-"enemy_circle": ExtResource("11_6sbh7")
+"enemy_circle": ExtResource("20_yabhx"),
+"enemy_circle2": ExtResource("11_6sbh7"),
+"enemy_square": ExtResource("9_o34t1"),
+"enemy_square2": ExtResource("21_m1jwc"),
+"enemy_triangle": ExtResource("24_fgxf4"),
+"enemy_triangle2": ExtResource("23_8ab0k")
 })
 spawn_equipment = Dictionary[String, Array]({
-"enemy": [ExtResource("10_2w7b4"), ExtResource("11_vdnif"), ExtResource("12_6sbh7"), ExtResource("14_6sbh7"), ExtResource("16_3a53q"), ExtResource("16_5gv6d"), ExtResource("17_snurj"), ExtResource("18_t8485"), ExtResource("19_mtlon"), ExtResource("20_6bpv7"), ExtResource("21_gg1wd"), ExtResource("22_82vwx")],
-"enemy_circle": [ExtResource("16_5gv6d"), ExtResource("17_snurj"), ExtResource("18_t8485"), ExtResource("19_mtlon"), ExtResource("20_6bpv7"), ExtResource("21_gg1wd"), ExtResource("22_82vwx")]
+"enemy_circle": [ExtResource("10_2w7b4"), ExtResource("11_vdnif"), ExtResource("12_6sbh7"), ExtResource("14_6sbh7"), ExtResource("16_3a53q"), ExtResource("16_5gv6d"), ExtResource("17_snurj"), ExtResource("18_t8485"), ExtResource("19_mtlon"), ExtResource("20_6bpv7"), ExtResource("21_gg1wd"), ExtResource("22_82vwx")],
+"enemy_circle2": [ExtResource("16_5gv6d"), ExtResource("17_snurj"), ExtResource("18_t8485"), ExtResource("19_mtlon"), ExtResource("20_6bpv7"), ExtResource("21_gg1wd"), ExtResource("22_82vwx")],
+"enemy_square": [ExtResource("10_2w7b4"), ExtResource("11_vdnif"), ExtResource("12_6sbh7"), ExtResource("14_6sbh7"), ExtResource("16_3a53q"), ExtResource("16_5gv6d"), ExtResource("17_snurj"), ExtResource("18_t8485"), ExtResource("19_mtlon"), ExtResource("20_6bpv7"), ExtResource("21_gg1wd"), ExtResource("22_82vwx")],
+"enemy_square2": [ExtResource("16_5gv6d"), ExtResource("17_snurj"), ExtResource("18_t8485"), ExtResource("19_mtlon"), ExtResource("20_6bpv7"), ExtResource("21_gg1wd"), ExtResource("22_82vwx")],
+"enemy_triangle": [ExtResource("10_2w7b4"), ExtResource("11_vdnif"), ExtResource("12_6sbh7"), ExtResource("14_6sbh7"), ExtResource("16_3a53q"), ExtResource("16_5gv6d"), ExtResource("17_snurj"), ExtResource("18_t8485"), ExtResource("19_mtlon"), ExtResource("20_6bpv7"), ExtResource("21_gg1wd"), ExtResource("22_82vwx")],
+"enemy_triangle2": [ExtResource("16_5gv6d"), ExtResource("17_snurj"), ExtResource("18_t8485"), ExtResource("19_mtlon"), ExtResource("20_6bpv7"), ExtResource("21_gg1wd"), ExtResource("22_82vwx")]
 })
 spawn_probabilities = Dictionary[String, float]({
-"enemy": 0.5,
-"enemy_circle": 0.5
+"enemy_circle": 0.167,
+"enemy_circle2": 0.167,
+"enemy_square": 0.167,
+"enemy_square2": 0.167,
+"enemy_triangle": 0.167,
+"enemy_triangle2": 0.167
 })
+is_active = false
 metadata/_custom_type_script = "uid://u35cx46ff4i2"
 
 [connection signal="changed" from="Tilemap Generator/Floor" to="Tilemap Generator/Floor" method="_on_changed"]
 [connection signal="changed" from="Tilemap Generator/Wall" to="Tilemap Generator/Wall" method="_on_changed"]
-[connection signal="changed" from="Tilemap Generator/Obstacle" to="Tilemap Generator/Obstacle" method="_on_changed"]
+[connection signal="changed" from="Tilemap Generator/ObstacleLow" to="Tilemap Generator/ObstacleLow" method="_on_changed"]
+[connection signal="changed" from="Tilemap Generator/ObstacleHigh" to="Tilemap Generator/ObstacleHigh" method="_on_changed"]
+[connection signal="changed" from="Tilemap Generator/Inveractive" to="Tilemap Generator/Inveractive" method="_on_changed"]

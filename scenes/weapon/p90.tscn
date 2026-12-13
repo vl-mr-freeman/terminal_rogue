@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_r7rrl"]
 [ext_resource type="PackedScene" uid="uid://dftkr7xbimjpf" path="res://scenes/weapon/bullet/light_bullet.tscn" id="2_r7rrl"]
-[ext_resource type="Shader" uid="uid://s57jlne0bimo" path="res://shaders/outline_blink.tres" id="3_nf6vk"]
+[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://shaders/outline.gdshader" id="3_nf6vk"]
 [ext_resource type="Texture2D" uid="uid://bupxrkkol1q2x" path="res://assets/weapon/p90.png" id="4_r7rrl"]
 [ext_resource type="AudioStream" uid="uid://eo2npgx635cb" path="res://audio/SFX_Gunshots/NES-Sfx_Gunshot_02.mp3" id="5_nf6vk"]
 [ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/other/shadow_white.png" id="6_nlqxa"]

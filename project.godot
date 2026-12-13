@@ -31,6 +31,8 @@ buses/default_bus_layout=""
 
 AudioSources="*res://scripts/utils/audio_sources.gd"
 SaveLoad="*res://scripts/save/save_load.gd"
+GlobalBus="*uid://btsfpgvn6lb45"
+PlayerEvents="*uid://c75av4wg038nc"
 
 [display]
 
@@ -48,7 +50,7 @@ project/assembly_name="Terminal Rogue"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/AS2P/plugin.cfg", "res://addons/AsepriteWizard/plugin.cfg")
+enabled=PackedStringArray("res://addons/AS2P/plugin.cfg", "res://addons/AsepriteWizard/plugin.cfg", "res://addons/gdfxr/plugin.cfg")
 
 [file_customization]
 
@@ -117,11 +119,12 @@ pointing/emulate_touch_from_mouse=true
 2d_render/layer_1="light"
 2d_render/layer_2="static_shadow"
 2d_render/layer_3="dynamic_shadow"
-2d_physics/layer_1="obstacle_1"
-2d_physics/layer_2="obstacle_2"
+2d_physics/layer_1="obstacle_low"
+2d_physics/layer_2="obstacle_high"
 2d_physics/layer_3="actor"
 2d_physics/layer_4="weapon"
 2d_physics/layer_5="bullet"
+2d_physics/layer_6="terminal"
 
 [rendering]
 

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_ersj5"]
 [ext_resource type="PackedScene" uid="uid://dftkr7xbimjpf" path="res://scenes/weapon/bullet/light_bullet.tscn" id="2_wmbu3"]
 [ext_resource type="Texture2D" uid="uid://ducolv6rwbs4w" path="res://assets/weapon/autogun.png" id="3_ly1a2"]
-[ext_resource type="Shader" uid="uid://s57jlne0bimo" path="res://shaders/outline_blink.tres" id="3_wmbu3"]
+[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://shaders/outline.gdshader" id="3_wmbu3"]
 [ext_resource type="AudioStream" uid="uid://b1oh6x4j78hft" path="res://audio/SFX_Gunshots/Single_Gunshot_02.mp3" id="5_ly1a2"]
 [ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/other/shadow_white.png" id="5_pxitr"]
 
@@ -78,7 +78,6 @@ texture = ExtResource("5_pxitr")
 offset = Vector2(0, 8)
 
 [node name="Area2D (Pickup)" type="Area2D" parent="." unique_id=948882593]
-visible = false
 collision_layer = 8
 collision_mask = 0
 monitoring = false

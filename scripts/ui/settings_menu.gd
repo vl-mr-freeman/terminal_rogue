@@ -6,7 +6,7 @@ class_name SettingsMenu extends Control
 @onready var effects_volume: HSlider = $"CanvasLayer/VBoxContainer/HBoxContainer (Effects)/EffectsVolume"
 @onready var vibration: HSlider = $"CanvasLayer/VBoxContainer/HBoxContainer (Vibration)/VibrationVolume"
 
-@export var pressed_audio: AudioStreamPlayer2D
+@onready var audio_stream: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 func set_visibility(visible: bool) -> void:
 	_canvas_layer.visible = visible
@@ -49,4 +49,5 @@ func _on_vibration_drag_ended(value_changed: bool) -> void:
 	Input.vibrate_handheld(250 * SaveLoad._save_data._vibration, SaveLoad._save_data._vibration)
 
 func _on_master_volume_drag_ended(value_changed: bool) -> void:
-	pressed_audio.play()
+	audio_stream.stream = AudioSources.BUTTON_PRESSED
+	audio_stream.play()

@@ -489,7 +489,6 @@ drag_right_margin = 0.05
 drag_bottom_margin = 0.05
 
 [node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="." unique_id=1828590567]
-visible = false
 position = Vector2(0, -7)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_4mfkd")
@@ -570,7 +569,6 @@ group_exceptions = Array[StringName]([&"Player"])
 shape = SubResource("CircleShape2D_385dm")
 
 [node name="ActorHealth" type="Area2D" parent="." unique_id=1226330348 groups=["Player"]]
-visible = false
 collision_layer = 4
 collision_mask = 16
 script = ExtResource("6_egpl5")
@@ -621,12 +619,13 @@ script = ExtResource("10_da3jf")
 equipment = NodePath("../ActorEquipment")
 metadata/_custom_type_script = "uid://dg0ual8lc7p1i"
 
-[node name="AudioStreamPlayer2D (Environment)" type="AudioStreamPlayer2D" parent="." unique_id=1827343532]
+[node name="AudioStreamPlayer2D (Environment)" type="AudioStreamPlayer2D" parent="." unique_id=1827343532 node_paths=PackedStringArray("health")]
 process_mode = 3
 stream = ExtResource("14_ct7pk")
 pitch_scale = 1.25
 autoplay = true
 script = ExtResource("15_g3dy0")
+health = NodePath("../ActorHealth")
 
 [node name="AudioStreamPlayer2D (Heal)" type="AudioStreamPlayer2D" parent="." unique_id=118280003]
 stream = ExtResource("16_g3dy0")

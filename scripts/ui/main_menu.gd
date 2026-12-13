@@ -1,6 +1,6 @@
 class_name MainMenu extends Control
 
-@onready var game_menu: GameMenu =  $"../GameMenu"
+@onready var game_menu: InGameMenu =  $"../InGameMenu"
 @onready var settings_menu: SettingsMenu =  $"../SettingsMenu"
 @onready var statistics_menu: StatisticsMenu = $"../StatisticsMenu"
 @onready var _canvas_layer: CanvasLayer = $"CanvasLayer"

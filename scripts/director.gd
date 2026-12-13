@@ -3,12 +3,14 @@ class_name Director extends Node2D
 @onready var _tilemap_generator: TileMapGenerator = $"Tilemap Generator"
 @onready var _tilemap_spawner: TilemapSpawner = $"Tilemap Spawner"
 @onready var _main_menu: MainMenu = $"MainMenu"
-@onready var _game_menu: GameMenu = $"GameMenu"
+@onready var _ingame_menu: InGameMenu = $"InGameMenu"
 @onready var _pause_menu: PauseMenu = $"PauseMenu"
 @onready var _settings_menu: SettingsMenu = $"SettingsMenu"
 @onready var _statistics_menu: StatisticsMenu = $"StatisticsMenu"
 @onready var _gameover_menu: GameoverMenu = $"GameoverMenu"
-#@onready var _environment_audio: AudioStreamPlayer2D = $"AudioStreamPlayer2D"
+@onready var _terminal_menu: TerminalMenu = $"TerminalMenu"
+
+@onready var _menu: Menu = $"Menu"
 
 @onready var _player_scene: PackedScene = preload("res://scenes/actor/player/player.tscn")
 
@@ -43,7 +45,6 @@ func _ready() -> void:
 		_room_count = load_data._room_count
 		_player_controller.health._health_current = load_data._player_health
 		for weapon_scene_path in load_data._weapons_scene_paths:
-			print("loaded: ", weapon_scene_path)
 			var weapon_scene: Weapon = load(weapon_scene_path).instantiate()
 			get_tree().current_scene.add_child(weapon_scene)
 			_player_controller.equipment.pickup_weapon(weapon_scene)
@@ -54,12 +55,6 @@ func _ready() -> void:
 		_player_controller.equipment.pickup_weapon(weapon_scene)
 	
 	get_tree().paused = true
-	_main_menu.set_visibility(true)
-	_game_menu.set_visibility(false)
-	_pause_menu.set_visibility(false)
-	_settings_menu.set_visibility(false)
-	_statistics_menu.set_visibility(false)
-	_gameover_menu.set_visibility(false)
 		
 	# Настройка таймеров
 	_after_next_room_timer.wait_time = 1.0
@@ -78,11 +73,6 @@ func _ready() -> void:
 	
 	# Инициализация игры
 	get_tree().paused = true
-	_game_menu.visible = false
-	_pause_menu.visible = false
-	_settings_menu.visible = false
-	_statistics_menu.visible = false
-	_gameover_menu.visible = false
 
 	# Создаем первую комнату и начинаем волны
 	var first_room = _tilemap_generator.generate_next_room()

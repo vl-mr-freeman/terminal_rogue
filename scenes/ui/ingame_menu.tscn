@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://blqafrdnm7xks"]
 
-[ext_resource type="Script" uid="uid://io1di72dk4qn" path="res://scripts/ui/game_menu.gd" id="1_3rbob"]
+[ext_resource type="Script" uid="uid://io1di72dk4qn" path="res://scripts/ui/ingame_menu.gd" id="1_3rbob"]
 [ext_resource type="Script" uid="uid://c38xjeb4ndo2" path="res://scripts/ui/virtual_joystick.gd" id="1_5s0hc"]
 [ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://materials/glitch_ui_texture.tres" id="2_52cgs"]
 [ext_resource type="PackedScene" uid="uid://brsh04iya8us6" path="res://scenes/ui/bar.tscn" id="2_ev2uk"]

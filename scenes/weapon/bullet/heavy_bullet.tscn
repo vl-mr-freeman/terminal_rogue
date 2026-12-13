@@ -17,7 +17,7 @@ texture = ExtResource("2_1y1br")
 
 [node name="Area2D (Collider)" type="Area2D" parent="." unique_id=1933163741]
 collision_layer = 16
-collision_mask = 5
+collision_mask = 6
 
 [node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)" unique_id=1784602203]
 position = Vector2(0, 0.5)

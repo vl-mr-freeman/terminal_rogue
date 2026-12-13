@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_cqjml"]
 [ext_resource type="PackedScene" uid="uid://86gukhbcc4xq" path="res://scenes/weapon/bullet/medium_bullet.tscn" id="2_u2r4n"]
-[ext_resource type="Shader" uid="uid://s57jlne0bimo" path="res://shaders/outline_blink.tres" id="3_kk7gt"]
+[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://shaders/outline.gdshader" id="3_kk7gt"]
 [ext_resource type="Texture2D" uid="uid://dokyvysktcuh0" path="res://assets/weapon/smg.png" id="4_cqjml"]
 [ext_resource type="AudioStream" uid="uid://bsg8dga2dqg1t" path="res://audio/SFX_Gunshots/Retro Gun SingleShot 04.mp3" id="5_kk7gt"]
 [ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/other/shadow_white.png" id="6_u2r4n"]

@@ -11,7 +11,7 @@ class_name Weapon extends Node2D
 
 @onready var muzzle := $"Marker2D (Muzzle)"
 @onready var pickup_area := $"Area2D (Pickup)"
-@onready var shot_stream := $"AudioStreamPlayer2D"
+@onready var audio_stream := $"AudioStreamPlayer2D"
 @onready var animation := $"AnimationPlayer"
 @onready var shadow := $"Shadow"
 
@@ -20,16 +20,14 @@ class_name Weapon extends Node2D
 
 var _current_ammo := ammo
 var _can_shoot := true
-var _is_reloading := false # Новый флаг для отслеживания перезарядки
+var _is_reloading := false
 
 func _ready():
-	# Настройка таймера стрельбы (задержка между выстрелами)
 	_shoot_timer.wait_time = fire_rate
 	_shoot_timer.one_shot = true
 	_shoot_timer.timeout.connect(_on_shoot_cooldown_end)
 	add_child(_shoot_timer)
 
-	# Настройка таймера перезарядки
 	_reload_timer.wait_time = reload_time
 	_reload_timer.one_shot = true
 	_reload_timer.timeout.connect(_on_reload_finished)
@@ -44,7 +42,6 @@ func is_pickable() -> bool:
 	return pickup_area.monitorable
 
 func shoot() -> int:
-	# Нельзя стрелять, если идет перезарядка, нет патронов или еще не прошла задержка
 	if !_can_shoot || _current_ammo <= 0 || _is_reloading:
 		return 0
 
@@ -59,8 +56,8 @@ func shoot() -> int:
 		get_tree().current_scene.add_child(bullet)
 		bullet.global_position = muzzle.global_position
 	
-	shot_stream.pitch_scale = randf_range(0.75, 1.25)
-	shot_stream.play()
+	audio_stream.pitch_scale = randf_range(0.75, 1.25)
+	audio_stream.play()
 	
 	if _current_ammo <= 0:
 		reload()
@@ -71,24 +68,18 @@ func shoot() -> int:
 	return bullets_count
 
 func reload():
-	# Если уже перезаряжаемся или патронов полный магазин — ничего не делаем
 	if _is_reloading || _current_ammo >= ammo:
 		return
 	
 	_can_shoot = false
 	_is_reloading = true
 	
-	# Запускаем таймер перезарядки вместо создания нового
 	_reload_timer.start()
 	
-	# Здесь можно добавить анимацию перезарядки: animation.play("reload")
-
-# Вызывается, когда заканчивается перезарядка
 func _on_reload_finished():
 	_current_ammo = ammo
 	_is_reloading = false
 	_can_shoot = true
 
-# Вызывается, когда проходит время между выстрелами
 func _on_shoot_cooldown_end():
 	_can_shoot = true

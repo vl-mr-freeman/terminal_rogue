@@ -21,7 +21,7 @@ texture = ExtResource("3_x3vyp")
 expand_margin_top = 6.0
 expand_margin_bottom = 6.0
 
-[node name="SettingsMenu" type="Control" unique_id=192548198 node_paths=PackedStringArray("pressed_audio")]
+[node name="SettingsMenu" type="Control" unique_id=192548198]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 8
@@ -32,7 +32,6 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_x2hje")
-pressed_audio = NodePath("AudioStreamPlayer2D")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482535323]
 

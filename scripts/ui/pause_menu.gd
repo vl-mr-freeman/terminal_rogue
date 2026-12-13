@@ -1,6 +1,6 @@
 class_name PauseMenu extends Control
 
-@export var game_menu: GameMenu
+@export var game_menu: InGameMenu
 @export var settings_menu: SettingsMenu
 
 @onready var audio_stream: AudioStreamPlayer2D = $AudioStreamPlayer2D
