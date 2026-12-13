@@ -45,6 +45,26 @@ use_texture_padding = false
 0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, 12, -23, 0, 0, -12, 23, 0)
 0:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cnrs8")
 0:5/0 = 0
+0:5/0/texture_origin = Vector2i(0, 16)
+0:5/0/material = ExtResource("1_cnrs8")
+0:5/0/y_sort_origin = -8
+1:5/0 = 0
+1:5/0/texture_origin = Vector2i(0, 16)
+1:5/0/material = ExtResource("1_cnrs8")
+1:5/0/y_sort_origin = -8
+1:0/next_alternative_id = 2
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(0, 16)
+1:0/0/material = ExtResource("1_cnrs8")
+1:0/0/y_sort_origin = -20
+1:0/1 = 1
+1:0/1/flip_h = true
+1:0/1/texture_origin = Vector2i(1, 16)
+1:0/1/material = ExtResource("1_cnrs8")
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(0, 16)
+2:0/0/material = ExtResource("1_cnrs8")
+2:0/0/y_sort_origin = -20
 
 [resource]
 tile_shape = 1

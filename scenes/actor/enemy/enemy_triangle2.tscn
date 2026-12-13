@@ -7,7 +7,7 @@
 [ext_resource type="AnimationNodeStateMachine" uid="uid://bd2d2emvvqapf" path="res://animations/actor/actor.tres" id="7_8fx6h"]
 [ext_resource type="Shader" uid="uid://qsyuovow4t2r" path="res://shaders/glitch_sprite.gdshader" id="8_0gnkj"]
 [ext_resource type="Script" uid="uid://cmmcqs0eropda" path="res://scripts/actor/actor_animator.gd" id="8_8dbe0"]
-[ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/actor/enemy/aseprite/shadow_red.png" id="8_pmebn"]
+[ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/other/shadow_red.png" id="8_pmebn"]
 [ext_resource type="Texture2D" uid="uid://wldsh1pmjgg1" path="res://assets/weapon/shield_red_small.png" id="8_sdyve"]
 [ext_resource type="Script" uid="uid://b43vtels5n8e2" path="res://scripts/actor/actor_detector.gd" id="9_kofx1"]
 [ext_resource type="Script" uid="uid://pgm1sd3syd54" path="res://scripts/actor/actor_movement.gd" id="10_26a6o"]

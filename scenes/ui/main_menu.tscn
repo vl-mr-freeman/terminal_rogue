@@ -1,48 +1,88 @@
-[gd_scene load_steps=9 format=3 uid="uid://ko75b6ivteet"]
+[gd_scene format=3 uid="uid://ko75b6ivteet"]
 
 [ext_resource type="Script" uid="uid://b837pliux6da2" path="res://scripts/ui/main_menu.gd" id="1_ekxnf"]
-[ext_resource type="Texture2D" uid="uid://xprkfcm08dl6" path="res://assets/ui/play.png" id="3_m1kxf"]
-[ext_resource type="Texture2D" uid="uid://ccuclijdj8l42" path="res://assets/ui/play_pressed.png" id="4_btxxm"]
-[ext_resource type="Texture2D" uid="uid://dgn3n1jnm5xqb" path="res://assets/ui/settings_full.png" id="4_uhagc"]
-[ext_resource type="Texture2D" uid="uid://c0ctcl0y4eakc" path="res://assets/ui/quit_full.png" id="4_x2yvf"]
-[ext_resource type="Texture2D" uid="uid://dq822ur4w4ver" path="res://assets/ui/settings_full_pressed.png" id="6_btxxm"]
+[ext_resource type="Material" uid="uid://dbvpt6a6g4iah" path="res://materials/glitch_ui_logo.tres" id="2_otr3d"]
+[ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/ui/resume.png" id="2_wb0q5"]
+[ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/ui/resume_pressed.png" id="3_q85j6"]
+[ext_resource type="Texture2D" uid="uid://n7dyyh0vakud" path="res://assets/ui/settings.png" id="4_8g5eo"]
+[ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://materials/glitch_ui_button.tres" id="4_otr3d"]
+[ext_resource type="Texture2D" uid="uid://b5m15kr6foe3j" path="res://assets/ui/statistics.png" id="4_q85j6"]
+[ext_resource type="Texture2D" uid="uid://niy1k7hotk8l" path="res://assets/ui/settings_pressed.png" id="5_7suek"]
+[ext_resource type="Texture2D" uid="uid://cu5rsd3ed6m5r" path="res://assets/ui/statistics_pressed.png" id="5_8g5eo"]
+[ext_resource type="Texture2D" uid="uid://bp6micuamours" path="res://assets/ui/quit.png" id="6_btxxm"]
 [ext_resource type="Texture2D" uid="uid://cvsmtd3r2jtje" path="res://assets/ui/logo.png" id="8_q85j6"]
-[ext_resource type="Texture2D" uid="uid://cl0xkc64wcko2" path="res://assets/ui/quit_full_pressed.png" id="8_wb0q5"]
+[ext_resource type="Texture2D" uid="uid://cqsfeqxq0uu6c" path="res://assets/ui/quit_pressed.png" id="9_8g5eo"]
 
-[node name="MainMenu" type="Control" node_paths=PackedStringArray("audio_stream")]
+[node name="MainMenu" type="Control" unique_id=952207070]
 process_mode = 3
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_ekxnf")
-audio_stream = NodePath("AudioStreamPlayer2D")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=683011558]
 
-[node name="TouchScreenButton (Play)" type="TouchScreenButton" parent="CanvasLayer"]
-position = Vector2(49, 148)
-texture_normal = ExtResource("3_m1kxf")
-texture_pressed = ExtResource("4_btxxm")
-
-[node name="TouchScreenButton (Settings)" type="TouchScreenButton" parent="CanvasLayer"]
-position = Vector2(49, 197)
-texture_normal = ExtResource("4_uhagc")
-texture_pressed = ExtResource("6_btxxm")
-
-[node name="TouchScreenButton (Quit)" type="TouchScreenButton" parent="CanvasLayer"]
-position = Vector2(49, 245)
-texture_normal = ExtResource("4_x2yvf")
-texture_pressed = ExtResource("8_wb0q5")
-
-[node name="Logo" type="Sprite2D" parent="CanvasLayer"]
-position = Vector2(320, 66)
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1392392052]
+material = ExtResource("2_otr3d")
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -187.5
+offset_top = 42.0
+offset_right = 187.5
+offset_bottom = 90.00007
+grow_horizontal = 2
 texture = ExtResource("8_q85j6")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1000138098]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -118.0
+offset_right = 94.0
+offset_bottom = -76.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TouchScreenButton (Play)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=885788286]
+material = ExtResource("4_otr3d")
+texture_normal = ExtResource("2_wb0q5")
+texture_pressed = ExtResource("3_q85j6")
+
+[node name="TouchScreenButton (Statistics)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=639288540]
+material = ExtResource("4_otr3d")
+position = Vector2(50, 0)
+texture_normal = ExtResource("4_q85j6")
+texture_pressed = ExtResource("5_8g5eo")
+
+[node name="TouchScreenButton (Settings)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=562679231]
+material = ExtResource("4_otr3d")
+position = Vector2(99, 0)
+texture_normal = ExtResource("4_8g5eo")
+texture_pressed = ExtResource("5_7suek")
+
+[node name="TouchScreenButton (Quit)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=301611871]
+material = ExtResource("4_otr3d")
+position = Vector2(148, 0)
+texture_normal = ExtResource("6_btxxm")
+texture_pressed = ExtResource("9_8g5eo")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1820672222]
 process_mode = 3
 
-[connection signal="pressed" from="CanvasLayer/TouchScreenButton (Play)" to="." method="_on_touch_screen_button_play_pressed"]
-[connection signal="released" from="CanvasLayer/TouchScreenButton (Play)" to="." method="_on_touch_screen_button_play_released"]
-[connection signal="pressed" from="CanvasLayer/TouchScreenButton (Settings)" to="." method="_on_touch_screen_button_settings_pressed"]
-[connection signal="released" from="CanvasLayer/TouchScreenButton (Settings)" to="." method="_on_touch_screen_button_settings_released"]
-[connection signal="pressed" from="CanvasLayer/TouchScreenButton (Quit)" to="." method="_on_touch_screen_button_quit_pressed"]
-[connection signal="released" from="CanvasLayer/TouchScreenButton (Quit)" to="." method="_on_touch_screen_button_quit_released"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Play)" to="." method="_on_touch_screen_button_play_pressed"]
+[connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Play)" to="." method="_on_touch_screen_button_play_released"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Statistics)" to="." method="_on_touch_screen_button_statistics_pressed"]
+[connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Statistics)" to="." method="_on_touch_screen_button_statistics_released"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Settings)" to="." method="_on_touch_screen_button_settings_pressed"]
+[connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Settings)" to="." method="_on_touch_screen_button_settings_released"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Quit)" to="." method="_on_touch_screen_button_quit_pressed"]
+[connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Quit)" to="." method="_on_touch_screen_button_quit_released"]

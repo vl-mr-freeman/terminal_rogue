@@ -10,6 +10,13 @@ class_name EnemyController extends Node2D
 @onready var weapon_detector: ActorDetector = $"Weapon Detector"
 @onready var effector: ActorEffector = $"ActorEffector"
 
+var _static: bool = true
+
+func _ready() -> void:
+	var tween := effector.appear()
+	if tween: await tween.finished
+	_static = false
+
 func _setup_movement_direction() -> void:
 	if !navigation.is_navigation_finished():
 		movement._direction = global_position.direction_to(navigation.get_next_path_position())
@@ -27,6 +34,10 @@ func _setup_animator_state():
 	animator.movement_blend_position = movement._direction
 	
 func _process(_delta: float) -> void:
+	if health.is_dead() or _static:
+		movement._direction = Vector2.ZERO
+		return
+	
 	_setup_movement_direction()
 	_setup_aimer_target_position()
 	_setup_animator_state()
@@ -44,19 +55,12 @@ func _on_actor_health_after_take_damage(damage: float) -> void:
 	effector.glitch(health._health_current / health._health_max)
 	
 	if health.is_dead():
-		if equipment._weapons.size() > 0:
-			var scene_weapons := get_tree().get_nodes_in_group("Weapon")
-			var exists_exact := scene_weapons.any(
-				func(scene_weapon: Weapon):
-					var on_scene = equipment.get_current_weapons()[0].scene_path == scene_weapon.scene_path
-					var pickable = scene_weapon.is_pickable()
-					return on_scene and pickable
-			)
-			if !exists_exact:
-				equipment.drop_current_weapon.call_deferred()
+		if randf() >= 0.9:
+			var heal_scene = preload("res://scenes/weapon/heal.tscn").instantiate()
+			get_tree().current_scene.add_child.call_deferred(heal_scene)
+			heal_scene.global_position = global_position
 			
-			if randf() >= 0.9:
-				var heal_scene = preload("res://scenes/weapon/heal.tscn").instantiate()
-				get_tree().current_scene.add_child.call_deferred(heal_scene)
-				heal_scene.global_position = global_position
+		var tween := effector.disappear()
+		if tween: await tween.finished
+		
 		queue_free()

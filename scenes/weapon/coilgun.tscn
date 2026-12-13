@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://86gukhbcc4xq" path="res://scenes/weapon/bullet/medium_bullet.tscn" id="2_hxu38"]
 [ext_resource type="Shader" uid="uid://s57jlne0bimo" path="res://shaders/outline_blink.tres" id="3_hxu38"]
 [ext_resource type="Texture2D" uid="uid://s5ys2tsrb3u6" path="res://assets/weapon/coilgun.png" id="4_7adle"]
+[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/other/shadow_white.png" id="5_at85o"]
 [ext_resource type="AudioStream" uid="uid://eo2npgx635cb" path="res://audio/SFX_Gunshots/NES-Sfx_Gunshot_02.mp3" id="5_hxu38"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
@@ -17,7 +18,45 @@ shader_parameter/outline_thickness = 1.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lanok"]
 size = Vector2(32, 11.5)
 
+[sub_resource type="Animation" id="Animation_pxitr"]
+resource_name = "Idle"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -4.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_c5jdn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hxu38"]
+_data = {
+&"Idle": SubResource("Animation_pxitr"),
+&"RESET": SubResource("Animation_c5jdn")
+}
+
 [node name="Weapon (Coilgun)" type="Node2D" unique_id=328437589 groups=["Weapon"]]
+y_sort_enabled = true
 script = ExtResource("1_7adle")
 reload_time = 1.25
 bullet_scene = ExtResource("2_hxu38")
@@ -26,6 +65,13 @@ scene_path = "res://scenes/weapon/coilgun.tscn"
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=574973777]
 material = SubResource("ShaderMaterial_ly1a2")
 texture = ExtResource("4_7adle")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=843260583]
+z_as_relative = false
+y_sort_enabled = true
+position = Vector2(0, -4)
+texture = ExtResource("5_at85o")
+offset = Vector2(0, 8)
 
 [node name="Area2D (Pickup)" type="Area2D" parent="." unique_id=281292757]
 visible = false
@@ -43,3 +89,7 @@ position = Vector2(28, -2)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1877376529]
 stream = ExtResource("5_hxu38")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=717594123]
+libraries/ = SubResource("AnimationLibrary_hxu38")
+autoplay = &"Idle"

@@ -12,29 +12,41 @@ class_name Weapon extends Node2D
 @onready var muzzle := $"Marker2D (Muzzle)"
 @onready var pickup_area := $"Area2D (Pickup)"
 @onready var shot_stream := $"AudioStreamPlayer2D"
+@onready var animation := $"AnimationPlayer"
 
 @onready var _shoot_timer := Timer.new()
+@onready var _reload_timer := Timer.new()
 
 var _current_ammo := ammo
 var _can_shoot := true
+var _is_reloading := false # Новый флаг для отслеживания перезарядки
 
 func _ready():
+	# Настройка таймера стрельбы (задержка между выстрелами)
 	_shoot_timer.wait_time = fire_rate
-	_shoot_timer.timeout.connect(_on_reload)
+	_shoot_timer.one_shot = true
+	_shoot_timer.timeout.connect(_on_shoot_cooldown_end)
 	add_child(_shoot_timer)
+
+	# Настройка таймера перезарядки
+	_reload_timer.wait_time = reload_time
+	_reload_timer.one_shot = true
+	_reload_timer.timeout.connect(_on_reload_finished)
+	add_child(_reload_timer)
 
 func set_pickable(enabled: bool):
 	pickup_area.monitorable = enabled
+	animation.active = enabled
 
 func is_pickable() -> bool:
 	return pickup_area.monitorable
 
 func shoot() -> int:
-	if !_can_shoot || _current_ammo <= 0:
+	# Нельзя стрелять, если идет перезарядка, нет патронов или еще не прошла задержка
+	if !_can_shoot || _current_ammo <= 0 || _is_reloading:
 		return 0
 
 	var direction = Vector2.RIGHT.rotated(global_rotation)
-
 	_current_ammo -= 1
 
 	var bullets_count = randi_range(bullets_per_shot_range.x, bullets_per_shot_range.y)
@@ -57,15 +69,24 @@ func shoot() -> int:
 	return bullets_count
 
 func reload():
-	if _current_ammo >= ammo:
+	# Если уже перезаряжаемся или патронов полный магазин — ничего не делаем
+	if _is_reloading || _current_ammo >= ammo:
 		return
 	
 	_can_shoot = false
-
-	await get_tree().create_timer(reload_time).timeout
+	_is_reloading = true
 	
+	# Запускаем таймер перезарядки вместо создания нового
+	_reload_timer.start()
+	
+	# Здесь можно добавить анимацию перезарядки: animation.play("reload")
+
+# Вызывается, когда заканчивается перезарядка
+func _on_reload_finished():
 	_current_ammo = ammo
+	_is_reloading = false
 	_can_shoot = true
 
-func _on_reload():
+# Вызывается, когда проходит время между выстрелами
+func _on_shoot_cooldown_end():
 	_can_shoot = true

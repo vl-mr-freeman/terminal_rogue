@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cvt3d062uu01j" path="res://assets/weapon/shield_red_big.png" id="7_luhgy"]
 [ext_resource type="Shader" uid="uid://qsyuovow4t2r" path="res://shaders/glitch_sprite.gdshader" id="7_qorgs"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="8_7mrng"]
-[ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/actor/enemy/aseprite/shadow_red.png" id="9_gq62e"]
+[ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/other/shadow_red.png" id="9_gq62e"]
 [ext_resource type="Script" uid="uid://dylxwbngibnom" path="res://scripts/actor/actor_aimer.gd" id="11_pmlkf"]
 [ext_resource type="Script" uid="uid://dv2cdp1ks5cjq" path="res://scripts/actor/actor_effector.gd" id="12_1bv4h"]
 

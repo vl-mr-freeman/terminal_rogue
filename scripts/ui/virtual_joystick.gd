@@ -1,95 +1,152 @@
 @tool
-class_name AnalogicJoystick extends Node2D
+class_name UIJoystick extends Control
 
-signal analogic_change(move: Vector2)
-signal analogic_just_pressed
-signal analogic_released
+signal joystick_moved(input_vector: Vector2)
+signal joystick_pressed
+signal joystick_released
 
-@export var border: Texture2D:
+@export_group("Визуал")
+@export var base_texture: Texture2D:
 	set(value):
-		border = value
-		_draw()
-@export var stick: Texture2D:
+		base_texture = value
+		_update_visuals()
+@export var stick_texture: Texture2D:
 	set(value):
-		stick = value
-		_draw()
-@export var stick_pressed: Texture2D
-@export var return_acceleration := 16
-@export var threshold := 8
-@export var radius := Vector2(24, 24)
-@export var boundary := 16
+		stick_texture = value
+		_update_visuals()
+@export var stick_pressed_texture: Texture2D:
+	set(value):
+		stick_pressed_texture = value
+		_update_visuals()
 
-var _joystick := Sprite2D.new()
-var _touch := TouchScreenButton.new()
+@export_group("Настройки")
+@export var max_distance := 50.0 # Радиус, на который может отклониться стик
+@export var deadzone := 5.0      # Мертвая зона
+@export var return_speed := 10.0 # Скорость возврата в центр
 
-var _ongoing_drag := -1
 var _is_pressed := false
-var default_global_position = global_position
-
-func _draw() -> void:
-	if get_child_count() == 0:
-		add_child(_joystick)
-
-	if _joystick.get_child_count() == 0:
-		_joystick.add_child(_touch)
-
-	_joystick.texture = border
-	_touch.texture_normal = stick
+var _base_sprite: TextureRect
+var _stick_sprite: TextureRect
+var _center_pos: Vector2
 
 func _ready() -> void:
-	_touch.position = -radius
-	_touch.released.connect(analogic_released.emit)
+	# Создаем визуальные элементы, если их нет
+	if not _base_sprite:
+		_base_sprite = TextureRect.new()
+		_base_sprite.name = "Base"
+		_base_sprite.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_base_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_base_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_base_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_base_sprite)
 
-	# This was never connected before, so the joystick never pressed any actions.
-	#analogic_change.connect(_on_analogic_change)
+	if not _stick_sprite:
+		_stick_sprite = TextureRect.new()
+		_stick_sprite.name = "Stick"
+		_stick_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_stick_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_stick_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_stick_sprite)
+	
+	# Ждем кадр, чтобы размеры Control применились
+	await get_tree().process_frame
+	_update_layout()
+	_update_visuals()
 
-	if ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch"):
-		printerr("The Project Setting 'emulate_mouse_from_touch' should be set to False")
-	if not ProjectSettings.get_setting("input_devices/pointing/emulate_touch_from_mouse"):
-		printerr("The Project Setting 'emulate_touch_from_mouse' should be set to True")
+# Обновляем позицию центра при изменении размера экрана или узла
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		_update_layout()
+		if not _is_pressed and _stick_sprite:
+			_stick_sprite.position = _center_pos - (_stick_sprite.size / 2.0)
+
+func _update_layout() -> void:
+	_center_pos = size / 2.0
+
+# Обновляет текстуры и размеры
+func _update_visuals() -> void:
+	if not is_inside_tree(): return
+	
+	if _base_sprite:
+		_base_sprite.texture = base_texture
+		
+	if _stick_sprite:
+		_stick_sprite.texture = stick_texture if not _is_pressed else stick_pressed_texture
+		
+		if _stick_sprite.texture:
+			# ВАЖНО: Принудительно задаем размер спрайта стика, равный размеру текстуры
+			_stick_sprite.size = _stick_sprite.texture.get_size()
+			
+			# Если джойстик не зажат, ставим его в центр
+			if not _is_pressed and _stick_sprite.position == Vector2.ZERO:
+				_stick_sprite.position = _center_pos - (_stick_sprite.size / 2.0)
+
+# Вся магия ввода происходит здесь!
+func _gui_input(event: InputEvent) -> void:
+	# Обрабатываем нажатие (поддерживаем и мышь, и чистый тач)
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_on_press(event.position)
+		else:
+			_on_release()
+		accept_event()
+		
+	elif event is InputEventScreenTouch:
+		if event.pressed and not _is_pressed:
+			_on_press(event.position)
+		elif not event.pressed and _is_pressed:
+			_on_release()
+		accept_event()
+
+	# Обрабатываем движение
+	elif event is InputEventMouseMotion and _is_pressed:
+		_update_stick(event.position)
+		accept_event()
+		
+	elif event is InputEventScreenDrag and _is_pressed:
+		_update_stick(event.position)
+		accept_event()
+
+func _on_press(click_pos: Vector2) -> void:
+	_is_pressed = true
+	joystick_pressed.emit()
+	_update_visuals() # Меняем текстуру на нажатую
+	_update_stick(click_pos)
+
+func _on_release() -> void:
+	_is_pressed = false
+	joystick_released.emit()
+	joystick_moved.emit(Vector2.ZERO)
+	_update_visuals() # Возвращаем обычную текстуру
+
+func _update_stick(click_pos: Vector2) -> void:
+	if not _stick_sprite: return
+
+	var offset = click_pos - _center_pos
+	var distance = offset.length()
+
+	# Ограничиваем движение стика радиусом
+	if distance > max_distance:
+		offset = offset.normalized() * max_distance
+
+	# Двигаем визуальный стик (вычитаем половину размера для центрирования)
+	_stick_sprite.position = _center_pos + offset - (_stick_sprite.size / 2.0)
+
+	# Вычисляем значение для отправки в игру (от -1 до 1)
+	var output = Vector2.ZERO
+	if distance > deadzone:
+		output = offset / max_distance
+	
+	joystick_moved.emit(output)
 
 func _process(delta: float) -> void:
-	if _ongoing_drag == -1:
-		var pos_difference = (Vector2.ZERO - radius) - _touch.position
-		_touch.position += pos_difference * return_acceleration * delta * 2
+	# Плавный возврат стика в центр, если палец отпущен
+	if not _is_pressed and _stick_sprite:
+		var target_pos = _center_pos - (_stick_sprite.size / 2.0)
+		_stick_sprite.position = _stick_sprite.position.lerp(target_pos, return_speed * delta)
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventScreenDrag or (event is InputEventScreenTouch and event.is_pressed()):
-		var event_dist_from_center = (event.position - global_position).length()
-
-		if event_dist_from_center <= boundary * global_scale.x or event.get_index() == _ongoing_drag:
-			if not _is_pressed:
-				_is_pressed = true
-				analogic_just_pressed.emit()
-
-				_touch.texture_normal = stick_pressed
-
-			_touch.global_position = event.position - radius * global_scale
-
-			if _get_button_position().length() > boundary:
-				_touch.position = _get_button_position().normalized() * boundary - radius
-
-			_ongoing_drag = event.get_index()
-			analogic_change.emit(_get_value())
-
-	if event is InputEventScreenTouch and not event.is_pressed() and event.get_index() == _ongoing_drag:
-		_ongoing_drag = -1
-		analogic_change.emit(Vector2.ZERO)
-		global_position = default_global_position
-		_is_pressed = false
-		_touch.texture_normal = stick
-
-func _get_button_position() -> Vector2:
-	return _touch.position + radius
-
-func _get_value() -> Vector2:
-	if _get_button_position().length() > threshold:
-		return _get_button_position().normalized()
-	return Vector2.ZERO
-
-func _on_analogic_change(move: Vector2) -> void:
-	Input.action_press("move_left", -move.x)
-	Input.action_press("move_right", move.x)
-
-	Input.action_press("move_up", -move.y)
-	Input.action_press("move_down", move.y)
+func _on_joystick_moved(input_vector: Vector2) -> void:
+	Input.action_press("move_left", -input_vector.x)
+	Input.action_press("move_right", input_vector.x)
+	Input.action_press("move_up", -input_vector.y)
+	Input.action_press("move_down", input_vector.y)

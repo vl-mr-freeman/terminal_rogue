@@ -1,10 +1,10 @@
 class_name SettingsMenu extends Control
 
 @onready var _canvas_layer: CanvasLayer = $"CanvasLayer"
-@onready var master_volume: HSlider = $CanvasLayer/MasterVolume
-@onready var music_volume: HSlider = $CanvasLayer/MusicVolume
-@onready var effects_volume: HSlider = $CanvasLayer/EffectsVolume
-@onready var vibration: HSlider = $CanvasLayer/Vibration
+@onready var master_volume: HSlider = $"CanvasLayer/VBoxContainer/HBoxContainer (Master)/MasterVolume"
+@onready var music_volume: HSlider = $"CanvasLayer/VBoxContainer/HBoxContainer (Music)/MusicVolume"
+@onready var effects_volume: HSlider = $"CanvasLayer/VBoxContainer/HBoxContainer (Effects)/EffectsVolume"
+@onready var vibration: HSlider = $"CanvasLayer/VBoxContainer/HBoxContainer (Vibration)/VibrationVolume"
 
 @export var pressed_audio: AudioStreamPlayer2D
 

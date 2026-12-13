@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://dbs4caevfv3wg"
+path="res://.godot/imported/shadow_red.aseprite-b2bae2b693943e50b88229a7af4e24f1.res"
+
+[deps]
+
+source_file="res://assets/other/shadow_red.aseprite"
+dest_files=["res://.godot/imported/shadow_red.aseprite-b2bae2b693943e50b88229a7af4e24f1.res"]
+
+[params]
+

@@ -4,6 +4,11 @@ shader_type canvas_item;
 uniform float glitch_intensity : hint_range(0.0, 1.0) = 0.0; // от потерянного HP
 uniform float hit_burst : hint_range(0.0, 1.0) = 0.0;        // короткая вспышка при уроне
 
+// ================= ПОЯВЛЕНИЕ / РАСТВОРЕНИЕ (управляет GlitchFx) =================
+uniform float materialize : hint_range(0.0, 1.0) = 1.0;  // 1 = на месте, 0 = нет
+uniform float fx_glitch : hint_range(0.0, 2.0) = 1.0;    // сила помех во время перехода
+uniform float fx_band : hint_range(0.0, 0.5) = 0.15;     // ширина фронта из мусора
+
 // ================= НАСТРОЙКИ =================
 uniform float burst_boost = 0.6;        // насколько вспышка добавляет силы
 uniform float glitch_fps : hint_range(1.0, 60.0) = 14.0;
@@ -32,15 +37,19 @@ float hash21(vec2 p) {
 
 // Яркая версия того же оттенка. Тёмные пиксели (контуры) не трогаем.
 vec3 bright_of(vec3 c) {
-	float m = max(max(c.r, c.g), c.b);
-	return m > 0.15 ? c / m : c;
+	float mx = max(max(c.r, c.g), c.b);
+	return mx > 0.15 ? c / mx : c;
 }
 
 void fragment() {
 	vec4 tex0 = texture(TEXTURE, UV);
 	vec4 result = tex0;
 
-	float s_raw = clamp(glitch_intensity + hit_burst * burst_boost, 0.0, 1.0);
+	// прогресс перехода: m = 0 на месте, m = 1 нет; fx = 0 на концах, максимум в середине
+	float m  = 1.0 - materialize;
+	float fx = pow(max(4.0 * m * (1.0 - m), 0.0), 0.6);
+
+	float s_raw = clamp(glitch_intensity + hit_burst * burst_boost + fx * fx_glitch, 0.0, 1.0);
 
 	if (s_raw > 0.001) {
 		float tq = floor(TIME * glitch_fps);
@@ -49,6 +58,7 @@ void fragment() {
 		float gate_p = mix(idle_chance, 1.0, s_raw);
 		float gate = step(hash21(vec2(tq, 5.0)), gate_p);
 		gate = max(gate, step(0.05, hit_burst));   // при ударе всегда включён
+		gate = max(gate, step(0.001, fx));         // во время перехода глитч всегда включён
 		float s = s_raw * gate;
 
 		if (s > 0.001) {
@@ -82,7 +92,6 @@ void fragment() {
 				// ---------- 3. Выпадение пикселей и мусор ----------
 				float n = hash21(pc + vec2(tq * 17.3, tq * 5.7));
 				bool killed = n < s_eff * dropout_amount;
-
 				if (killed) {
 					result = vec4(0.0);
 					// мусор рисуем только внутри исходного силуэта, цвет = оттенок самого спрайта
@@ -105,6 +114,32 @@ void fragment() {
 				}
 			} else {
 				result = vec4(0.0);
+			}
+		}
+	}
+
+	// ---------- 5. Растворение / сборка из мусора ----------
+	if (m > 0.0) {
+		float tq2 = floor(TIME * glitch_fps);
+		vec2 pc2 = floor(local_pos / glitch_block);
+		// порог пикселя: в основном постоянный шум + немного мерцания
+		float thr = mix(hash21(pc2 + 3.7), hash21(pc2 + vec2(tq2 * 17.3, tq2 * 5.7)), 0.35);
+		float band = fx_band * fx;
+		float d = thr - m;
+		if (d < band) {
+			float c = hash21(pc2 * 1.7 + tq2);
+			vec3 bri = bright_of(tex0.rgb);
+			vec3 nc = mix(tex0.rgb * 0.35, bri, c);
+			nc = mix(nc, mix(bri, vec3(1.0), 0.7), step(0.93, c));
+			if (d >= 0.0) {
+				// фронт: пиксель вот-вот соберётся / рассыплется
+				result = tex0.a > 0.01 ? vec4(nc, tex0.a) : vec4(0.0);
+			} else {
+				result = vec4(0.0);
+				// только что растворившиеся пиксели ещё мерцают мусором
+				if (d > -band && tex0.a > 0.01 && hash21(pc2 * 2.3 + vec2(tq2 * 3.1, 7.0)) < 0.5) {
+					result = vec4(nc, tex0.a);
+				}
 			}
 		}
 	}

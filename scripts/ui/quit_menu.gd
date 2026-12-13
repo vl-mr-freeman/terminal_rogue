@@ -2,7 +2,7 @@ class_name QuitMenu extends Control
 
 @onready var _canvas_layer: CanvasLayer = $"CanvasLayer"
 
-@export var audio_stream: AudioStreamPlayer2D
+@onready var audio_stream: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 func set_visibility(visible: bool) -> void:
 	_canvas_layer.visible = visible

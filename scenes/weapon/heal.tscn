@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://q8kdlvcpfxun" path="res://scripts/weapon/heal.gd" id="1_mcyp3"]
 [ext_resource type="Shader" uid="uid://s57jlne0bimo" path="res://shaders/outline_blink.tres" id="2_gosym"]
 [ext_resource type="Texture2D" uid="uid://dh8pdj5h0wiu" path="res://assets/weapon/heal.png" id="2_mcyp3"]
+[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/other/shadow_white.png" id="4_42hot"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
 resource_local_to_scene = true
@@ -15,9 +16,47 @@ shader_parameter/outline_thickness = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_gosym"]
 radius = 17.5
 
+[sub_resource type="Animation" id="Animation_pxitr"]
+resource_name = "Idle"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -4.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_c5jdn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i4cfg"]
+_data = {
+&"Idle": SubResource("Animation_pxitr"),
+&"RESET": SubResource("Animation_c5jdn")
+}
+
 [node name="Heal" type="Node2D" unique_id=7338245]
 y_sort_enabled = true
 script = ExtResource("1_mcyp3")
+heal = 125
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2051154746]
 z_index = 1
@@ -31,6 +70,17 @@ collision_mask = 4
 [node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)" unique_id=1119974586]
 position = Vector2(0, 0.5)
 shape = SubResource("CircleShape2D_gosym")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=752905250]
+z_as_relative = false
+y_sort_enabled = true
+position = Vector2(0, -4)
+texture = ExtResource("4_42hot")
+offset = Vector2(0, 8)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1275229691]
+libraries/ = SubResource("AnimationLibrary_i4cfg")
+autoplay = &"Idle"
 
 [connection signal="area_entered" from="Area2D (Collider)" to="." method="_on_area_2d_collider_area_entered"]
 [connection signal="body_entered" from="Area2D (Collider)" to="." method="_on_area_2d_collider_body_entered"]

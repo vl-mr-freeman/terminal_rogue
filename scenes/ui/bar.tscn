@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://brsh04iya8us6"]
 
 [ext_resource type="Texture2D" uid="uid://o1j4otby56wi" path="res://assets/ui/progressbar_background.png" id="1_fimny"]
+[ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://materials/glitch_ui_texture.tres" id="2_1bxfd"]
 [ext_resource type="Texture2D" uid="uid://mnbyo48amdrg" path="res://assets/ui/progressbar_damage.png" id="2_c8kxi"]
 [ext_resource type="Script" uid="uid://c8yfcxulofjv7" path="res://scripts/ui/bar.gd" id="3_1bxfd"]
 [ext_resource type="Texture2D" uid="uid://c1po35do27lm7" path="res://assets/ui/progressbar.png" id="4_1jmjf"]
@@ -13,8 +14,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_1bxfd")
-front_tween_duration = 0.25
-back_tween_duration = 0.5
 
 [node name="DelayTimer" type="Timer" parent="." unique_id=1967049824]
 unique_name_in_owner = true
@@ -23,18 +22,26 @@ one_shot = true
 
 [node name="TextureProgressBar (Back)" type="TextureProgressBar" parent="." unique_id=428685252]
 unique_name_in_owner = true
+material = ExtResource("2_1bxfd")
+custom_minimum_size = Vector2(180, 14)
+custom_maximum_size = Vector2(180, 14)
 layout_mode = 0
 offset_right = 176.0
 offset_bottom = 16.0
-value = 75.0
+step = 4.0
+value = 100.0
 texture_under = ExtResource("1_fimny")
 texture_progress = ExtResource("2_c8kxi")
 script = ExtResource("3_1bxfd")
 
 [node name="TextureProgressBar (Front)" type="TextureProgressBar" parent="." unique_id=457063505]
 unique_name_in_owner = true
+material = ExtResource("2_1bxfd")
+custom_minimum_size = Vector2(180, 14)
+custom_maximum_size = Vector2(180, 14)
 layout_mode = 0
 offset_right = 176.0
 offset_bottom = 16.0
-value = 50.0
+step = 4.0
+value = 100.0
 texture_progress = ExtResource("4_1jmjf")

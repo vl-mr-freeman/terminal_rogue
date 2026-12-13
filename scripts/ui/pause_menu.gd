@@ -2,9 +2,8 @@ class_name PauseMenu extends Control
 
 @export var game_menu: GameMenu
 @export var settings_menu: SettingsMenu
-@export var quit_menu: QuitMenu
 
-@export var audio_stream: AudioStreamPlayer2D
+@onready var audio_stream: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 @onready var _canvas_layer: CanvasLayer = $"CanvasLayer"
 
@@ -14,10 +13,7 @@ func set_visibility(visible: bool) -> void:
 		settings_menu.set_visibility(false)
 
 func _on_touch_screen_button_quit_released() -> void:
-	audio_stream.stream = AudioSources.ERROR
-	audio_stream.play()
-	
-	quit_menu.set_visibility(true)
+	get_tree().reload_current_scene()
 
 func _on_touch_screen_button_settings_released() -> void:
 	audio_stream.stream = AudioSources.BUTTON_PRESSED

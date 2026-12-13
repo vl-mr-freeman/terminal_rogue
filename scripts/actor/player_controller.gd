@@ -60,10 +60,18 @@ func _process(_delta: float) -> void:
 				clamp(current_weapon.fire_rate * bullets_count, 0.1, 1.0) * SaveLoad._save_data._vibration
 			)
 
-func heal(heal: float) -> void:
+func restore_health() -> void:
+	health.restore_health()
+
+func restore_protection() -> void:
+	health.restore_protection()
+	effector_protection.appear()
+
+func heal(healh: float = 0.0, protection: float = 0.0) -> void:
 	audio_stream_heal.pitch_scale = randf_range(0.75, 1.25)
 	audio_stream_heal.play()
-	health.heal(heal)
+	health.heal(healh, protection)
+	
 
 func _on_actor_health_after_take_damage(damage: float) -> void:
 	if !audio_stream_bling.playing:
@@ -74,6 +82,9 @@ func _on_actor_health_after_take_damage(damage: float) -> void:
 	effector_protection.glitch(health._protection_current / health._protection_max)
 	camera_shake.shake(damage / 2)
 
-	if health.is_dead():
-		SaveLoad.delete()
-		get_tree().reload_current_scene()
+	if not health.is_protected():
+		effector_protection.disappear()
+
+	# if health.is_dead():
+	# 	SaveLoad.delete()
+	# 	get_tree().reload_current_scene()

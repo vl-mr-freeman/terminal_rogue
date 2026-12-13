@@ -31,6 +31,9 @@ func heal(health: float, proteciton: float = 0.0) -> void:
 func is_dead() -> bool:
 	return _health_current <= 0
 
+func is_protected() -> bool:
+	return _protection_current > 0
+
 func restore_health() -> void:
 	var previous_health = self._health_current
 

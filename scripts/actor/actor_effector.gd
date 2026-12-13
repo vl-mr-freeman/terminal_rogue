@@ -36,6 +36,19 @@ func glitch(health_ratio: float, duration: float = 1.0) -> void:
 	else:
 		_tween.tween_method(_set_shader_glitch_intensity, _current, rest, duration)
 
+func appear(duration: float = 1.0) -> Tween:
+	_kill_tween()
+	var tween = create_tween()
+	tween.tween_method(_set_shader_materialize, 0.0, 1.0, duration) \
+		.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	return tween
+
+func disappear(duration: float = 1.0) -> Tween:
+	_kill_tween()
+	var tween = create_tween()
+	tween.tween_method(_set_shader_materialize, 1.0, 0.0, duration) \
+		.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	return tween
 
 func set_immediate(health_ratio: float) -> void:
 	health_ratio = clampf(health_ratio, 0.0, 1.0)
@@ -54,6 +67,8 @@ func _set_shader_glitch_intensity(intensity: float) -> void:
 	_current = intensity
 	_mat.set_shader_parameter("glitch_intensity", intensity)
 
+func _set_shader_materialize(value: float) -> void:
+	_mat.set_shader_parameter("materialize", value)
 
 func _on_actor_health_after_health_change(previous: float, current: float, max: float) -> void:
 	set_immediate(current / max)

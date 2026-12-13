@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://cmmcqs0eropda" path="res://scripts/actor/actor_animator.gd" id="6_3xmt4"]
 [ext_resource type="Texture2D" uid="uid://wldsh1pmjgg1" path="res://assets/weapon/shield_red_small.png" id="7_5tjw2"]
 [ext_resource type="Script" uid="uid://b43vtels5n8e2" path="res://scripts/actor/actor_detector.gd" id="7_8nfsp"]
-[ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/actor/enemy/aseprite/shadow_red.png" id="7_q4utq"]
+[ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/other/shadow_red.png" id="7_q4utq"]
 [ext_resource type="Script" uid="uid://pgm1sd3syd54" path="res://scripts/actor/actor_movement.gd" id="8_aiuvl"]
 [ext_resource type="Script" uid="uid://ltvf8d8y81xv" path="res://scripts/actor/actor_health.gd" id="9_irxtc"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="10_tu6yf"]
@@ -23,6 +23,9 @@ height = 20.0
 shader = ExtResource("3_q4utq")
 shader_parameter/glitch_intensity = 0.0
 shader_parameter/hit_burst = 0.0
+shader_parameter/materialize = 1.0
+shader_parameter/fx_glitch = 1.0
+shader_parameter/fx_band = 0.15
 shader_parameter/burst_boost = 0.6
 shader_parameter/glitch_fps = 15.000000665
 shader_parameter/glitch_block = 1.0
@@ -416,6 +419,9 @@ _data = {
 shader = ExtResource("3_q4utq")
 shader_parameter/glitch_intensity = 0.250000011875
 shader_parameter/hit_burst = 0.0
+shader_parameter/materialize = 1.0
+shader_parameter/fx_glitch = 1.0
+shader_parameter/fx_band = 0.15
 shader_parameter/burst_boost = 0.6
 shader_parameter/glitch_fps = 14.0
 shader_parameter/glitch_block = 1.0

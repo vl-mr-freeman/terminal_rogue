@@ -2,24 +2,24 @@
 
 [ext_resource type="Shader" uid="uid://b0a0cd0soggpc" path="res://shaders/rain_glitch_tileset.gdshader" id="1_yekbv"]
 
-[sub_resource type="Image" id="Image_yekbv"]
+[sub_resource type="Image" id="Image_7m23p"]
 data = {
-"data": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"data": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 6, 6, 6, 6, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 2, 2, 2, 2, 2, 2, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 2, 2, 2, 2, 2, 2, 6, 0, 0, 0, 0, 0, 1, 6, 6, 6, 6, 1, 0, 0, 0, 0, 6, 2, 2, 2, 2, 2, 2, 6, 0, 0, 0, 0, 0, 6, 2, 2, 2, 2, 6, 0, 0, 0, 0, 6, 2, 2, 2, 2, 2, 2, 6, 0, 0, 0, 0, 0, 6, 2, 2, 2, 2, 1, 6, 6, 6, 6, 1, 2, 2, 2, 2, 2, 2, 6, 0, 0, 0, 0, 0, 6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 0, 0, 0, 0, 0, 6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 0, 0, 0, 0, 0, 6, 2, 2, 2, 2, 1, 6, 6, 6, 6, 1, 2, 2, 0, 0, 2, 2, 6, 0, 0, 0, 0, 0, 6, 2, 2, 2, 2, 6, 0, 0, 0, 0, 6, 2, 2, 2, 2, 2, 2, 6, 0, 0, 0, 0, 0, 1, 6, 6, 6, 6, 1, 0, 0, 0, 0, 6, 2, 2, 2, 2, 2, 2, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 2, 2, 2, 2, 2, 2, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 2, 2, 2, 2, 2, 2, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 2, 2, 2, 2, 2, 2, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 6, 6, 6, 6, 6, 1, 0),
 "format": "Red8",
-"height": 17,
+"height": 16,
 "mipmaps": false,
-"width": 19
+"width": 23
 }
 
-[sub_resource type="ImageTexture" id="ImageTexture_pogpv"]
-image = SubResource("Image_yekbv")
+[sub_resource type="ImageTexture" id="ImageTexture_jq5kp"]
+image = SubResource("Image_7m23p")
 
 [resource]
 shader = ExtResource("1_yekbv")
 shader_parameter/tile_w = 46.0
 shader_parameter/tile_h = 24.0
 shader_parameter/cell_h = 54.0
-shader_parameter/edge_heights = PackedFloat32Array(24, 0, 16, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/edge_heights = PackedFloat32Array(40, 0, 16, 30, 0, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48)
 shader_parameter/pixel_size = 1.0
 shader_parameter/density = 0.50000002375
 shader_parameter/speed_min = 4.0
@@ -35,14 +35,14 @@ shader_parameter/dim_color = Color(0.19607843, 0.39215687, 0.19607843, 1)
 shader_parameter/line_threshold = 0.5
 shader_parameter/line_boost = 0.8
 shader_parameter/fill_rain = 0.125
-shader_parameter/grid_mask = SubResource("ImageTexture_pogpv")
-shader_parameter/mask_size = Vector2i(19, 17)
-shader_parameter/mask_origin = Vector2i(-29, -14)
+shader_parameter/grid_mask = SubResource("ImageTexture_jq5kp")
+shader_parameter/mask_size = Vector2i(23, 16)
+shader_parameter/mask_origin = Vector2i(-18, -8)
 shader_parameter/grid_origin = Vector2(23, 12)
 shader_parameter/cell_u = Vector2(23, 12)
 shader_parameter/cell_v = Vector2(-23, 12)
 shader_parameter/ground_shift = Vector2(0, 0)
-shader_parameter/glitch_enabled = true
+shader_parameter/glitch_enabled = false
 shader_parameter/glitch_edge = 0.6500000292450601
 shader_parameter/glitch_curve = 1.0
 shader_parameter/glitch_intensity = 0.250000011875

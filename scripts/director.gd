@@ -6,7 +6,8 @@ class_name Director extends Node2D
 @onready var _game_menu: GameMenu = $"GameMenu"
 @onready var _pause_menu: PauseMenu = $"PauseMenu"
 @onready var _settings_menu: SettingsMenu = $"SettingsMenu"
-@onready var _quit_menu: QuitMenu = $"QuitMenu"
+@onready var _statistics_menu: StatisticsMenu = $"StatisticsMenu"
+@onready var _gameover_menu: GameoverMenu = $"GameoverMenu"
 #@onready var _environment_audio: AudioStreamPlayer2D = $"AudioStreamPlayer2D"
 
 @onready var _player_scene: PackedScene = preload("res://scenes/actor/player/player.tscn")
@@ -57,8 +58,9 @@ func _ready() -> void:
 	_game_menu.set_visibility(false)
 	_pause_menu.set_visibility(false)
 	_settings_menu.set_visibility(false)
-	_quit_menu.set_visibility(false)
-	
+	_statistics_menu.set_visibility(false)
+	_gameover_menu.set_visibility(false)
+		
 	# Настройка таймеров
 	_after_next_room_timer.wait_time = 1.0
 	_after_next_room_timer.one_shot = true
@@ -79,7 +81,8 @@ func _ready() -> void:
 	_game_menu.visible = false
 	_pause_menu.visible = false
 	_settings_menu.visible = false
-	_quit_menu.visible = false
+	_statistics_menu.visible = false
+	_gameover_menu.visible = false
 
 	# Создаем первую комнату и начинаем волны
 	var first_room = _tilemap_generator.generate_next_room()
@@ -141,7 +144,7 @@ func _process(delta: float) -> void:
 		var new_room = _tilemap_generator.generate_next_room()
 		add_room_trigger(new_room)
 		
-		_player_controller.health.restore_protection()
+		_player_controller.restore_protection()
 		
 		var previous_trigger = _triggers.front()
 		if previous_trigger:

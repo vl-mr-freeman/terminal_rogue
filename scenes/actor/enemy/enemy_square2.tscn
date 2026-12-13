@@ -11,7 +11,7 @@
 [ext_resource type="Shader" uid="uid://qsyuovow4t2r" path="res://shaders/glitch_sprite.gdshader" id="8_fx7lk"]
 [ext_resource type="Script" uid="uid://pgm1sd3syd54" path="res://scripts/actor/actor_movement.gd" id="9_bmvmx"]
 [ext_resource type="Script" uid="uid://ltvf8d8y81xv" path="res://scripts/actor/actor_health.gd" id="10_p056n"]
-[ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/actor/enemy/aseprite/shadow_red.png" id="10_vpr8r"]
+[ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/other/shadow_red.png" id="10_vpr8r"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="11_q70rn"]
 [ext_resource type="Script" uid="uid://dylxwbngibnom" path="res://scripts/actor/actor_aimer.gd" id="12_en1dp"]
 [ext_resource type="Script" uid="uid://dv2cdp1ks5cjq" path="res://scripts/actor/actor_effector.gd" id="13_p6hfl"]
