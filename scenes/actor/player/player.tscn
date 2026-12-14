@@ -2,24 +2,24 @@
 
 [ext_resource type="Script" uid="uid://ct14n3pajnjc6" path="res://scripts/actor/player_controller.gd" id="1_45651"]
 [ext_resource type="Script" uid="uid://pgm1sd3syd54" path="res://scripts/actor/actor_movement.gd" id="1_itu6y"]
-[ext_resource type="AnimationNodeStateMachine" uid="uid://bd2d2emvvqapf" path="res://animations/actor/actor.tres" id="3_fruo1"]
-[ext_resource type="Shader" uid="uid://qsyuovow4t2r" path="res://shaders/glitch_sprite.gdshader" id="4_3d01t"]
+[ext_resource type="AnimationNodeStateMachine" uid="uid://bd2d2emvvqapf" path="res://assets/animations/actor/actor.tres" id="3_fruo1"]
+[ext_resource type="Shader" uid="uid://qsyuovow4t2r" path="res://assets/shaders/glitch_sprite.gdshader" id="4_3d01t"]
 [ext_resource type="Script" uid="uid://cmmcqs0eropda" path="res://scripts/actor/actor_animator.gd" id="4_rwg1c"]
-[ext_resource type="Texture2D" uid="uid://vigl3dpj8e55" path="res://assets/actor/player/player.png" id="5_3d01t"]
+[ext_resource type="Texture2D" uid="uid://vigl3dpj8e55" path="res://assets/sprites/actor/player/player.png" id="5_3d01t"]
 [ext_resource type="Script" uid="uid://b43vtels5n8e2" path="res://scripts/actor/actor_detector.gd" id="6_45651"]
 [ext_resource type="Script" uid="uid://ltvf8d8y81xv" path="res://scripts/actor/actor_health.gd" id="6_egpl5"]
-[ext_resource type="Texture2D" uid="uid://d1twxtsbaraly" path="res://assets/other/shadow_green.png" id="7_8heeg"]
+[ext_resource type="Texture2D" uid="uid://d1twxtsbaraly" path="res://assets/sprites/other/shadow_green.png" id="7_8heeg"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="7_itu6y"]
-[ext_resource type="Texture2D" uid="uid://bldu180ejturg" path="res://assets/weapon/shield_green.png" id="7_vtuy4"]
+[ext_resource type="Texture2D" uid="uid://bldu180ejturg" path="res://assets/sprites/weapon/shield_green.png" id="7_vtuy4"]
 [ext_resource type="Script" uid="uid://dg0ual8lc7p1i" path="res://scripts/actor/abilities/ability_makedonian.gd" id="10_da3jf"]
 [ext_resource type="Script" uid="uid://dylxwbngibnom" path="res://scripts/actor/actor_aimer.gd" id="10_r3jy3"]
 [ext_resource type="Script" uid="uid://dv2cdp1ks5cjq" path="res://scripts/actor/actor_effector.gd" id="11_x0gpd"]
 [ext_resource type="Script" uid="uid://bovrtd83imkic" path="res://scripts/actor/actor_shake.gd" id="12_da11b"]
-[ext_resource type="AudioStream" uid="uid://yn56ns5mwcy1" path="res://audio/environment.mp3" id="14_ct7pk"]
+[ext_resource type="AudioStream" uid="uid://yn56ns5mwcy1" path="res://assets/audio/environment.mp3" id="14_ct7pk"]
 [ext_resource type="Script" uid="uid://xxobklnlc7ey" path="res://scripts/environment_audio.gd" id="15_g3dy0"]
-[ext_resource type="AudioStream" uid="uid://o3xhnwr0t0uv" path="res://audio/heal.mp3" id="16_g3dy0"]
-[ext_resource type="AudioStream" uid="uid://cligsnucc5s73" path="res://audio/ability.mp3" id="17_61tam"]
-[ext_resource type="AudioStream" uid="uid://duhhblb20e8jd" path="res://audio/bling.mp3" id="17_ab35v"]
+[ext_resource type="AudioStream" uid="uid://duhhblb20e8jd" path="res://assets/audio/bling.mp3" id="17_ab35v"]
+[ext_resource type="AudioStream" uid="uid://eqc62wd8mqjp" path="res://assets/audio/heal.sfxr" id="18_8heeg"]
+[ext_resource type="AudioStream" uid="uid://b3tc5r0gpsron" path="res://assets/audio/ability_start.sfxr" id="19_8heeg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4mfkd"]
 radius = 7.0
@@ -472,7 +472,7 @@ radius = 300.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_insbl"]
 height = 46.0
 
-[node name="Player Controller" type="CharacterBody2D" unique_id=1095912512 groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1095912512 groups=["Player"]]
 y_sort_enabled = true
 collision_layer = 0
 collision_mask = 3
@@ -628,10 +628,10 @@ script = ExtResource("15_g3dy0")
 health = NodePath("../ActorHealth")
 
 [node name="AudioStreamPlayer2D (Heal)" type="AudioStreamPlayer2D" parent="." unique_id=118280003]
-stream = ExtResource("16_g3dy0")
+stream = ExtResource("18_8heeg")
 
 [node name="AudioStreamPlayer2D (Ability)" type="AudioStreamPlayer2D" parent="." unique_id=1338735377]
-stream = ExtResource("17_61tam")
+stream = ExtResource("19_8heeg")
 
 [node name="AudioStreamPlayer2D (Bling)" type="AudioStreamPlayer2D" parent="." unique_id=1571278522]
 stream = ExtResource("17_ab35v")

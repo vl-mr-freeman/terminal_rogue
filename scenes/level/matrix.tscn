@@ -1,25 +1,25 @@
 [gd_scene format=3 uid="uid://bdf8lrfvpdl88"]
 
 [ext_resource type="Script" uid="uid://07p7kkqw3lnx" path="res://scripts/director.gd" id="1_5bliq"]
-[ext_resource type="PackedScene" uid="uid://b3vdok164iwe4" path="res://scenes/ui/menu.tscn" id="2_m1jwc"]
+[ext_resource type="PackedScene" uid="uid://b3vdok164iwe4" path="res://scenes/ui/menu/menu.tscn" id="2_m1jwc"]
 [ext_resource type="Script" uid="uid://dyogwbtibuiac" path="res://scripts/utils/tilemap_generator.gd" id="5_6jjd3"]
-[ext_resource type="TileSet" uid="uid://cmaa4g43cbrhn" path="res://tilesets/floor_tileset.tres" id="6_3a53q"]
+[ext_resource type="TileSet" uid="uid://cmaa4g43cbrhn" path="res://assets/tilesets/floor_tileset.tres" id="6_3a53q"]
 [ext_resource type="Script" uid="uid://u35cx46ff4i2" path="res://scripts/utils/tilemap_spawner.gd" id="8_1a5x7"]
 [ext_resource type="Script" uid="uid://b84pd45cngo3c" path="res://scripts/tilemap_grid.gd" id="9_6sbh7"]
 [ext_resource type="PackedScene" uid="uid://bp0ocsulst6fr" path="res://scenes/actor/enemy/enemy_square.tscn" id="9_o34t1"]
 [ext_resource type="Script" uid="uid://bplavg053r1fa" path="res://scripts/utils/tile_variant.gd" id="9_t8485"]
 [ext_resource type="PackedScene" uid="uid://csk54rbc5onda" path="res://scenes/weapon/autogun.tscn" id="10_2w7b4"]
-[ext_resource type="Material" uid="uid://34p15uib3gbx" path="res://materials/rain_glitch_tileset.tres" id="10_5gv6d"]
+[ext_resource type="Material" uid="uid://34p15uib3gbx" path="res://assets/materials/rain_glitch_tileset.tres" id="10_5gv6d"]
 [ext_resource type="PackedScene" uid="uid://dmcd4dycgxtpx" path="res://scenes/actor/enemy/enemy_circle2.tscn" id="11_6sbh7"]
 [ext_resource type="PackedScene" uid="uid://crq8j7te7os34" path="res://scenes/weapon/rifle.tscn" id="11_vdnif"]
 [ext_resource type="PackedScene" uid="uid://b33drci8du64q" path="res://scenes/weapon/shotgun.tscn" id="12_6sbh7"]
-[ext_resource type="TileSet" uid="uid://bgjg10qc1hx2i" path="res://tilesets/wall_tileset.tres" id="14_6bpv7"]
+[ext_resource type="TileSet" uid="uid://bgjg10qc1hx2i" path="res://assets/tilesets/wall_tileset.tres" id="14_6bpv7"]
 [ext_resource type="PackedScene" uid="uid://c2qd662hn2ub6" path="res://scenes/weapon/coilgun.tscn" id="14_6sbh7"]
-[ext_resource type="TileSet" uid="uid://bm5ge2ot81844" path="res://tilesets/obstacle_low_tileset.tres" id="15_82vwx"]
-[ext_resource type="TileSet" uid="uid://b8kh8dcg1waaw" path="res://tilesets/interactive_tileset.tres" id="15_gg1wd"]
+[ext_resource type="TileSet" uid="uid://bm5ge2ot81844" path="res://assets/tilesets/obstacle_low_tileset.tres" id="15_82vwx"]
+[ext_resource type="TileSet" uid="uid://b8kh8dcg1waaw" path="res://assets/tilesets/interactive_tileset.tres" id="15_gg1wd"]
 [ext_resource type="PackedScene" uid="uid://x7ebogyk3nuj" path="res://scenes/weapon/launcher.tscn" id="16_3a53q"]
 [ext_resource type="PackedScene" uid="uid://cmddss8kmmnro" path="res://scenes/weapon/mp5.tscn" id="16_5gv6d"]
-[ext_resource type="TileSet" uid="uid://dwpoj0x8qxawp" path="res://tilesets/obstacle_high_tileset.tres" id="16_yl14x"]
+[ext_resource type="TileSet" uid="uid://dwpoj0x8qxawp" path="res://assets/tilesets/obstacle_high_tileset.tres" id="16_yl14x"]
 [ext_resource type="PackedScene" uid="uid://c8d4p641c0psv" path="res://scenes/weapon/p90.tscn" id="17_snurj"]
 [ext_resource type="PackedScene" uid="uid://d1w57o3f5434k" path="res://scenes/weapon/pioner.tscn" id="18_t8485"]
 [ext_resource type="PackedScene" uid="uid://dytgkbiy6ipuk" path="res://scenes/weapon/smg.tscn" id="19_mtlon"]
@@ -97,7 +97,8 @@ metadata/_custom_type_script = "uid://bplavg053r1fa"
 y_sort_enabled = true
 script = ExtResource("1_5bliq")
 
-[node name="Menu" parent="." unique_id=1096542956 instance=ExtResource("2_m1jwc")]
+[node name="Menu" parent="." unique_id=1096542956 node_paths=PackedStringArray("director") instance=ExtResource("2_m1jwc")]
+director = NodePath("..")
 
 [node name="Tilemap Generator" type="Node2D" parent="." unique_id=1914956526 node_paths=PackedStringArray("floor_layer", "wall_layer", "obstacle_low_layer", "obstacle_high_layer", "interactive_layer")]
 self_modulate = Color(1, 1, 1, 0)
@@ -190,7 +191,6 @@ spawn_probabilities = Dictionary[String, float]({
 "enemy_triangle": 0.167,
 "enemy_triangle2": 0.167
 })
-is_active = false
 metadata/_custom_type_script = "uid://u35cx46ff4i2"
 
 [connection signal="changed" from="Tilemap Generator/Floor" to="Tilemap Generator/Floor" method="_on_changed"]

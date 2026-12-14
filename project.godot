@@ -31,8 +31,8 @@ buses/default_bus_layout=""
 
 AudioSources="*res://scripts/utils/audio_sources.gd"
 SaveLoad="*res://scripts/save/save_load.gd"
-GlobalBus="*uid://btsfpgvn6lb45"
-PlayerEvents="*uid://c75av4wg038nc"
+MenuEvents="*uid://dmj3kjn8esvcd"
+Sfx="*uid://b64mcw4g5cksi"
 
 [display]
 
@@ -51,16 +51,6 @@ project/assembly_name="Terminal Rogue"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/AS2P/plugin.cfg", "res://addons/AsepriteWizard/plugin.cfg", "res://addons/gdfxr/plugin.cfg")
-
-[file_customization]
-
-folder_colors={
-"res://animations/": "red",
-"res://assets/": "blue",
-"res://audio/": "purple",
-"res://scenes/": "orange",
-"res://scripts/": "yellow"
-}
 
 [global_group]
 

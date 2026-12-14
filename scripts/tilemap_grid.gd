@@ -1,52 +1,36 @@
 @tool
-## Передаёт шейдеру маску занятости (1 пиксель = 1 клетка ромбовой решётки,
-## R8 = строка атласа + 1, 0 = пусто). Не зависит от Tile Layout (Diamond / Stacked / Stacked Offset).
-## Обновляется событием _update_cells (игра + редактор), точечно правит изменённые клетки.
 extends TileMapLayer
 
-const MAX_LEVELS := 16 # должно совпадать с шейдером
-const PAD := 4 # запас вокруг карты, чтобы небольшой рост не пересоздавал текстуру
+const MAX_LEVELS := 16
+const PAD := 4
 
 @export var rain_material: ShaderMaterial:
 	set(v):
 		rain_material = v
 		_request_full()
 
-## Высота вертикального ребра для каждой строки атласа (px): [пол, выступ, стена, ещё выше ...]
-## Строка атласа = индекс в массиве. Если значений меньше, чем строк, берётся последнее.
 @export var edge_heights := PackedFloat32Array([0.0, 16.0, 30.0, 44.0]):
 	set(v):
 		edge_heights = v
 		_request_full()
 
-## Брать tile_w / tile_h из tile_set.tile_size и cell_h из размера региона атласа
 @export var auto_tile_params := false:
 	set(v):
 		auto_tile_params = v
 		_request_full()
 
-## Кнопка: выводит маску в Output (. = пусто, цифра = уровень)
-@export var print_mask := false:
-	set(v):
-		if v:
-			_print_mask.call_deferred()
-		print_mask = false
-
 var _image: Image
 var _texture: ImageTexture
-var _rect := Rect2i() # область маски в координатах решётки
-var _pending := {} # Vector2i (клетка) -> true
+var _rect := Rect2i()
+var _pending := {}
 var _full := true
 var _flush_queued := false
 var _warned := false
-
 
 func _ready() -> void:
 	set_notify_transform(true)
 	_request_full()
 
-
-# Движок вызывает это при ЛЮБОМ изменении клеток или tile_set (игра + редактор)
 func _update_cells(coords: Array[Vector2i], forced_cleanup: bool) -> void:
 	if forced_cleanup or coords.size() > 512:
 		_full = true
@@ -54,7 +38,6 @@ func _update_cells(coords: Array[Vector2i], forced_cleanup: bool) -> void:
 		for c in coords:
 			_pending[c] = true
 	_queue_flush()
-
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSFORM_CHANGED:
@@ -64,23 +47,19 @@ func _notification(what: int) -> void:
 	elif what == NOTIFICATION_ENTER_TREE:
 		_request_full()
 
-
 func _get_mat() -> ShaderMaterial:
 	return rain_material if rain_material else material as ShaderMaterial
-
 
 func _request_full() -> void:
 	_full = true
 	if is_inside_tree():
 		_queue_flush()
 
-
 func _queue_flush() -> void:
 	if _flush_queued:
 		return
 	_flush_queued = true
-	_flush.call_deferred() # один пересчёт за кадр, сколько бы клеток ни менялось
-
+	_flush.call_deferred()
 
 func _flush() -> void:
 	_flush_queued = false
@@ -95,18 +74,12 @@ func _flush() -> void:
 		_rebuild(mat)
 	_push_grid_params(mat)
 
-
-# ---------- решётка ----------
-
 func _half() -> Vector2:
 	var ts := Vector2i(48, 24)
 	if tile_set:
 		ts = tile_set.tile_size
 	return Vector2(ts) * 0.5
 
-
-## Клетка TileMap -> координаты ромбовой решётки (a, b).
-## В Diamond Down совпадает с самой клеткой, в Stacked даёт правильную линейную сетку.
 func _lattice(c: Vector2i) -> Vector2i:
 	var h := _half()
 	var p := map_to_local(c) - map_to_local(Vector2i.ZERO)
@@ -117,15 +90,11 @@ func _lattice(c: Vector2i) -> Vector2i:
 		push_warning("Glitch mask: шаг сетки не совпадает с tile_set.tile_size (a=%f b=%f). Проверь tile_shape = Isometric и tile_size." % [a, b])
 	return Vector2i(roundi(a), roundi(b))
 
-
-## Уровень клетки: 0 = пусто, иначе строка атласа + 1
 func _level(c: Vector2i) -> int:
 	if get_cell_source_id(c) < 0:
 		return 0
 	return clampi(get_cell_atlas_coords(c).y + 1, 1, MAX_LEVELS)
 
-
-## Точечное обновление. false = клетка вне текущей маски, нужна пересборка.
 func _patch() -> bool:
 	for c: Vector2i in _pending.keys():
 		var l := _lattice(c)
@@ -172,10 +141,8 @@ func _rebuild(mat: ShaderMaterial) -> void:
 	mat.set_shader_parameter("mask_size", _rect.size)
 	mat.set_shader_parameter("mask_origin", _rect.position)
 
-
 func _push_grid_params(mat: ShaderMaterial) -> void:
 	var h := _half()
-	# линейный базис ромбовой решётки в мировых координатах (учитывает scale/rotation ноды)
 	mat.set_shader_parameter("grid_origin", to_global(map_to_local(Vector2i.ZERO)))
 	mat.set_shader_parameter("cell_u", global_transform.basis_xform(Vector2(h.x, h.y)))
 	mat.set_shader_parameter("cell_v", global_transform.basis_xform(Vector2(-h.x, h.y)))
@@ -195,16 +162,3 @@ func _push_grid_params(mat: ShaderMaterial) -> void:
 			if src:
 				mat.set_shader_parameter("cell_h", float(src.texture_region_size.y))
 				break
-
-
-func _print_mask() -> void:
-	if _image == null:
-		print("MASK: пусто")
-		return
-	print("MASK rect=", _rect)
-	for y in _rect.size.y:
-		var line := ""
-		for x in _rect.size.x:
-			var l := int(_image.get_pixel(x, y).r * 255.0 + 0.5)
-			line += "." if l == 0 else String.num_int64(l, 16)
-		print(line)

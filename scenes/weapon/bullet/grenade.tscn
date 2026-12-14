@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dmkdyfyqkfshg"]
 
 [ext_resource type="Script" uid="uid://calltwpwt2kbn" path="res://scripts/weapon/grenade.gd" id="1_x2p08"]
-[ext_resource type="Texture2D" uid="uid://bm8bwrhwen2wq" path="res://assets/weapon/bullet/grenade.png" id="2_x2p08"]
+[ext_resource type="Texture2D" uid="uid://bm8bwrhwen2wq" path="res://assets/sprites/weapon/bullet/grenade.png" id="2_x2p08"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hxwj"]
 size = Vector2(5, 3)

@@ -1,0 +1,252 @@
+[gd_scene format=3 uid="uid://blqafrdnm7xks"]
+
+[ext_resource type="Script" uid="uid://io1di72dk4qn" path="res://scripts/ui/menu/ingame_menu.gd" id="1_3rbob"]
+[ext_resource type="Script" uid="uid://c38xjeb4ndo2" path="res://scripts/ui/other/virtual_joystick.gd" id="1_5s0hc"]
+[ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://assets/materials/glitch_ui_texture.tres" id="2_52cgs"]
+[ext_resource type="PackedScene" uid="uid://brsh04iya8us6" path="res://scenes/ui/other/bar.tscn" id="2_ev2uk"]
+[ext_resource type="Texture2D" uid="uid://85nhl58g2m5f" path="res://assets/sprites/ui/heart.png" id="2_nrj1f"]
+[ext_resource type="Texture2D" uid="uid://d32qc13vnl3ei" path="res://assets/sprites/ui/joystick_border.png" id="2_vtvlb"]
+[ext_resource type="Texture2D" uid="uid://big7f8edtts7i" path="res://assets/sprites/ui/joystick_stick.png" id="3_vtvlb"]
+[ext_resource type="Texture2D" uid="uid://dqmk6g8x4p3dn" path="res://assets/sprites/ui/joystick_stick_pressed.png" id="4_vtvlb"]
+[ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/glitch_ui_button.tres" id="5_knjun"]
+[ext_resource type="Texture2D" uid="uid://dj8fxpovtau06" path="res://assets/sprites/ui/shoot.png" id="8_ah5xx"]
+[ext_resource type="Texture2D" uid="uid://bfpacoul7xh6n" path="res://assets/sprites/ui/pause_pressed.png" id="9_to44m"]
+[ext_resource type="Texture2D" uid="uid://c52p5gw5eme2x" path="res://assets/sprites/ui/skill.png" id="10_nrj1f"]
+[ext_resource type="Texture2D" uid="uid://br5ck65tko8i0" path="res://assets/sprites/ui/switch.png" id="10_to44m"]
+[ext_resource type="Texture2D" uid="uid://vxtjl8ybx1ay" path="res://assets/sprites/ui/shoot_pressed.png" id="11_6ci2i"]
+[ext_resource type="Texture2D" uid="uid://bt4d4vlv0it8s" path="res://assets/sprites/ui/pause.png" id="11_idx1i"]
+[ext_resource type="Texture2D" uid="uid://by4m66dxvk0up" path="res://assets/sprites/ui/switch_pressed.png" id="13_idx1i"]
+[ext_resource type="Texture2D" uid="uid://ceu1pf3ietoh1" path="res://assets/sprites/ui/shield.png" id="14_idx1i"]
+[ext_resource type="Texture2D" uid="uid://hq14d2tb1ckm" path="res://assets/sprites/ui/skill_pressed.png" id="15_pvm57"]
+[ext_resource type="Texture2D" uid="uid://bs8oeypq2ghaw" path="res://assets/sprites/ui/save.png" id="18_ev2uk"]
+[ext_resource type="FontFile" uid="uid://cmq68xrk2odb8" path="res://assets/fonts/E-SQUARE.otf" id="18_trydy"]
+[ext_resource type="Texture2D" uid="uid://363xg3kuhllx" path="res://assets/sprites/ui/save_negative.png" id="19_ev2uk"]
+
+[sub_resource type="Animation" id="Animation_trydy"]
+resource_name = "Blink"
+length = 0.26666668
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("18_ev2uk"), ExtResource("19_ev2uk")]
+}
+
+[sub_resource type="Animation" id="Animation_knjun"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("18_ev2uk")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ev2uk"]
+_data = {
+&"Blink": SubResource("Animation_trydy"),
+&"RESET": SubResource("Animation_knjun")
+}
+
+[node name="Control (MenuInGame)" type="Control" unique_id=902423702]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3rbob")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=301467116]
+
+[node name="VBoxContainer (Statistics)" type="VBoxContainer" parent="CanvasLayer" unique_id=728848683]
+custom_minimum_size = Vector2(196, 36)
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 212.0
+offset_bottom = 52.0
+
+[node name="HBoxContainer (Health)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer (Statistics)" unique_id=1944058059]
+custom_minimum_size = Vector2(196, 16)
+layout_mode = 2
+
+[node name="TextureRect (Heart)" type="TextureRect" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Health)" unique_id=816093389]
+material = ExtResource("2_52cgs")
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_nrj1f")
+
+[node name="Bar (Health)" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Health)" unique_id=516840297 instance=ExtResource("2_ev2uk")]
+custom_minimum_size = Vector2(180, 4)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer (Statistics)" unique_id=1655406629]
+layout_mode = 2
+
+[node name="TextureRect (Shield)" type="TextureRect" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer" unique_id=1937725823]
+material = ExtResource("2_52cgs")
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("14_idx1i")
+
+[node name="Bar (Protection)" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer" unique_id=1264303299 instance=ExtResource("2_ev2uk")]
+custom_minimum_size = Vector2(180, 14)
+layout_mode = 2
+
+[node name="Container (Pause)" type="Container" parent="CanvasLayer" unique_id=93726638]
+custom_minimum_size = Vector2(42, 42)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -58.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 58.0
+grow_horizontal = 0
+
+[node name="TouchScreenButton (Pause)" type="TouchScreenButton" parent="CanvasLayer/Container (Pause)" unique_id=490505318]
+material = ExtResource("5_knjun")
+texture_normal = ExtResource("11_idx1i")
+texture_pressed = ExtResource("9_to44m")
+
+[node name="Label (SegmentCount)" type="Label" parent="CanvasLayer" unique_id=632790297]
+visible = false
+offset_left = 275.0
+offset_top = 23.0
+offset_right = 389.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0.521569, 1, 0.521569, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("18_trydy")
+theme_override_font_sizes/font_size = 24
+text = "1 Segment"
+
+[node name="Container (Buttons)" type="Container" parent="CanvasLayer" unique_id=1327190045]
+custom_minimum_size = Vector2(128, 128)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -144.0
+offset_right = -16.0
+offset_bottom = -15.999939
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TextureProgressBar (Shoot)" type="TextureProgressBar" parent="CanvasLayer/Container (Buttons)" unique_id=1162239851]
+material = ExtResource("5_knjun")
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(64, 64)
+step = 0.01
+value = 50.0
+fill_mode = 3
+texture_under = ExtResource("8_ah5xx")
+texture_progress = ExtResource("11_6ci2i")
+
+[node name="TouchScreenButton (Shoot)" type="TouchScreenButton" parent="CanvasLayer/Container (Buttons)" unique_id=468296525]
+material = ExtResource("5_knjun")
+position = Vector2(64, 64)
+texture_normal = ExtResource("8_ah5xx")
+texture_pressed = ExtResource("11_6ci2i")
+action = "shoot"
+metadata/no_sfx = true
+
+[node name="TouchScreenButton (Switch)" type="TouchScreenButton" parent="CanvasLayer/Container (Buttons)" unique_id=71364540]
+material = ExtResource("5_knjun")
+position = Vector2(86, 0)
+texture_normal = ExtResource("10_to44m")
+texture_pressed = ExtResource("13_idx1i")
+action = "equip"
+metadata/no_sfx = true
+
+[node name="TextureProgressBar (Skill)" type="TextureProgressBar" parent="CanvasLayer/Container (Buttons)" unique_id=775890954]
+material = ExtResource("5_knjun")
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(42, 42)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 86)
+value = 50.0
+fill_mode = 3
+texture_under = ExtResource("10_nrj1f")
+texture_progress = ExtResource("15_pvm57")
+
+[node name="TouchScreenButton (Skill)" type="TouchScreenButton" parent="CanvasLayer/Container (Buttons)" unique_id=2042812528]
+material = ExtResource("5_knjun")
+position = Vector2(0, 86)
+texture_normal = ExtResource("10_nrj1f")
+texture_pressed = ExtResource("15_pvm57")
+action = "ability"
+metadata/no_sfx = true
+
+[node name="TextureRect (Skill)" type="TextureRect" parent="CanvasLayer/Container (Buttons)" unique_id=846463463]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+custom_maximum_size = Vector2(24, 24)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(9, 96)
+texture = ExtResource("14_idx1i")
+
+[node name="UIJoystick" type="Control" parent="CanvasLayer" unique_id=1632780086]
+material = ExtResource("5_knjun")
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -144.0
+offset_right = 144.0
+offset_bottom = -16.0
+grow_vertical = 0
+script = ExtResource("1_5s0hc")
+base_texture = ExtResource("2_vtvlb")
+stick_texture = ExtResource("3_vtvlb")
+stick_pressed_texture = ExtResource("4_vtvlb")
+max_distance = 32.0
+deadzone = 4.0
+return_speed = 16.0
+metadata/_custom_type_script = "uid://c38xjeb4ndo2"
+
+[node name="TextureRect (Save)" type="TextureRect" parent="CanvasLayer" unique_id=2090681915]
+material = ExtResource("2_52cgs")
+custom_minimum_size = Vector2(24, 24)
+custom_maximum_size = Vector2(24, 24)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = 24.0
+offset_right = 12.0
+offset_bottom = 48.0
+grow_horizontal = 2
+texture = ExtResource("18_ev2uk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/TextureRect (Save)" unique_id=10621878]
+libraries/ = SubResource("AnimationLibrary_ev2uk")
+autoplay = &"Blink"
+
+[connection signal="released" from="CanvasLayer/Container (Pause)/TouchScreenButton (Pause)" to="." method="_on_touch_screen_button_pause_released"]
+[connection signal="joystick_moved" from="CanvasLayer/UIJoystick" to="CanvasLayer/UIJoystick" method="_on_joystick_moved"]

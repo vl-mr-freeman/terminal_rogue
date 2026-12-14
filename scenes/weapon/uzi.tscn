@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_22hi3"]
 [ext_resource type="PackedScene" uid="uid://86gukhbcc4xq" path="res://scenes/weapon/bullet/medium_bullet.tscn" id="2_amcgn"]
-[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://shaders/outline.gdshader" id="3_amcgn"]
-[ext_resource type="Texture2D" uid="uid://6rlejnkv3gtw" path="res://assets/weapon/uzi.png" id="4_22hi3"]
-[ext_resource type="AudioStream" uid="uid://cge6qs4w5i8lh" path="res://audio/SFX_Gunshots/20-WEAPON_1.mp3" id="5_amcgn"]
-[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/other/shadow_white.png" id="6_51vyd"]
+[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="3_amcgn"]
+[ext_resource type="Texture2D" uid="uid://6rlejnkv3gtw" path="res://assets/sprites/weapon/uzi.png" id="4_22hi3"]
+[ext_resource type="AudioStream" uid="uid://cge6qs4w5i8lh" path="res://assets/audio/SFX_Gunshots/20-WEAPON_1.mp3" id="5_amcgn"]
+[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/other/shadow_white.png" id="6_51vyd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
 resource_local_to_scene = true

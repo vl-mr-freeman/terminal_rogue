@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://cvansj1carqg4"
+path="res://.godot/imported/button_pressed.sfxr-389de82b20f7a6aacd8d5a3bbaebd35b.sample"
+
+[deps]
+
+source_file="res://assets/audio/button_pressed.sfxr"
+dest_files=["res://.godot/imported/button_pressed.sfxr-389de82b20f7a6aacd8d5a3bbaebd35b.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

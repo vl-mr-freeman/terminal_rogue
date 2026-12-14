@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://dbrah555y54tb"
+path="res://.godot/imported/floor_gb.aseprite-1304b8a8583be86eb5e9596b5a721654.res"
+
+[deps]
+
+source_file="res://assets/sprites/obstacles/floor_gb.aseprite"
+dest_files=["res://.godot/imported/floor_gb.aseprite-1304b8a8583be86eb5e9596b5a721654.res"]
+
+[params]
+

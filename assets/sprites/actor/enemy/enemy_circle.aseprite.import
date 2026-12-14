@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://cuiofmxgu63nh"
+path="res://.godot/imported/enemy_circle.aseprite-44a91eda1dbefbf8b078d340220d8ffe.res"
+
+[deps]
+
+source_file="res://assets/sprites/actor/enemy/enemy_circle.aseprite"
+dest_files=["res://.godot/imported/enemy_circle.aseprite-44a91eda1dbefbf8b078d340220d8ffe.res"]
+
+[params]
+

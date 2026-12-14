@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://b33drci8du64q"]
 
-[ext_resource type="Texture2D" uid="uid://bbhto01k2173p" path="res://assets/weapon/shotgun.png" id="1_m25pm"]
+[ext_resource type="Texture2D" uid="uid://bbhto01k2173p" path="res://assets/sprites/weapon/shotgun.png" id="1_m25pm"]
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="2_yy7hw"]
 [ext_resource type="PackedScene" uid="uid://dftkr7xbimjpf" path="res://scenes/weapon/bullet/light_bullet.tscn" id="3_m25pm"]
-[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://shaders/outline.gdshader" id="3_x47sy"]
-[ext_resource type="AudioStream" uid="uid://c4qt57sr4fues" path="res://audio/SFX_Gunshots/Retro Weapon Gun LoFi 03.mp3" id="5_x47sy"]
-[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/other/shadow_white.png" id="6_3ljgj"]
+[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="3_x47sy"]
+[ext_resource type="AudioStream" uid="uid://c4qt57sr4fues" path="res://assets/audio/SFX_Gunshots/Retro Weapon Gun LoFi 03.mp3" id="5_x47sy"]
+[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/other/shadow_white.png" id="6_3ljgj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
 resource_local_to_scene = true

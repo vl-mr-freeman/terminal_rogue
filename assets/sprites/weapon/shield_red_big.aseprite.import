@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://c42v73t14ctta"
+path="res://.godot/imported/shield_red_big.aseprite-9646869de77a937f72da6dcfaaf11009.res"
+
+[deps]
+
+source_file="res://assets/sprites/weapon/shield_red_big.aseprite"
+dest_files=["res://.godot/imported/shield_red_big.aseprite-9646869de77a937f72da6dcfaaf11009.res"]
+
+[params]
+

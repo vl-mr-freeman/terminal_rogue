@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_7adle"]
 [ext_resource type="PackedScene" uid="uid://86gukhbcc4xq" path="res://scenes/weapon/bullet/medium_bullet.tscn" id="2_hxu38"]
-[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://shaders/outline.gdshader" id="3_hxu38"]
-[ext_resource type="Texture2D" uid="uid://s5ys2tsrb3u6" path="res://assets/weapon/coilgun.png" id="4_7adle"]
-[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/other/shadow_white.png" id="5_at85o"]
-[ext_resource type="AudioStream" uid="uid://eo2npgx635cb" path="res://audio/SFX_Gunshots/NES-Sfx_Gunshot_02.mp3" id="5_hxu38"]
+[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="3_hxu38"]
+[ext_resource type="Texture2D" uid="uid://s5ys2tsrb3u6" path="res://assets/sprites/weapon/coilgun.png" id="4_7adle"]
+[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/other/shadow_white.png" id="5_at85o"]
+[ext_resource type="AudioStream" uid="uid://eo2npgx635cb" path="res://assets/audio/SFX_Gunshots/NES-Sfx_Gunshot_02.mp3" id="5_hxu38"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
 resource_local_to_scene = true

@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_ersj5"]
 [ext_resource type="PackedScene" uid="uid://dftkr7xbimjpf" path="res://scenes/weapon/bullet/light_bullet.tscn" id="2_wmbu3"]
-[ext_resource type="Texture2D" uid="uid://ducolv6rwbs4w" path="res://assets/weapon/autogun.png" id="3_ly1a2"]
-[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://shaders/outline.gdshader" id="3_wmbu3"]
-[ext_resource type="AudioStream" uid="uid://b1oh6x4j78hft" path="res://audio/SFX_Gunshots/Single_Gunshot_02.mp3" id="5_ly1a2"]
-[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/other/shadow_white.png" id="5_pxitr"]
+[ext_resource type="Texture2D" uid="uid://ducolv6rwbs4w" path="res://assets/sprites/weapon/autogun.png" id="3_ly1a2"]
+[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="3_wmbu3"]
+[ext_resource type="AudioStream" uid="uid://b1oh6x4j78hft" path="res://assets/audio/SFX_Gunshots/Single_Gunshot_02.mp3" id="5_ly1a2"]
+[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/other/shadow_white.png" id="5_pxitr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
 resource_local_to_scene = true

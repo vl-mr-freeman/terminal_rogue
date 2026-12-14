@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://86gukhbcc4xq"]
 
 [ext_resource type="Script" uid="uid://bu1i5wfbku855" path="res://scripts/weapon/bullet.gd" id="1_rkpg5"]
-[ext_resource type="Texture2D" uid="uid://csv5b7nxdftpu" path="res://assets/weapon/bullet/bullet_medium.png" id="2_7upuw"]
+[ext_resource type="Texture2D" uid="uid://csv5b7nxdftpu" path="res://assets/sprites/weapon/bullet/bullet_medium.png" id="2_7upuw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hxwj"]
 size = Vector2(7, 5)

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://21eowaxcj7je"]
+
+[ext_resource type="Script" uid="uid://c588e2espwp34" path="res://scripts/ui/menu/gameover_menu.gd" id="1_re26l"]
+[ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/glitch_ui_background.tres" id="2_dvidh"]
+[ext_resource type="Texture2D" uid="uid://bdvjh8owbmfq6" path="res://assets/sprites/ui/gameover_background.png" id="3_th27l"]
+[ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/resume.png" id="4_eq1ft"]
+[ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/resume_pressed.png" id="5_aoe7j"]
+[ext_resource type="Texture2D" uid="uid://dnsp6o85aip6o" path="res://assets/sprites/ui/ads.png" id="6_5by3u"]
+[ext_resource type="Texture2D" uid="uid://u8ojew4jpr2o" path="res://assets/sprites/ui/ads_pressed.png" id="7_q742b"]
+
+[node name="Control (MenuGameover)" type="Control" unique_id=192548198]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_re26l")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482535323]
+
+[node name="GameoverBackground" type="TextureRect" parent="CanvasLayer" unique_id=1892557167]
+material = ExtResource("2_dvidh")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -88.0
+offset_right = 95.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_th27l")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=120403240]
+custom_minimum_size = Vector2(92, 42)
+custom_maximum_size = Vector2(92, 42)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = 6.0
+offset_right = 46.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TouchScreenButton (Resume)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=1726236470]
+texture_normal = ExtResource("4_eq1ft")
+texture_pressed = ExtResource("5_aoe7j")
+
+[node name="TextureProgressBar (Ads)" type="TextureProgressBar" parent="CanvasLayer/HBoxContainer" unique_id=1861951993]
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(42, 42)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(50, 0)
+max_value = 5.0
+step = 0.1
+value = 2.5
+fill_mode = 3
+texture_under = ExtResource("6_5by3u")
+texture_progress = ExtResource("7_q742b")
+
+[node name="TouchScreenButton (Ads)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=953742543]
+position = Vector2(50, 0)
+texture_normal = ExtResource("6_5by3u")
+texture_pressed = ExtResource("7_q742b")
+
+[node name="Timer" type="Timer" parent="." unique_id=727236886]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Resume)" to="." method="_on_touch_screen_button_resume_pressed"]
+[connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Resume)" to="." method="_on_touch_screen_button_resume_released"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Ads)" to="." method="_on_touch_screen_button_ads_pressed"]
+[connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Ads)" to="." method="_on_touch_screen_button_ads_released"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
