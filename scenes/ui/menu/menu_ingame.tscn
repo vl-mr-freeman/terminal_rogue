@@ -231,6 +231,7 @@ return_speed = 16.0
 metadata/_custom_type_script = "uid://c38xjeb4ndo2"
 
 [node name="TextureRect (Save)" type="TextureRect" parent="CanvasLayer" unique_id=2090681915]
+visible = false
 material = ExtResource("2_52cgs")
 custom_minimum_size = Vector2(24, 24)
 custom_maximum_size = Vector2(24, 24)

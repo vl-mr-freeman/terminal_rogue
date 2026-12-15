@@ -1,32 +1,78 @@
 class_name InGameMenu extends MenuScreen
 
-@export var menu: Menu # TODO: Replace with PlayerEvents
-
 @onready var _health_bar: Bar = $"CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Health)/Bar (Health)"
 @onready var _protection_bar: Bar = $"CanvasLayer/VBoxContainer (Statistics)/HBoxContainer/Bar (Protection)"
 @onready var _skill_bar: TextureProgressBar = $"CanvasLayer/Container (Buttons)/TextureProgressBar (Skill)"
 @onready var _shoot_bar: TextureProgressBar = $"CanvasLayer/Container (Buttons)/TextureProgressBar (Shoot)"
 
-# TODO: Replace with PlayerEvents
-func _process(_delta: float) -> void:
-	_health_bar.set_current_value(menu.director._player_controller.health._health_current)
-	_health_bar.set_max_value(menu.director._player_controller.health._health_max)
-	_protection_bar.set_current_value(menu.director._player_controller.health._protection_current)
-	_protection_bar.set_max_value(menu.director._player_controller.health._health_max)
-	
-	_skill_bar.value = menu.director._player_controller.ability._current
-	
-	var current_weapons = menu.director._player_controller.equipment.get_current_weapons()
-	if not current_weapons.is_empty():
-		var current_weapon = current_weapons[0]
-		if current_weapon._is_reloading:
-			_shoot_bar.step = 0.01
-			_shoot_bar.max_value = current_weapon.reload_time
-			_shoot_bar.value = current_weapon.reload_time - current_weapon._reload_timer.time_left
-		else:
-			_shoot_bar.step = 1.0
-			_shoot_bar.max_value = current_weapon.ammo
-			_shoot_bar.value = current_weapon._current_ammo
+@onready var _save: TextureRect = $"CanvasLayer/TextureRect (Save)"
+@onready var _save_timer := Timer.new()
+
+var _reloading := false
+var _reload_tween: Tween
+
+func _ready() -> void:
+		PlayerEvents.health_changed.connect(_on_health_changed)
+		PlayerEvents.protection_changed.connect(_on_protection_changed)
+		PlayerEvents.ammo_changed.connect(_on_ammo_changed)
+		PlayerEvents.reload_started.connect(_on_reload_started)
+		PlayerEvents.reload_finished.connect(_on_reload_finished)
+		PlayerEvents.ability_charge_changed.connect(_on_ability_charge_changed)
+		PlayerEvents.died.connect(_on_player_died)
+
+		SaveEvents.saved.connect(_on_saved)
+		_save_timer.wait_time = 1.5
+		_save_timer.one_shot = true
+		_save_timer.timeout.connect(_on_save_timer_timeout)
+		add_child(_save_timer)
+
+		_skill_bar.max_value = 100.0
+
+func _on_health_changed(current: float, max: float) -> void:
+		_health_bar.set_max_value(max)
+		_health_bar.set_current_value(current)
+
+func _on_protection_changed(current: float, max: float) -> void:
+		_protection_bar.set_max_value(max)
+		_protection_bar.set_current_value(current)
+
+func _on_ammo_changed(current: int, max: int) -> void:
+		if _reloading:
+				return
+		_shoot_bar.step = 1.0
+		_shoot_bar.max_value = max
+		_shoot_bar.value = current
+
+func _on_reload_started(duration: float) -> void:
+		_reloading = true
+		_shoot_bar.step = 0.01
+		_shoot_bar.max_value = duration
+		_shoot_bar.value = 0.0
+
+		if _reload_tween and _reload_tween.is_valid():
+				_reload_tween.kill()
+		_reload_tween = create_tween().set_trans(Tween.TRANS_LINEAR)
+		_reload_tween.tween_property(_shoot_bar, "value", duration, duration)
+
+func _on_reload_finished() -> void:
+		_reloading = false
+		if _reload_tween and _reload_tween.is_valid():
+				_reload_tween.kill()
+
+func _on_ability_charge_changed(current: float, _max: float) -> void:
+		_skill_bar.value = current
+
+func _on_player_died() -> void:
+		MenuEvents.menu_requested.emit(MenuEvents.Type.GAMEOVER)
 
 func _on_touch_screen_button_pause_released() -> void:
-	MenuEvents.menu_requested.emit(MenuEvents.Type.PAUSE)
+		MenuEvents.menu_requested.emit(MenuEvents.Type.PAUSE)
+
+func _on_saved() -> void:
+	if self._save_timer.is_stopped():
+		self._save_timer.start()
+	self._save.visible = true
+
+func _on_save_timer_timeout() -> void:
+	self._save_timer.stop()
+	self._save.visible = false

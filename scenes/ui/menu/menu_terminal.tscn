@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://btt0jy6qqq4w3" path="res://scripts/ui/menu/terminal_menu.gd" id="1_6p3nf"]
 [ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/glitch_ui_background.tres" id="2_eoh5w"]
 [ext_resource type="Texture2D" uid="uid://qgvky2y10xa6" path="res://assets/sprites/ui/terminal_background.png" id="3_6p3nf"]
+[ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/glitch_ui_button.tres" id="4_ootia"]
+[ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/resume.png" id="5_pl3mh"]
+[ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/resume_pressed.png" id="6_bynhf"]
+[ext_resource type="Texture2D" uid="uid://b5m15kr6foe3j" path="res://assets/sprites/ui/statistics.png" id="7_1x1qi"]
+[ext_resource type="Texture2D" uid="uid://cu5rsd3ed6m5r" path="res://assets/sprites/ui/statistics_pressed.png" id="8_foyxb"]
+[ext_resource type="Texture2D" uid="uid://bxd4t8fpsgbyi" path="res://assets/sprites/ui/Item_selected.png" id="9_bynhf"]
+[ext_resource type="Texture2D" uid="uid://biqm68b6628ic" path="res://assets/sprites/ui/Item.png" id="9_pl3mh"]
 
 [node name="Control (MenuTerminal)" type="Control" unique_id=192548198]
 process_mode = 3
@@ -15,6 +22,10 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6p3nf")
+loot_table = Array[Dictionary]([{
+"id": "pistol"
+}, {}])
+slot_frame_texture = ExtResource("9_pl3mh")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482535323]
 
@@ -32,3 +43,84 @@ offset_bottom = 56.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_6p3nf")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=963238892]
+custom_minimum_size = Vector2(92, 42)
+custom_maximum_size = Vector2(92, 42)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = 6.0
+offset_right = 46.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TouchScreenButton (Select)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=756544693]
+material = ExtResource("4_ootia")
+texture_normal = ExtResource("5_pl3mh")
+texture_pressed = ExtResource("6_bynhf")
+
+[node name="TouchScreenButton (Retry)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=1173040405]
+material = ExtResource("4_ootia")
+position = Vector2(50, 0)
+texture_normal = ExtResource("7_1x1qi")
+texture_pressed = ExtResource("8_foyxb")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer" unique_id=1019063344]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -48.0
+offset_right = 113.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/ScrollContainer" unique_id=510672857]
+layout_mode = 2
+
+[node name="TextureRect (1)" type="TextureRect" parent="CanvasLayer/ScrollContainer/HBoxContainer" unique_id=379013746]
+layout_mode = 2
+texture = ExtResource("9_pl3mh")
+
+[node name="TextureRect (2)" type="TextureRect" parent="CanvasLayer/ScrollContainer/HBoxContainer" unique_id=1744450664]
+layout_mode = 2
+texture = ExtResource("9_pl3mh")
+
+[node name="TextureRect (3)" type="TextureRect" parent="CanvasLayer/ScrollContainer/HBoxContainer" unique_id=483193295]
+layout_mode = 2
+texture = ExtResource("9_pl3mh")
+
+[node name="TextureRect (4)" type="TextureRect" parent="CanvasLayer/ScrollContainer/HBoxContainer" unique_id=242655579]
+layout_mode = 2
+texture = ExtResource("9_pl3mh")
+
+[node name="TextureRect (5)" type="TextureRect" parent="CanvasLayer/ScrollContainer/HBoxContainer" unique_id=1026052655]
+layout_mode = 2
+texture = ExtResource("9_pl3mh")
+
+[node name="TextureRect (Selected)" type="TextureRect" parent="CanvasLayer" unique_id=327107978]
+custom_minimum_size = Vector2(46, 46)
+custom_maximum_size = Vector2(46, 46)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -50.0
+offset_right = 23.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_bynhf")
+
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Select)" to="." method="_on_touch_screen_button_select_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Retry)" to="." method="_on_touch_screen_button_retry_pressed"]

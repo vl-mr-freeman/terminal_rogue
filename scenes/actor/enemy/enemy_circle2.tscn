@@ -486,7 +486,6 @@ parameters/walk/blend_position = Vector2(0, 0)
 script = ExtResource("6_3xmt4")
 
 [node name="Shield" type="Sprite2D" parent="." unique_id=239262487]
-visible = false
 z_as_relative = false
 y_sort_enabled = true
 material = SubResource("ShaderMaterial_fwqtd")

@@ -10,7 +10,7 @@ points = PackedVector2Array(-24, -1, 0, 12, 24, -1, 0, -12)
 [sub_resource type="CircleShape2D" id="CircleShape2D_5xjwb"]
 radius = 48.0
 
-[node name="Terminal" type="Node2D" unique_id=1750126964]
+[node name="Terminal" type="Node2D" unique_id=1750126964 groups=["Interactive"]]
 y_sort_enabled = true
 script = ExtResource("1_vs6ym")
 

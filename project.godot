@@ -29,10 +29,12 @@ buses/default_bus_layout=""
 
 [autoload]
 
-AudioSources="*res://scripts/utils/audio_sources.gd"
 SaveLoad="*res://scripts/save/save_load.gd"
 MenuEvents="*uid://dmj3kjn8esvcd"
 Sfx="*uid://b64mcw4g5cksi"
+GameEvents="*uid://ygxb14gq7elm"
+PlayerEvents="*uid://c75av4wg038nc"
+SaveEvents="*uid://4ihp8mgridyr"
 
 [display]
 

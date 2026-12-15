@@ -24,6 +24,9 @@ height = 20.0
 shader = ExtResource("8_p1nuy")
 shader_parameter/glitch_intensity = 0.0
 shader_parameter/hit_burst = 0.0
+shader_parameter/materialize = 1.0
+shader_parameter/fx_glitch = 1.0
+shader_parameter/fx_band = 0.15
 shader_parameter/burst_boost = 0.6
 shader_parameter/glitch_fps = 15.000000665
 shader_parameter/glitch_block = 1.0
@@ -39,7 +42,7 @@ shader_parameter/idle_chance = 1.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8ovfk"]
 atlas = ExtResource("4_qpvst")
-region = Rect2(32, 64, 32, 48)
+region = Rect2(32, 64, 32, 47)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qpvst"]
 atlas = ExtResource("4_6hyh0")
@@ -417,6 +420,9 @@ _data = {
 shader = ExtResource("8_p1nuy")
 shader_parameter/glitch_intensity = 0.250000011875
 shader_parameter/hit_burst = 0.0
+shader_parameter/materialize = 1.0
+shader_parameter/fx_glitch = 1.0
+shader_parameter/fx_band = 0.15
 shader_parameter/burst_boost = 0.6
 shader_parameter/glitch_fps = 14.0
 shader_parameter/glitch_block = 1.0
@@ -481,6 +487,7 @@ parameters/walk/blend_position = Vector2(0, 0)
 script = ExtResource("6_3xmt4")
 
 [node name="Shield" type="Sprite2D" parent="." unique_id=348747349]
+visible = false
 z_as_relative = false
 y_sort_enabled = true
 material = SubResource("ShaderMaterial_3xmt4")

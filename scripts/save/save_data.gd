@@ -6,5 +6,8 @@ class_name SaveData extends Resource
 @export var _vibration := 1.0
 
 @export var _room_count := 0
-@export var _player_health := 200.0
+@export var _player_health := 250.0
+@export var _player_health_max := 250.0
+@export var _player_protection := 250.0
+@export var _player_protection_max := 250.0
 @export var _weapons_scene_paths: Array[String] = []

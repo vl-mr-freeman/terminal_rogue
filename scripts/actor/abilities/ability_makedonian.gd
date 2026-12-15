@@ -1,6 +1,13 @@
 class_name ActorAbility extends Node2D
+## Двойной ствол: на время действия активны последние два оружия.
+## Внешние события (заряд) излучает сам, состояние экипировки меняет
+## только через публичный API ActorEquipment.
 
-@export var duration := 5.0 
+signal charge_changed(current: float, max: float)
+
+const MAX_CHARGE := 100.0
+
+@export var duration := 5.0
 @export var cooldown := 10.0
 @export var equipment: ActorEquipment
 
@@ -9,50 +16,54 @@ class_name ActorAbility extends Node2D
 
 var is_active := false
 var can_use := true
-var _current := 100.0
+var _current := MAX_CHARGE
 
 func _ready() -> void:
-	duration_timer.wait_time = duration / 100.0
-	duration_timer.timeout.connect(_on_ability)
-	add_child(duration_timer)
-	
-	cooldown_timer.autostart = true
-	cooldown_timer.wait_time = cooldown / 100.0
-	cooldown_timer.timeout.connect(_on_cooldown)
-	add_child(cooldown_timer)
+        duration_timer.wait_time = duration / 100.0
+        duration_timer.timeout.connect(_on_ability)
+        add_child(duration_timer)
+
+        cooldown_timer.autostart = true
+        cooldown_timer.wait_time = cooldown / 100.0
+        cooldown_timer.timeout.connect(_on_cooldown)
+        add_child(cooldown_timer)
 
 func activate() -> bool:
-	if is_active or !can_use or equipment._weapons.size() < 2: return false
-	
-	is_active = true
-	can_use = false
-	
-	equipment._current_weapons = [equipment._weapons.size() - 2, equipment._weapons.size() - 1]
-	equipment._update_weapon_visibility()
-	
-	duration_timer.start()
-	
-	return true
-	
-func _on_ability() -> void:
-	if _current <= 0.0:
-		if is_active: 
-			equipment._current_weapons = [equipment._weapons.size() - 1]
-			equipment._update_weapon_visibility()
-			cooldown_timer.start()
-		is_active = false
-		duration_timer.stop()
-		return
-	
-	_current -= 1.0
-	
-func _on_cooldown() -> void:
-	if _current >= 100.0:
-		can_use = true
-		cooldown_timer.stop()
-		return
+        if is_active or !can_use or equipment.weapon_count() < 2:
+                return false
 
-	_current += 1.0
+        is_active = true
+        can_use = false
+
+        equipment.set_dual_selection([equipment.weapon_count() - 2, equipment.weapon_count() - 1])
+
+        duration_timer.start()
+
+        return true
+
+func _on_ability() -> void:
+        if _current <= 0.0:
+                if is_active:
+                        equipment.set_dual_selection([equipment.weapon_count() - 1])
+                        cooldown_timer.start()
+                is_active = false
+                duration_timer.stop()
+                return
+
+        _current -= 1.0
+        charge_changed.emit(_current, MAX_CHARGE)
+
+func _on_cooldown() -> void:
+        if _current >= MAX_CHARGE:
+                can_use = true
+                cooldown_timer.stop()
+                return
+
+        _current += 1.0
+        charge_changed.emit(_current, MAX_CHARGE)
+
+func get_charge() -> float:
+        return _current
 
 func is_dual_fire_active() -> bool:
-	return is_active
+        return is_active

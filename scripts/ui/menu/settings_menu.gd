@@ -11,30 +11,26 @@ func _ready() -> void:
 	AudioServer.set_bus_layout(self.bus_layout)
 	var load_data := SaveLoad.load_data()
 	if load_data:
-		master_volume.value = load_data._master_sound
-		AudioServer.set_bus_volume_db(0, linear_to_db(load_data._master_sound))
-		music_volume.value = load_data._music_sound
-		AudioServer.set_bus_volume_db(1, linear_to_db(load_data._music_sound))
-		effects_volume.value = load_data._vfx_sound
-		AudioServer.set_bus_volume_db(2, linear_to_db(load_data._vfx_sound))
-		vibration.value = load_data._vibration
+		master_volume.value = SaveLoad.get_master_volume()
+		AudioServer.set_bus_volume_db(0, linear_to_db(master_volume.value))
+		music_volume.value = SaveLoad.get_music_volume()
+		AudioServer.set_bus_volume_db(1, linear_to_db(music_volume.value))
+		effects_volume.value = SaveLoad.get_vfx_volume()
+		AudioServer.set_bus_volume_db(2, linear_to_db(effects_volume.value))
+		vibration.value = SaveLoad.get_vibration_strength()
 
 func _on_volume_value_changed(value: float) -> void:
-	SaveLoad._save_data._master_sound = value
-	SaveLoad.save(SaveLoad._save_data)
+	SaveLoad.update_settings(value)
 	AudioServer.set_bus_volume_db(0, linear_to_db(value))
 
 func _on_music_volume_value_changed(value: float) -> void:
-	SaveLoad._save_data._music_sound = value
-	SaveLoad.save(SaveLoad._save_data)
+	SaveLoad.update_settings(-1.0, value)
 	AudioServer.set_bus_volume_db(1, linear_to_db(value))
 
 func _on_effects_volume_value_changed(value: float) -> void:
-	SaveLoad._save_data._vfx_sound = value
-	SaveLoad.save(SaveLoad._save_data)
+	SaveLoad.update_settings(-1.0, -1.0, value)
 	AudioServer.set_bus_volume_db(2, linear_to_db(value))
 
 func _on_vibration_value_changed(value: float) -> void:
-	SaveLoad._save_data._vibration = value
-	SaveLoad.save(SaveLoad._save_data)
-	Input.vibrate_handheld(250.0 * SaveLoad._save_data._vibration, SaveLoad._save_data._vibration)
+	SaveLoad.update_settings(-1.0, -1.0, -1.0, value)
+	Input.vibrate_handheld(250.0 * value, value)

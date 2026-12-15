@@ -20,6 +20,7 @@
 [ext_resource type="AudioStream" uid="uid://duhhblb20e8jd" path="res://assets/audio/bling.mp3" id="17_ab35v"]
 [ext_resource type="AudioStream" uid="uid://eqc62wd8mqjp" path="res://assets/audio/heal.sfxr" id="18_8heeg"]
 [ext_resource type="AudioStream" uid="uid://b3tc5r0gpsron" path="res://assets/audio/ability_start.sfxr" id="19_8heeg"]
+[ext_resource type="Script" uid="uid://bwipf7a6q8esa" path="res://scripts/actor/player_event_relay.gd" id="20_relay"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4mfkd"]
 radius = 7.0
@@ -480,7 +481,6 @@ script = ExtResource("1_45651")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1336319706]
 position_smoothing_enabled = true
-rotation_smoothing_enabled = true
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 drag_left_margin = 0.05
@@ -547,7 +547,7 @@ current = true
 visible = false
 position = Vector2(0, -24)
 collision_layer = 0
-collision_mask = 8
+collision_mask = 40
 monitorable = false
 script = ExtResource("6_45651")
 
@@ -624,6 +624,7 @@ process_mode = 3
 stream = ExtResource("14_ct7pk")
 pitch_scale = 1.25
 autoplay = true
+parameters/looping = true
 script = ExtResource("15_g3dy0")
 health = NodePath("../ActorHealth")
 
@@ -635,6 +636,9 @@ stream = ExtResource("19_8heeg")
 
 [node name="AudioStreamPlayer2D (Bling)" type="AudioStreamPlayer2D" parent="." unique_id=1571278522]
 stream = ExtResource("17_ab35v")
+
+[node name="PlayerEventRelay" type="Node" parent="." unique_id=451613818]
+script = ExtResource("20_relay")
 
 [connection signal="area_entered" from="Weapon Detector" to="Weapon Detector" method="_on_area_entered"]
 [connection signal="area_exited" from="Weapon Detector" to="Weapon Detector" method="_on_area_exited"]
