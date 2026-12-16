@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TerminalRarity" format=3 uid="uid://bjllk8pdwys2e"]
+
+[ext_resource type="Texture2D" uid="uid://dh46dief3tb1f" path="res://assets/sprites/ui/item_purple.png" id="1_qlx8c"]
+[ext_resource type="AudioStream" uid="uid://dimksyi2e5jv8" path="res://assets/audio/purple_rarity.sfxr" id="2_n6fsp"]
+[ext_resource type="Script" uid="uid://bx4r8uay44iwx" path="res://scripts/interactive/terminal_rarity.gd" id="2_qlx8c"]
+
+[resource]
+script = ExtResource("2_qlx8c")
+title = "Purple"
+backdrop = ExtResource("1_qlx8c")
+drop_sound = ExtResource("2_n6fsp")
+metadata/_custom_type_script = "uid://bx4r8uay44iwx"

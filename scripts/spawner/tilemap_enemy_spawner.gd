@@ -12,8 +12,8 @@ signal room_cleared()
 @export var enemies_per_wave: CurveRange
 
 @export_group("Timing")
-@export var wave_delay: CurveRange
-@export var spawn_delay: CurveRange
+@export var wave_delay_per_room: CurveRange
+@export var spawn_delay_per_wave: CurveRange
 
 @export_group("Entries")
 @export var entries: Array[EnemySpawnEntry] = []
@@ -125,7 +125,7 @@ func _start_wave() -> void:
 	wave_started.emit(_current_wave, _total_waves)
 
 	var wp := float(_current_wave - 1) / float(max(1, _total_waves - 1))
-	var delay : float = max(0.0, wave_delay.sample(wp) if wave_delay else 1.0)
+	var delay : float = max(0.0, wave_delay_per_room.sample(wp) if wave_delay_per_room else 1.0)
 	_wave_timer.start(delay)
 
 func _on_wave_timer_timeout() -> void:
@@ -138,7 +138,7 @@ func _on_wave_timer_timeout() -> void:
 	_spawned_in_wave = 1
 
 	if _spawned_in_wave < wave_total:
-		_spawn_timer.start(_get_spawn_delay(_spawned_in_wave - 1, wave_total))
+		_spawn_timer.start(_get_spawn_delay_per_wave(_spawned_in_wave - 1, wave_total))
 	else:
 		_finish_wave()
 
@@ -148,13 +148,13 @@ func _on_spawn_timer_timeout() -> void:
 
 	var wave_total: int = _wave_enemy_counts[_current_wave - 1]
 	if _spawned_in_wave < wave_total:
-		_spawn_timer.start(_get_spawn_delay(_spawned_in_wave - 1, wave_total))
+		_spawn_timer.start(_get_spawn_delay_per_wave(_spawned_in_wave - 1, wave_total))
 	else:
 		_finish_wave()
 
-func _get_spawn_delay(index: int, total: int) -> float:
+func _get_spawn_delay_per_wave(index: int, total: int) -> float:
 	var wp := float(index) / float(max(1, total - 1))
-	return max(0.0, spawn_delay.sample(wp) if spawn_delay else 0.5)
+	return max(0.0, spawn_delay_per_wave.sample(wp) if spawn_delay_per_wave else 0.5)
 
 func _finish_wave() -> void:
 	wave_complete.emit(_current_wave, _total_waves)

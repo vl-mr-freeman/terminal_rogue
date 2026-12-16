@@ -447,7 +447,6 @@ parameters/walk/blend_position = Vector2(0, 0)
 script = ExtResource("4_m21n4")
 
 [node name="Shield" type="Sprite2D" parent="." unique_id=1707433237]
-visible = false
 z_as_relative = false
 y_sort_enabled = true
 material = ExtResource("7_xwn16")
@@ -467,24 +466,30 @@ position = Vector2(0, -24)
 
 [node name="Marker2D (Drop Weapon)" type="Marker2D" parent="." unique_id=1021775741]
 
-[node name="Weapon Detector" type="Area2D" parent="." unique_id=1102493346]
+[node name="Weapon Detector" type="Area2D" parent="." unique_id=1102493346 node_paths=PackedStringArray("area_exceptions", "body_exceptions")]
 visible = false
 collision_layer = 0
 collision_mask = 8
 monitorable = false
 script = ExtResource("5_qtsib")
+ray_cast_collision_mask = 3
+area_exceptions = [NodePath("../ActorHealth")]
+body_exceptions = [NodePath("..")]
 
 [node name="CollisionShape2D (Weapon Detector)" type="CollisionShape2D" parent="Weapon Detector" unique_id=996531668]
 position = Vector2(0, -24)
 shape = SubResource("CircleShape2D_khmag")
 
-[node name="Aim Detector" type="Area2D" parent="." unique_id=47783324]
+[node name="Aim Detector" type="Area2D" parent="." unique_id=47783324 node_paths=PackedStringArray("area_exceptions", "body_exceptions")]
 visible = false
 position = Vector2(0, -24)
 collision_layer = 0
 collision_mask = 4
 monitorable = false
 script = ExtResource("5_qtsib")
+ray_cast_collision_mask = 2
+area_exceptions = [NodePath("../ActorHealth")]
+body_exceptions = [NodePath("..")]
 group_exceptions = Array[StringName]([&"Enemy"])
 
 [node name="CollisionShape2D (Aim Detector)" type="CollisionShape2D" parent="Aim Detector" unique_id=353705478]

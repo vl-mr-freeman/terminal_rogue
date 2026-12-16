@@ -94,7 +94,7 @@ point_count = 17
 [sub_resource type="Resource" id="Resource_ogdd8"]
 script = ExtResource("13_5bliq")
 domain_max = 50.0
-min_value = 1.0
+min_value = 2.0
 max_value = 5.0
 preset_min = 6
 preset_max = 5
@@ -124,12 +124,12 @@ max_curve = SubResource("Curve_5bliq")
 metadata/_custom_type_script = "uid://dxbiqfhakmi5y"
 
 [sub_resource type="Curve" id="Curve_6jjd3"]
-_data = [Vector2(0, 0), 0.0, 3.8167856, 1, 1, Vector2(0.0625, 0.23854908), 3.8167856, 2.2774625, 1, 1, Vector2(0.125, 0.3808905), 2.2774625, 1.6287017, 1, 1, Vector2(0.1875, 0.48268434), 1.6287017, 1.2687602, 1, 1, Vector2(0.25, 0.56198186), 1.2687602, 1.0394688, 1, 1, Vector2(0.3125, 0.62694865), 1.0394688, 0.8805036, 1, 1, Vector2(0.375, 0.68198013), 0.8805036, 0.7637711, 1, 1, Vector2(0.4375, 0.7297158), 0.7637711, 0.6743985, 1, 1, Vector2(0.5, 0.7718657), 0.6743985, 0.60376734, 1, 1, Vector2(0.5625, 0.8096012), 0.60376734, 0.54653835, 1, 1, Vector2(0.625, 0.84375983), 0.54653835, 0.49922657, 1, 1, Vector2(0.6875, 0.8749615), 0.49922657, 0.4594555, 1, 1, Vector2(0.75, 0.90367746), 0.4594555, 0.42555714, 1, 1, Vector2(0.8125, 0.9302748), 0.42555714, 0.3963194, 1, 1, Vector2(0.875, 0.95504475), 0.3963194, 0.37084103, 1, 1, Vector2(0.9375, 0.9782223), 0.37084103, 0.34844303, 1, 1, Vector2(1, 1), 0.34844303, 0.0, 1, 1]
-point_count = 17
+_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
+point_count = 2
 
 [sub_resource type="Curve" id="Curve_3a53q"]
-_data = [Vector2(0, 0), 0.0, 0.08478663, 1, 1, Vector2(0.0625, 0.0052991644), 0.08478663, 0.1088682, 1, 1, Vector2(0.125, 0.012103426), 0.1088682, 0.13978954, 1, 1, Vector2(0.1875, 0.020840272), 0.13978954, 0.17949331, 1, 1, Vector2(0.25, 0.032058604), 0.17949331, 0.23047394, 1, 1, Vector2(0.3125, 0.046463225), 0.23047394, 0.2959345, 1, 1, Vector2(0.375, 0.06495913), 0.2959345, 0.37998727, 1, 1, Vector2(0.4375, 0.08870833), 0.37998727, 0.48791337, 1, 1, Vector2(0.5, 0.11920292), 0.48791337, 0.6264933, 1, 1, Vector2(0.5625, 0.15835875), 0.6264933, 0.8044331, 1, 1, Vector2(0.625, 0.20863582), 0.8044331, 1.0329125, 1, 1, Vector2(0.6875, 0.27319285), 1.0329125, 1.3262863, 1, 1, Vector2(0.75, 0.35608575), 1.3262863, 1.7029847, 1, 1, Vector2(0.8125, 0.4625223), 1.7029847, 2.1866765, 1, 1, Vector2(0.875, 0.5991896), 2.1866765, 2.807747, 1, 1, Vector2(0.9375, 0.77467376), 2.807747, 3.6052198, 1, 1, Vector2(1, 1), 3.6052198, 0.0, 1, 1]
-point_count = 17
+_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
+point_count = 2
 
 [sub_resource type="Resource" id="Resource_pcbbl"]
 script = ExtResource("13_5bliq")
@@ -154,30 +154,24 @@ point_count = 17
 [sub_resource type="Resource" id="Resource_0mfbu"]
 script = ExtResource("13_5bliq")
 domain_min = 2.5
-domain_max = 10.0
+domain_max = 5.0
 min_value = 2.5
-max_value = 10.0
+max_value = 5.0
 preset_min = 9
 preset_max = 9
 min_curve = SubResource("Curve_1a5x7")
 max_curve = SubResource("Curve_4kamm")
 metadata/_custom_type_script = "uid://dxbiqfhakmi5y"
 
-[sub_resource type="Curve" id="Curve_o34t1"]
-_data = [Vector2(0, 1), 0.0, -0.608964, 1, 1, Vector2(0.0625, 0.96193975), -0.608964, -1.7341814, 1, 1, Vector2(0.125, 0.8535534), -1.7341814, -2.5953875, 1, 1, Vector2(0.1875, 0.6913417), -2.5953875, -3.0614672, 1, 1, Vector2(0.25, 0.5), -3.0614672, -3.0614674, 1, 1, Vector2(0.3125, 0.30865827), -3.0614674, -2.5953865, 1, 1, Vector2(0.375, 0.14644662), -2.5953865, -1.7341822, 1, 1, Vector2(0.4375, 0.038060233), -1.7341822, -0.6089637, 1, 1, Vector2(0.5, 0), -0.6089637, 0.6089637, 1, 1, Vector2(0.5625, 0.038060233), 0.6089637, 1.7341822, 1, 1, Vector2(0.625, 0.14644662), 1.7341822, 2.5953865, 1, 1, Vector2(0.6875, 0.30865827), 2.5953865, 3.0614674, 1, 1, Vector2(0.75, 0.5), 3.0614674, 3.0614672, 1, 1, Vector2(0.8125, 0.6913417), 3.0614672, 2.5953875, 1, 1, Vector2(0.875, 0.8535534), 2.5953875, 1.7341814, 1, 1, Vector2(0.9375, 0.96193975), 1.7341814, 0.608964, 1, 1, Vector2(1, 1), 0.608964, 0.0, 1, 1]
-point_count = 17
-
-[sub_resource type="Curve" id="Curve_2w7b4"]
-_data = [Vector2(0, 1), 0.0, -0.608964, 1, 1, Vector2(0.0625, 0.96193975), -0.608964, -1.7341814, 1, 1, Vector2(0.125, 0.8535534), -1.7341814, -2.5953875, 1, 1, Vector2(0.1875, 0.6913417), -2.5953875, -3.0614672, 1, 1, Vector2(0.25, 0.5), -3.0614672, -3.0614674, 1, 1, Vector2(0.3125, 0.30865827), -3.0614674, -2.5953865, 1, 1, Vector2(0.375, 0.14644662), -2.5953865, -1.7341822, 1, 1, Vector2(0.4375, 0.038060233), -1.7341822, -0.6089637, 1, 1, Vector2(0.5, 0), -0.6089637, 0.6089637, 1, 1, Vector2(0.5625, 0.038060233), 0.6089637, 1.7341822, 1, 1, Vector2(0.625, 0.14644662), 1.7341822, 2.5953865, 1, 1, Vector2(0.6875, 0.30865827), 2.5953865, 3.0614674, 1, 1, Vector2(0.75, 0.5), 3.0614674, 3.0614672, 1, 1, Vector2(0.8125, 0.6913417), 3.0614672, 2.5953875, 1, 1, Vector2(0.875, 0.8535534), 2.5953875, 1.7341814, 1, 1, Vector2(0.9375, 0.96193975), 1.7341814, 0.608964, 1, 1, Vector2(1, 1), 0.608964, 0.0, 1, 1]
-point_count = 17
-
-[sub_resource type="Resource" id="Resource_6jjd3"]
+[sub_resource type="Resource" id="Resource_4kamm"]
 script = ExtResource("13_5bliq")
-min_value = 0.2
+domain_max = 2.5
+min_value = 1.25
+max_value = 2.5
 preset_min = 9
 preset_max = 9
-min_curve = SubResource("Curve_2w7b4")
-max_curve = SubResource("Curve_o34t1")
+min_curve = SubResource("Curve_1a5x7")
+max_curve = SubResource("Curve_4kamm")
 metadata/_custom_type_script = "uid://dxbiqfhakmi5y"
 
 [sub_resource type="Curve" id="Curve_vdnif"]
@@ -328,8 +322,8 @@ script = ExtResource("12_ogdd8")
 waves_per_room = SubResource("Resource_ogdd8")
 enemies_per_room = SubResource("Resource_uonyc")
 enemies_per_wave = SubResource("Resource_pcbbl")
-wave_delay = SubResource("Resource_0mfbu")
-spawn_delay = SubResource("Resource_6jjd3")
+wave_delay_per_room = SubResource("Resource_0mfbu")
+spawn_delay_per_wave = SubResource("Resource_4kamm")
 entries = Array[ExtResource("14_uonyc")]([SubResource("Resource_5bliq")])
 
 [node name="PlayerSpawner" type="Node2D" parent="." unique_id=197189065]

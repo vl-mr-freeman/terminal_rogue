@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqqmsrynm5rqt"
-path="res://.godot/imported/coiligun.png-7ab79069befc65ecdaa2220aa24a82eb.ctex"
+uid="uid://dh46dief3tb1f"
+path="res://.godot/imported/item_purple.png-adc3ac5b7952fc498153cde577828664.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/weapon/coiligun.png"
-dest_files=["res://.godot/imported/coiligun.png-7ab79069befc65ecdaa2220aa24a82eb.ctex"]
+source_file="res://assets/sprites/ui/item_purple.png"
+dest_files=["res://.godot/imported/item_purple.png-adc3ac5b7952fc498153cde577828664.ctex"]
 
 [params]
 

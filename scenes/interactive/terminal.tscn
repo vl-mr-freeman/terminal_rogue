@@ -3,6 +3,127 @@
 [ext_resource type="Texture2D" uid="uid://c8qygxlgbmnuo" path="res://assets/sprites/obstacles/terminal.png" id="1_m430i"]
 [ext_resource type="Material" uid="uid://34p15uib3gbx" path="res://assets/materials/rain_glitch_tileset.tres" id="1_sy66w"]
 [ext_resource type="Script" uid="uid://ddx3yt6d8muvv" path="res://scripts/interactive/terminal.gd" id="1_vs6ym"]
+[ext_resource type="Script" uid="uid://c0y1s1pyda7bc" path="res://scripts/interactive/terminal_loot_entry.gd" id="2_2y75x"]
+[ext_resource type="Texture2D" uid="uid://woqiyd5wojda" path="res://assets/sprites/weapon/pioner.png" id="3_1lbp2"]
+[ext_resource type="PackedScene" uid="uid://d1w57o3f5434k" path="res://scenes/weapon/pioner.tscn" id="4_j2um3"]
+[ext_resource type="Resource" uid="uid://bjllk8pdwys2e" path="res://assets/rarity/purple_rarity.tres" id="5_hwh0y"]
+[ext_resource type="Texture2D" uid="uid://6rlejnkv3gtw" path="res://assets/sprites/weapon/uzi.png" id="5_j2um3"]
+[ext_resource type="PackedScene" uid="uid://coiy8uy76mu4x" path="res://scenes/weapon/uzi.tscn" id="6_h4jlt"]
+[ext_resource type="Texture2D" uid="uid://cn37j0kqx064a" path="res://assets/sprites/weapon/mp5.png" id="7_x1132"]
+[ext_resource type="PackedScene" uid="uid://cmddss8kmmnro" path="res://scenes/weapon/mp5.tscn" id="8_i23fb"]
+[ext_resource type="Resource" uid="uid://d16grwj54teda" path="res://assets/rarity/blue_rarity.tres" id="9_i23fb"]
+[ext_resource type="Texture2D" uid="uid://bupxrkkol1q2x" path="res://assets/sprites/weapon/p90.png" id="9_k8ass"]
+[ext_resource type="PackedScene" uid="uid://c8d4p641c0psv" path="res://scenes/weapon/p90.tscn" id="10_ga4cl"]
+[ext_resource type="Texture2D" uid="uid://hfp8txl4ij6x" path="res://assets/sprites/weapon/rifle.png" id="13_i23fb"]
+[ext_resource type="PackedScene" uid="uid://crq8j7te7os34" path="res://scenes/weapon/rifle.tscn" id="14_k8ass"]
+[ext_resource type="Texture2D" uid="uid://s5ys2tsrb3u6" path="res://assets/sprites/weapon/coilgun.png" id="15_ga4cl"]
+[ext_resource type="PackedScene" uid="uid://c2qd662hn2ub6" path="res://scenes/weapon/coilgun.tscn" id="16_vfmbk"]
+[ext_resource type="Texture2D" uid="uid://bcqgspqv444w7" path="res://assets/sprites/weapon/viper.png" id="17_hwh0y"]
+[ext_resource type="PackedScene" uid="uid://dk58vsa436rir" path="res://scenes/weapon/viper.tscn" id="18_k8mto"]
+[ext_resource type="Texture2D" uid="uid://ducolv6rwbs4w" path="res://assets/sprites/weapon/autogun.png" id="19_hyl6t"]
+[ext_resource type="PackedScene" uid="uid://csk54rbc5onda" path="res://scenes/weapon/autogun.tscn" id="20_okia7"]
+[ext_resource type="Texture2D" uid="uid://bbhto01k2173p" path="res://assets/sprites/weapon/shotgun.png" id="21_xvea7"]
+[ext_resource type="Resource" uid="uid://bs44341pdqh45" path="res://assets/rarity/red_rarity.tres" id="22_1ejq1"]
+[ext_resource type="PackedScene" uid="uid://b33drci8du64q" path="res://scenes/weapon/shotgun.tscn" id="23_r06xq"]
+[ext_resource type="Texture2D" uid="uid://dokyvysktcuh0" path="res://assets/sprites/weapon/smg.png" id="24_tn4j2"]
+[ext_resource type="PackedScene" uid="uid://dytgkbiy6ipuk" path="res://scenes/weapon/smg.tscn" id="25_8tald"]
+[ext_resource type="Texture2D" uid="uid://dtqoft0dxjcs5" path="res://assets/sprites/weapon/snipe.png" id="26_tn4j2"]
+[ext_resource type="Resource" uid="uid://b7kwaj7snc2r" path="res://assets/rarity/yellow_rarity.tres" id="27_8tald"]
+[ext_resource type="PackedScene" uid="uid://d4g5y1mxufcyy" path="res://scenes/weapon/snipe.tscn" id="28_4mts6"]
+[ext_resource type="Texture2D" uid="uid://btvba6tu23aeg" path="res://assets/sprites/weapon/launcher.png" id="29_6ual0"]
+[ext_resource type="PackedScene" uid="uid://x7ebogyk3nuj" path="res://scenes/weapon/launcher.tscn" id="30_gmnsf"]
+
+[sub_resource type="Resource" id="Resource_wmnmg"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("4_j2um3")
+icon = ExtResource("3_1lbp2")
+probability = 0.15
+rarity = ExtResource("9_i23fb")
+
+[sub_resource type="Resource" id="Resource_h4jlt"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("6_h4jlt")
+icon = ExtResource("5_j2um3")
+probability = 0.15
+rarity = ExtResource("9_i23fb")
+
+[sub_resource type="Resource" id="Resource_ljdt1"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("8_i23fb")
+icon = ExtResource("7_x1132")
+probability = 0.15
+rarity = ExtResource("9_i23fb")
+
+[sub_resource type="Resource" id="Resource_m6xkt"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("10_ga4cl")
+icon = ExtResource("9_k8ass")
+probability = 0.15
+rarity = ExtResource("9_i23fb")
+
+[sub_resource type="Resource" id="Resource_mej3f"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("14_k8ass")
+icon = ExtResource("13_i23fb")
+probability = 0.12
+rarity = ExtResource("5_hwh0y")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_ga4cl"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("16_vfmbk")
+icon = ExtResource("15_ga4cl")
+probability = 0.12
+rarity = ExtResource("5_hwh0y")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_hwh0y"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("18_k8mto")
+icon = ExtResource("17_hwh0y")
+probability = 0.12
+rarity = ExtResource("5_hwh0y")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_w1dli"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("20_okia7")
+icon = ExtResource("19_hyl6t")
+probability = 0.08
+rarity = ExtResource("5_hwh0y")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_4x3dr"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("23_r06xq")
+icon = ExtResource("21_xvea7")
+probability = 0.08
+rarity = ExtResource("22_1ejq1")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_83iny"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("25_8tald")
+icon = ExtResource("24_tn4j2")
+probability = 0.08
+rarity = ExtResource("22_1ejq1")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_4mts6"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("28_4mts6")
+icon = ExtResource("26_tn4j2")
+probability = 0.05
+rarity = ExtResource("27_8tald")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_6ual0"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("30_gmnsf")
+icon = ExtResource("29_6ual0")
+probability = 0.05
+rarity = ExtResource("27_8tald")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_5xjwb"]
 points = PackedVector2Array(-24, -1, 0, 12, 24, -1, 0, -12)
@@ -13,6 +134,7 @@ radius = 48.0
 [node name="Terminal" type="Node2D" unique_id=1750126964 groups=["Interactive"]]
 y_sort_enabled = true
 script = ExtResource("1_vs6ym")
+loot_table = Array[ExtResource("2_2y75x")]([SubResource("Resource_wmnmg"), SubResource("Resource_h4jlt"), SubResource("Resource_ljdt1"), SubResource("Resource_m6xkt"), SubResource("Resource_mej3f"), SubResource("Resource_ga4cl"), SubResource("Resource_hwh0y"), SubResource("Resource_w1dli"), SubResource("Resource_4x3dr"), SubResource("Resource_83iny"), SubResource("Resource_4mts6"), SubResource("Resource_6ual0")])
 
 [node name="Sprite2D (Terminal)" type="Sprite2D" parent="." unique_id=332748585]
 material = ExtResource("1_sy66w")
@@ -36,3 +158,6 @@ monitoring = false
 
 [node name="CollisionShape2D (Interactive)" type="CollisionShape2D" parent="Area2D (Interactive)" unique_id=443403478]
 shape = SubResource("CircleShape2D_5xjwb")
+
+[node name="Marker2D (Item Spawn)" type="Marker2D" parent="." unique_id=751295952]
+position = Vector2(-32, 16)

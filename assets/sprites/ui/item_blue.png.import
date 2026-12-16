@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://biqm68b6628ic"
-path="res://.godot/imported/Item.png-79e718cf3cbd0ed6fbf381e2757a8f57.ctex"
+uid="uid://bp5jmwdgwriio"
+path="res://.godot/imported/item_blue.png-39e3fded3b587c5093f761a2cfe0381e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/Item.png"
-dest_files=["res://.godot/imported/Item.png-79e718cf3cbd0ed6fbf381e2757a8f57.ctex"]
+source_file="res://assets/sprites/ui/item_blue.png"
+dest_files=["res://.godot/imported/item_blue.png-39e3fded3b587c5093f761a2cfe0381e.ctex"]
 
 [params]
 
