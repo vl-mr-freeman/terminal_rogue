@@ -12,67 +12,68 @@ var _reloading := false
 var _reload_tween: Tween
 
 func _ready() -> void:
-		PlayerEvents.health_changed.connect(_on_health_changed)
-		PlayerEvents.protection_changed.connect(_on_protection_changed)
-		PlayerEvents.ammo_changed.connect(_on_ammo_changed)
-		PlayerEvents.reload_started.connect(_on_reload_started)
-		PlayerEvents.reload_finished.connect(_on_reload_finished)
-		PlayerEvents.ability_charge_changed.connect(_on_ability_charge_changed)
-		PlayerEvents.died.connect(_on_player_died)
+				super._ready()
+				PlayerEvents.health_changed.connect(_on_health_changed)
+				PlayerEvents.protection_changed.connect(_on_protection_changed)
+				PlayerEvents.ammo_changed.connect(_on_ammo_changed)
+				PlayerEvents.reload_started.connect(_on_reload_started)
+				PlayerEvents.reload_finished.connect(_on_reload_finished)
+				PlayerEvents.ability_charge_changed.connect(_on_ability_charge_changed)
+				PlayerEvents.died.connect(_on_player_died)
 
-		SaveEvents.saved.connect(_on_saved)
-		_save_timer.wait_time = 1.5
-		_save_timer.one_shot = true
-		_save_timer.timeout.connect(_on_save_timer_timeout)
-		add_child(_save_timer)
+				SaveEvents.saved.connect(_on_saved)
+				_save_timer.wait_time = 1.5
+				_save_timer.one_shot = true
+				_save_timer.timeout.connect(_on_save_timer_timeout)
+				add_child(_save_timer)
 
-		_skill_bar.max_value = 100.0
+				_skill_bar.max_value = 100.0
 
 func _on_health_changed(current: float, max: float) -> void:
-		_health_bar.set_max_value(max)
-		_health_bar.set_current_value(current)
+				_health_bar.set_max_value(max)
+				_health_bar.set_current_value(current)
 
 func _on_protection_changed(current: float, max: float) -> void:
-		_protection_bar.set_max_value(max)
-		_protection_bar.set_current_value(current)
+				_protection_bar.set_max_value(max)
+				_protection_bar.set_current_value(current)
 
 func _on_ammo_changed(current: int, max: int) -> void:
-		if _reloading:
-				return
-		_shoot_bar.step = 1.0
-		_shoot_bar.max_value = max
-		_shoot_bar.value = current
+				if _reloading:
+								return
+				_shoot_bar.step = 1.0
+				_shoot_bar.max_value = max
+				_shoot_bar.value = current
 
 func _on_reload_started(duration: float) -> void:
-		_reloading = true
-		_shoot_bar.step = 0.01
-		_shoot_bar.max_value = duration
-		_shoot_bar.value = 0.0
+				_reloading = true
+				_shoot_bar.step = 0.01
+				_shoot_bar.max_value = duration
+				_shoot_bar.value = 0.0
 
-		if _reload_tween and _reload_tween.is_valid():
-				_reload_tween.kill()
-		_reload_tween = create_tween().set_trans(Tween.TRANS_LINEAR)
-		_reload_tween.tween_property(_shoot_bar, "value", duration, duration)
+				if _reload_tween and _reload_tween.is_valid():
+								_reload_tween.kill()
+				_reload_tween = create_tween().set_trans(Tween.TRANS_LINEAR)
+				_reload_tween.tween_property(_shoot_bar, "value", duration, duration)
 
 func _on_reload_finished() -> void:
-		_reloading = false
-		if _reload_tween and _reload_tween.is_valid():
-				_reload_tween.kill()
+				_reloading = false
+				if _reload_tween and _reload_tween.is_valid():
+								_reload_tween.kill()
 
 func _on_ability_charge_changed(current: float, _max: float) -> void:
-		_skill_bar.value = current
+				_skill_bar.value = current
 
 func _on_player_died() -> void:
-		MenuEvents.menu_requested.emit(MenuEvents.Type.GAMEOVER)
+				MenuEvents.menu_requested.emit(MenuEvents.Type.GAMEOVER, false)
 
 func _on_touch_screen_button_pause_released() -> void:
-		MenuEvents.menu_requested.emit(MenuEvents.Type.PAUSE)
+				MenuEvents.menu_requested.emit(MenuEvents.Type.PAUSE, false)
 
 func _on_saved() -> void:
-	if self._save_timer.is_stopped():
-		self._save_timer.start()
-	self._save.visible = true
+		if self._save_timer.is_stopped():
+				self._save_timer.start()
+		self._save.visible = true
 
 func _on_save_timer_timeout() -> void:
-	self._save_timer.stop()
-	self._save.visible = false
+		self._save_timer.stop()
+		self._save.visible = false

@@ -29,6 +29,7 @@ buses/default_bus_layout=""
 
 [autoload]
 
+TimeScale="*res://scripts/core/time_scale.gd"
 SaveLoad="*res://scripts/save/save_load.gd"
 MenuEvents="*uid://dmj3kjn8esvcd"
 Sfx="*uid://b64mcw4g5cksi"

@@ -10,49 +10,65 @@ const DEFAULT_WEAPON_SCENE := preload("res://scenes/weapon/pioner.tscn")
 ## Генератор знает мировую позицию клетки спавна (spawn_cell → мир).
 @export var tilemap_generator_path: NodePath = ^"../TilemapGenerator"
 
+## Время проявления игрока и его оружия из глитчей при старте сцены
+## (в реальных секундах — анимация работает и при паузе menu_main).
+@export var spawn_reveal_time := 0.9
+
 var _save_data: SaveData
 var _player: PlayerController
 
 func _enter_tree() -> void:
-	SaveEvents.loaded.connect(_on_loaded)
+		SaveEvents.loaded.connect(_on_loaded)
 
 func _exit_tree() -> void:
-	SaveEvents.loaded.disconnect(_on_loaded)
+		SaveEvents.loaded.disconnect(_on_loaded)
 
 func _ready() -> void:
-	_spawn.call_deferred()
+		_spawn.call_deferred()
 
 func _on_loaded(save_data: SaveData) -> void:
-	_save_data = save_data
-	if _player != null:
-		_apply_save()
+		_save_data = save_data
+		if _player != null:
+				_apply_save()
 
 func _spawn() -> void:
-	if _player != null:
-		return
-	var pos := Vector2.ZERO
-	var gen := get_node_or_null(tilemap_generator_path)
-	if gen != null and gen.has_method("get_spawn_world_pos"):
-		pos = gen.get_spawn_world_pos()
+		if _player != null:
+				return
+		var pos := Vector2.ZERO
+		var gen := get_node_or_null(tilemap_generator_path)
+		if gen != null and gen.has_method("get_spawn_world_pos"):
+				pos = gen.get_spawn_world_pos()
 
-	_player = PLAYER_SCENE.instantiate()
-	get_tree().current_scene.add_child(_player)
-	_player.global_position = pos
-	_apply_save()
+		_player = PLAYER_SCENE.instantiate()
+		get_tree().current_scene.add_child(_player)
+		_player.global_position = pos
+		_apply_save()
+		_reveal_player()
+
+## Игрок и его оружие проявляются из глитчей при старте сцены (и после
+## любой перезагрузки). Реальное время: в этот момент открыто menu_main
+## и Engine.time_scale = 0 — обычный Tween здесь замер бы навсегда.
+func _reveal_player() -> void:
+		if _player == null or not _player.is_inside_tree():
+				return
+		var roots: Array = [_player]
+		for weapon in _player.equipment.get_current_weapons():
+				roots.append(weapon)
+		GlitchFx.materialize(self, roots, spawn_reveal_time)
 
 func _apply_save() -> void:
-	if _player == null:
-		return
-	if _save_data:
-		_player.health.set_health(_save_data._player_health, _save_data._player_health_max)
-		_player.health.set_protection(_save_data._player_protection, _save_data._player_protection_max)
+		if _player == null:
+				return
+		if _save_data:
+				_player.health.set_health(_save_data._player_health, _save_data._player_health_max)
+				_player.health.set_protection(_save_data._player_protection, _save_data._player_protection_max)
 
-		for weapon_scene_path in _save_data._weapons_scene_paths:
-			var weapon_scene: Weapon = load(weapon_scene_path).instantiate()
-			get_tree().current_scene.add_child(weapon_scene)
-			_player.equipment.pickup_weapon(weapon_scene)
+				for weapon_scene_path in _save_data._weapons_scene_paths:
+						var weapon_scene: Weapon = load(weapon_scene_path).instantiate()
+						get_tree().current_scene.add_child(weapon_scene)
+						_player.equipment.pickup_weapon(weapon_scene)
 
-	if _player.equipment.get_current_weapons().is_empty():
-		var weapon_scene: Weapon = DEFAULT_WEAPON_SCENE.instantiate()
-		get_tree().current_scene.add_child(weapon_scene)
-		_player.equipment.pickup_weapon(weapon_scene)
+		if _player.equipment.get_current_weapons().is_empty():
+				var weapon_scene: Weapon = DEFAULT_WEAPON_SCENE.instantiate()
+				get_tree().current_scene.add_child(weapon_scene)
+				_player.equipment.pickup_weapon(weapon_scene)

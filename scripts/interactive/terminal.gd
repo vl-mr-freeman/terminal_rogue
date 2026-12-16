@@ -41,14 +41,14 @@ var _consumed := false
 @onready var _item_spawn_marker: Marker2D = $"Marker2D (Item Spawn)"
 
 func _ready() -> void:
-		add_to_group(GROUP)
+				add_to_group(GROUP)
 
 
 func interact() -> void:
-		if _consumed:
-				return
-		_attempts_left = free_attempts
-		MenuEvents.menu_requested.emit(MenuEvents.Type.TERMINAL)
+				if _consumed:
+								return
+				_attempts_left = free_attempts
+				MenuEvents.menu_requested.emit(MenuEvents.Type.TERMINAL, false)
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -58,27 +58,27 @@ func interact() -> void:
 ## Игрок просит ещё прокрут. Возвращает true, если попытка выдана
 ## (меню может крутить колесо), false — если попытка ушла в рекламную ветку.
 func consume_retry() -> bool:
-		if _attempts_left > 0:
-				_attempts_left -= 1
-				return true
-		_handle_ad_retry()
-		return false
+				if _attempts_left > 0:
+								_attempts_left -= 1
+								return true
+				_handle_ad_retry()
+				return false
 
 
 ## Игрок подтвердил выбор предмета. Спавним сцену рядом с терминалом
 ## и закрываем меню (возврат к игровому HUD).
 func grant_item(entry: TerminalLootEntry) -> void:
-		if entry == null or entry.scene == null:
-				push_warning("Terminal: запись таблицы без сцены — предмет не выдан")
+				if entry == null or entry.scene == null:
+								push_warning("Terminal: запись таблицы без сцены — предмет не выдан")
+								_close_menu()
+								return
+				_spawn_item(entry)
+				_consume()
 				_close_menu()
-				return
-		_spawn_item(entry)
-		_consume()
-		_close_menu()
 
 
 func attempts_left() -> int:
-		return _attempts_left
+				return _attempts_left
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -90,7 +90,7 @@ func attempts_left() -> int:
 ## после успешного просмотра достаточно вызвать то, что вызывает
 ## прокрут колеса (например, wheel.spin() через меню).
 func _handle_ad_retry() -> void:
-		pass # TODO(ads): показ рекламы и повторная прокрутка после неё.
+				pass # TODO(ads): показ рекламы и повторная прокрутка после неё.
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -101,23 +101,23 @@ func _handle_ad_retry() -> void:
 ## выпадаем из группы терминалов и сообщаем генератору — он растворит
 ## терминал в глитчах и удалит со сцены.
 func _consume() -> void:
-		_consumed = true
-		remove_from_group(GROUP)
-		if _interactive_area != null:
-				_interactive_area.monitorable = false
-				_interactive_area.collision_layer = 0
-		GameEvents.terminal_consumed.emit()
+				_consumed = true
+				remove_from_group(GROUP)
+				if _interactive_area != null:
+								_interactive_area.monitorable = false
+								_interactive_area.collision_layer = 0
+				GameEvents.terminal_consumed.emit()
 
 
 func _spawn_item(entry: TerminalLootEntry) -> void:
-		var node := entry.scene.instantiate()
-		var parent := get_tree().current_scene
-		if parent == null:
-				parent = get_parent()
-		parent.add_child(node)
-		if node is Node2D:
-			(node as Node2D).global_position = _item_spawn_marker.global_position
+				var node := entry.scene.instantiate()
+				var parent := get_tree().current_scene
+				if parent == null:
+								parent = get_parent()
+				parent.add_child(node)
+				if node is Node2D:
+						(node as Node2D).global_position = _item_spawn_marker.global_position
 
 
 func _close_menu() -> void:
-		MenuEvents.menu_requested.emit(MenuEvents.Type.INGAME)
+				MenuEvents.menu_requested.emit(MenuEvents.Type.INGAME, false)
