@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ds2wktm4p8gsa"]
 
 [ext_resource type="Script" uid="uid://xn8e4xbshg45" path="res://scripts/ui/menu/statistics_menu.gd" id="1_0bhit"]
-[ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/glitch_ui_background.tres" id="2_0bhit"]
+[ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/rain_glitch_ui_background.tres" id="2_0bhit"]
 [ext_resource type="Texture2D" uid="uid://dhmlm2m8ve3oi" path="res://assets/sprites/ui/statistics_background.png" id="2_n7jox"]
 
 [node name="Control (MenuStatistics)" type="Control" unique_id=192548198]

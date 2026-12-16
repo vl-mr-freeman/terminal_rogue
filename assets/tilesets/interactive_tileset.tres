@@ -3,8 +3,7 @@
 [ext_resource type="Material" uid="uid://34p15uib3gbx" path="res://assets/materials/rain_glitch_tileset.tres" id="1_71wd8"]
 [ext_resource type="Texture2D" uid="uid://dx4usapl412ki" path="res://assets/sprites/obstacles/floor_gb.png" id="2_f0tx5"]
 [ext_resource type="PackedScene" uid="uid://c77yu0hm3cfag" path="res://scenes/interactive/terminal.tscn" id="3_spqi5"]
-[ext_resource type="PackedScene" uid="uid://bvj5k5h1jy5du" path="res://scenes/interactive/trigger_battle.tscn" id="4_ypet4"]
-[ext_resource type="PackedScene" uid="uid://gxeifgba5qnx" path="res://scenes/interactive/trigger_exit.tscn" id="5_04xkd"]
+[ext_resource type="PackedScene" uid="uid://bvj5k5h1jy5du" path="res://scenes/interactive/trigger.tscn" id="4_ypet4"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_1kfga"]
 vertices = PackedVector2Array(23, 0, 0, 12, -23, 0, 0, -12)
@@ -65,7 +64,6 @@ use_texture_padding = false
 resource_name = "Scenes"
 scenes/1/scene = ExtResource("3_spqi5")
 scenes/2/scene = ExtResource("4_ypet4")
-scenes/3/scene = ExtResource("5_04xkd")
 
 [resource]
 tile_shape = 1

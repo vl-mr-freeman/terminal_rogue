@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://brsh04iya8us6"]
 
 [ext_resource type="Texture2D" uid="uid://o1j4otby56wi" path="res://assets/sprites/ui/progressbar_background.png" id="1_fimny"]
-[ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://assets/materials/glitch_ui_texture.tres" id="2_1bxfd"]
+[ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://assets/materials/rain_glitch_ui_texture.tres" id="2_1bxfd"]
 [ext_resource type="Texture2D" uid="uid://mnbyo48amdrg" path="res://assets/sprites/ui/progressbar_damage.png" id="2_c8kxi"]
 [ext_resource type="Script" uid="uid://c8yfcxulofjv7" path="res://scripts/ui/other/bar.gd" id="3_1bxfd"]
 [ext_resource type="Texture2D" uid="uid://c1po35do27lm7" path="res://assets/sprites/ui/progressbar.png" id="4_1jmjf"]

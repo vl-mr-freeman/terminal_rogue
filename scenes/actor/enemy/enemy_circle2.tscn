@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cjwopymmastao" path="res://scripts/actor/enemy_controller.gd" id="1_6hyh0"]
 [ext_resource type="Script" uid="uid://hl7kcwp8waw2" path="res://scripts/actor/navigation/target_navigation.gd" id="2_p7kp8"]
-[ext_resource type="Shader" uid="uid://qsyuovow4t2r" path="res://assets/shaders/glitch_sprite.gdshader" id="3_q4utq"]
+[ext_resource type="Material" uid="uid://6pkxcdu1d1vh" path="res://assets/materials/rain_glitch_actor.tres" id="3_fwqtd"]
 [ext_resource type="Texture2D" uid="uid://crcepylt7jdps" path="res://assets/sprites/actor/enemy/enemy_circle2.png" id="4_6hyh0"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://bd2d2emvvqapf" path="res://assets/animations/actor/actor.tres" id="5_jckjd"]
 [ext_resource type="Script" uid="uid://cmmcqs0eropda" path="res://scripts/actor/actor_animator.gd" id="6_3xmt4"]
 [ext_resource type="Texture2D" uid="uid://wldsh1pmjgg1" path="res://assets/sprites/weapon/shield_red_small.png" id="7_5tjw2"]
 [ext_resource type="Script" uid="uid://b43vtels5n8e2" path="res://scripts/actor/actor_detector.gd" id="7_8nfsp"]
+[ext_resource type="Material" uid="uid://b76v3ap3l0t44" path="res://assets/materials/rain_glitch_shield.tres" id="7_fwqtd"]
 [ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/sprites/other/shadow_red.png" id="7_q4utq"]
 [ext_resource type="Script" uid="uid://pgm1sd3syd54" path="res://scripts/actor/actor_movement.gd" id="8_aiuvl"]
 [ext_resource type="Script" uid="uid://ltvf8d8y81xv" path="res://scripts/actor/actor_health.gd" id="9_irxtc"]
@@ -18,26 +19,6 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4mfkd"]
 radius = 6.0
 height = 20.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_q4utq"]
-shader = ExtResource("3_q4utq")
-shader_parameter/glitch_intensity = 0.0
-shader_parameter/hit_burst = 0.0
-shader_parameter/materialize = 1.0
-shader_parameter/fx_glitch = 1.0
-shader_parameter/fx_band = 0.15
-shader_parameter/burst_boost = 0.6
-shader_parameter/glitch_fps = 15.000000665
-shader_parameter/glitch_block = 1.0
-shader_parameter/tear_height = 2.0
-shader_parameter/tear_max = 6.0
-shader_parameter/tear_amount = 0.7
-shader_parameter/dropout_amount = 0.6
-shader_parameter/glitch_noise = 0.35
-shader_parameter/echo_amount = 0.5
-shader_parameter/echo_offset = 3.0
-shader_parameter/flash_amount = 0.6
-shader_parameter/idle_chance = 1.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p7kp8"]
 atlas = ExtResource("4_6hyh0")
@@ -415,26 +396,6 @@ _data = {
 &"walk_top_right": SubResource("Animation_1bv4h")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fwqtd"]
-shader = ExtResource("3_q4utq")
-shader_parameter/glitch_intensity = 0.250000011875
-shader_parameter/hit_burst = 0.0
-shader_parameter/materialize = 1.0
-shader_parameter/fx_glitch = 1.0
-shader_parameter/fx_band = 0.15
-shader_parameter/burst_boost = 0.6
-shader_parameter/glitch_fps = 14.0
-shader_parameter/glitch_block = 1.0
-shader_parameter/tear_height = 2.0
-shader_parameter/tear_max = 6.0
-shader_parameter/tear_amount = 0.7
-shader_parameter/dropout_amount = 0.6
-shader_parameter/glitch_noise = 0.35
-shader_parameter/echo_amount = 0.5
-shader_parameter/echo_offset = 3.0
-shader_parameter/flash_amount = 0.6
-shader_parameter/idle_chance = 1.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_khmag"]
 radius = 50.0
 
@@ -467,7 +428,7 @@ shape = SubResource("CapsuleShape2D_4mfkd")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2067264110]
 light_mask = 4
 y_sort_enabled = true
-material = SubResource("ShaderMaterial_q4utq")
+material = ExtResource("3_fwqtd")
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_4mfkd")
 animation = &"idle_front"
@@ -488,7 +449,7 @@ script = ExtResource("6_3xmt4")
 [node name="Shield" type="Sprite2D" parent="." unique_id=239262487]
 z_as_relative = false
 y_sort_enabled = true
-material = SubResource("ShaderMaterial_fwqtd")
+material = ExtResource("7_fwqtd")
 position = Vector2(0, -8)
 texture = ExtResource("7_5tjw2")
 offset = Vector2(0, -16)

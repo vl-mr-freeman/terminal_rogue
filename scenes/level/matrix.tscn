@@ -17,6 +17,7 @@
 [ext_resource type="TileSet" uid="uid://dwpoj0x8qxawp" path="res://assets/tilesets/obstacle_high_tileset.tres" id="16_yl14x"]
 [ext_resource type="PackedScene" uid="uid://c1t2t53ixcieh" path="res://scenes/actor/enemy/enemy_circle.tscn" id="20_yabhx"]
 [ext_resource type="PackedScene" uid="uid://coiy8uy76mu4x" path="res://scenes/weapon/uzi.tscn" id="21_gg1wd"]
+[ext_resource type="PackedScene" uid="uid://c77yu0hm3cfag" path="res://scenes/interactive/terminal.tscn" id="22_term"]
 
 [sub_resource type="Resource" id="Resource_snurj"]
 script = ExtResource("9_t8485")
@@ -68,16 +69,10 @@ script = ExtResource("9_t8485")
 atlas_coords = Vector2i(0, 3)
 metadata/_custom_type_script = "uid://bplavg053r1fa"
 
-[sub_resource type="Resource" id="Resource_ey7dl"]
+[sub_resource type="Resource" id="Resource_3a53q"]
 script = ExtResource("9_t8485")
 source_id = 1
 alternative_tile = 2
-metadata/_custom_type_script = "uid://bplavg053r1fa"
-
-[sub_resource type="Resource" id="Resource_xfxcb"]
-script = ExtResource("9_t8485")
-source_id = 1
-alternative_tile = 3
 metadata/_custom_type_script = "uid://bplavg053r1fa"
 
 [sub_resource type="Resource" id="Resource_yabhx"]
@@ -274,8 +269,9 @@ wall_pillars = Array[ExtResource("9_t8485")]([SubResource("Resource_gg1wd"), Sub
 wall_segments = Array[ExtResource("9_t8485")]([SubResource("Resource_82vwx"), SubResource("Resource_yl14x")])
 obstacles_low = Array[ExtResource("9_t8485")]([SubResource("Resource_dl7kl")])
 obstacles_high = Array[ExtResource("9_t8485")]([SubResource("Resource_xg60w")])
-trigger_tile = SubResource("Resource_ey7dl")
-exit_trigger_tile = SubResource("Resource_xfxcb")
+glitch_material = ExtResource("10_5gv6d")
+terminal_scene = ExtResource("22_term")
+trigger_tile = SubResource("Resource_3a53q")
 terminal_tile = SubResource("Resource_yabhx")
 body_width_range = Vector2i(16, 24)
 body_height_range = Vector2i(16, 24)
@@ -284,6 +280,7 @@ alcove_length_range = Vector2i(4, 8)
 alcove_depth_range = Vector2i(4, 6)
 hole_count_range = Vector2i(1, 4)
 hole_size_range = Vector2i(4, 6)
+obstacle_high_count_range = Vector2i(2, 4)
 obstacle_shapes = Array[String](["I", "I3", "L", "U", "T", "plus", "Z"])
 
 [node name="Floor" type="TileMapLayer" parent="TilemapGenerator" unique_id=1783689183]

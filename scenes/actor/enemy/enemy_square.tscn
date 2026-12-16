@@ -4,12 +4,13 @@
 [ext_resource type="Script" uid="uid://hl7kcwp8waw2" path="res://scripts/actor/navigation/target_navigation.gd" id="2_7mrng"]
 [ext_resource type="Texture2D" uid="uid://cdjhuhkusixu1" path="res://assets/sprites/actor/enemy/enemy.png" id="2_q2h73"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://bd2d2emvvqapf" path="res://assets/animations/actor/actor.tres" id="3_lry3b"]
+[ext_resource type="Material" uid="uid://6pkxcdu1d1vh" path="res://assets/materials/rain_glitch_actor.tres" id="3_luhgy"]
 [ext_resource type="Script" uid="uid://cmmcqs0eropda" path="res://scripts/actor/actor_animator.gd" id="4_m21n4"]
 [ext_resource type="Script" uid="uid://b43vtels5n8e2" path="res://scripts/actor/actor_detector.gd" id="5_qtsib"]
 [ext_resource type="Script" uid="uid://ltvf8d8y81xv" path="res://scripts/actor/actor_health.gd" id="7_7mrng"]
 [ext_resource type="Script" uid="uid://cjwopymmastao" path="res://scripts/actor/enemy_controller.gd" id="7_f0d4w"]
 [ext_resource type="Texture2D" uid="uid://cvt3d062uu01j" path="res://assets/sprites/weapon/shield_red_big.png" id="7_luhgy"]
-[ext_resource type="Shader" uid="uid://qsyuovow4t2r" path="res://assets/shaders/glitch_sprite.gdshader" id="7_qorgs"]
+[ext_resource type="Material" uid="uid://b76v3ap3l0t44" path="res://assets/materials/rain_glitch_shield.tres" id="7_xwn16"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="8_7mrng"]
 [ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/sprites/other/shadow_red.png" id="9_gq62e"]
 [ext_resource type="Script" uid="uid://dylxwbngibnom" path="res://scripts/actor/actor_aimer.gd" id="11_pmlkf"]
@@ -18,23 +19,6 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4mfkd"]
 radius = 6.0
 height = 20.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vpr8r"]
-shader = ExtResource("7_qorgs")
-shader_parameter/glitch_intensity = 0.0
-shader_parameter/hit_burst = 0.0
-shader_parameter/burst_boost = 0.6
-shader_parameter/glitch_fps = 15.000000665
-shader_parameter/glitch_block = 1.0
-shader_parameter/tear_height = 2.0
-shader_parameter/tear_max = 6.0
-shader_parameter/tear_amount = 0.7
-shader_parameter/dropout_amount = 0.6
-shader_parameter/glitch_noise = 0.35
-shader_parameter/echo_amount = 0.5
-shader_parameter/echo_offset = 3.0
-shader_parameter/flash_amount = 0.6
-shader_parameter/idle_chance = 1.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pw0vb"]
 atlas = ExtResource("2_q2h73")
@@ -412,23 +396,6 @@ _data = {
 &"walk_top_right": SubResource("Animation_1bv4h")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xwn16"]
-shader = ExtResource("7_qorgs")
-shader_parameter/glitch_intensity = 0.250000011875
-shader_parameter/hit_burst = 0.0
-shader_parameter/burst_boost = 0.6
-shader_parameter/glitch_fps = 14.0
-shader_parameter/glitch_block = 1.0
-shader_parameter/tear_height = 2.0
-shader_parameter/tear_max = 6.0
-shader_parameter/tear_amount = 0.7
-shader_parameter/dropout_amount = 0.6
-shader_parameter/glitch_noise = 0.35
-shader_parameter/echo_amount = 0.5
-shader_parameter/echo_offset = 3.0
-shader_parameter/flash_amount = 0.6
-shader_parameter/idle_chance = 1.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_khmag"]
 radius = 50.0
 
@@ -461,7 +428,7 @@ shape = SubResource("CapsuleShape2D_4mfkd")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=319685719]
 light_mask = 4
 y_sort_enabled = true
-material = SubResource("ShaderMaterial_vpr8r")
+material = ExtResource("3_luhgy")
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_4mfkd")
 animation = &"idle_front"
@@ -483,7 +450,7 @@ script = ExtResource("4_m21n4")
 visible = false
 z_as_relative = false
 y_sort_enabled = true
-material = SubResource("ShaderMaterial_xwn16")
+material = ExtResource("7_xwn16")
 position = Vector2(0, -8)
 texture = ExtResource("7_luhgy")
 offset = Vector2(0, -16)

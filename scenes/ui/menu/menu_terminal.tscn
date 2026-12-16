@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://nsbwbjg7ilet"]
 
 [ext_resource type="Script" uid="uid://btt0jy6qqq4w3" path="res://scripts/ui/menu/terminal_menu.gd" id="1_6p3nf"]
-[ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/glitch_ui_background.tres" id="2_eoh5w"]
+[ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/rain_glitch_ui_background.tres" id="2_eoh5w"]
 [ext_resource type="Texture2D" uid="uid://qgvky2y10xa6" path="res://assets/sprites/ui/terminal_background.png" id="3_6p3nf"]
-[ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/glitch_ui_button.tres" id="4_ootia"]
+[ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/rain_glitch_ui_button.tres" id="4_ootia"]
 [ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/resume.png" id="5_pl3mh"]
 [ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/resume_pressed.png" id="6_bynhf"]
 [ext_resource type="Texture2D" uid="uid://b5m15kr6foe3j" path="res://assets/sprites/ui/statistics.png" id="7_1x1qi"]
 [ext_resource type="Texture2D" uid="uid://cu5rsd3ed6m5r" path="res://assets/sprites/ui/statistics_pressed.png" id="8_foyxb"]
 [ext_resource type="Texture2D" uid="uid://bxd4t8fpsgbyi" path="res://assets/sprites/ui/Item_selected.png" id="9_bynhf"]
 [ext_resource type="Texture2D" uid="uid://biqm68b6628ic" path="res://assets/sprites/ui/Item.png" id="9_pl3mh"]
+[ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://assets/materials/rain_glitch_ui_texture.tres" id="10_1x1qi"]
 
 [node name="Control (MenuTerminal)" type="Control" unique_id=192548198]
 process_mode = 3
@@ -87,22 +88,27 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="TextureRect (1)" type="TextureRect" parent="CanvasLayer/ScrollContainer/HBoxContainer" unique_id=379013746]
+material = ExtResource("10_1x1qi")
 layout_mode = 2
 texture = ExtResource("9_pl3mh")
 
 [node name="TextureRect (2)" type="TextureRect" parent="CanvasLayer/ScrollContainer/HBoxContainer" unique_id=1744450664]
+material = ExtResource("10_1x1qi")
 layout_mode = 2
 texture = ExtResource("9_pl3mh")
 
 [node name="TextureRect (3)" type="TextureRect" parent="CanvasLayer/ScrollContainer/HBoxContainer" unique_id=483193295]
+material = ExtResource("10_1x1qi")
 layout_mode = 2
 texture = ExtResource("9_pl3mh")
 
 [node name="TextureRect (4)" type="TextureRect" parent="CanvasLayer/ScrollContainer/HBoxContainer" unique_id=242655579]
+material = ExtResource("10_1x1qi")
 layout_mode = 2
 texture = ExtResource("9_pl3mh")
 
 [node name="TextureRect (5)" type="TextureRect" parent="CanvasLayer/ScrollContainer/HBoxContainer" unique_id=1026052655]
+material = ExtResource("10_1x1qi")
 layout_mode = 2
 texture = ExtResource("9_pl3mh")
 

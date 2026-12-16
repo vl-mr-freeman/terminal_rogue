@@ -10,7 +10,7 @@ points = PackedVector2Array(-24, -1, 0, 12, 24, -1, 0, -12)
 [node name="Trigger" type="Node2D" unique_id=243699186]
 y_sort_enabled = true
 script = ExtResource("1_uga7w")
-global_class_method = "battle_requested"
+hold_time = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1917302845]
 y_sort_enabled = true

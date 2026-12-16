@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://21eowaxcj7je"]
 
 [ext_resource type="Script" uid="uid://c588e2espwp34" path="res://scripts/ui/menu/gameover_menu.gd" id="1_re26l"]
-[ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/glitch_ui_background.tres" id="2_dvidh"]
+[ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/rain_glitch_ui_background.tres" id="2_dvidh"]
 [ext_resource type="Texture2D" uid="uid://bdvjh8owbmfq6" path="res://assets/sprites/ui/gameover_background.png" id="3_th27l"]
+[ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/rain_glitch_ui_button.tres" id="4_dvidh"]
 [ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/resume.png" id="4_eq1ft"]
 [ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/resume_pressed.png" id="5_aoe7j"]
 [ext_resource type="Texture2D" uid="uid://dnsp6o85aip6o" path="res://assets/sprites/ui/ads.png" id="6_5by3u"]
@@ -53,6 +54,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TouchScreenButton (Resume)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=1726236470]
+material = ExtResource("4_dvidh")
 texture_normal = ExtResource("4_eq1ft")
 texture_pressed = ExtResource("5_aoe7j")
 
@@ -70,6 +72,7 @@ texture_under = ExtResource("6_5by3u")
 texture_progress = ExtResource("7_q742b")
 
 [node name="TouchScreenButton (Ads)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=953742543]
+material = ExtResource("4_dvidh")
 position = Vector2(50, 0)
 texture_normal = ExtResource("6_5by3u")
 texture_pressed = ExtResource("7_q742b")

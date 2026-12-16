@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b854ho4dn6cdm"]
 
 [ext_resource type="Script" uid="uid://bxw81xi1txuag" path="res://scripts/ui/menu/pause_menu.gd" id="1_mnjdh"]
-[ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/glitch_ui_button.tres" id="2_2rlsb"]
+[ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/rain_glitch_ui_button.tres" id="2_2rlsb"]
 [ext_resource type="Texture2D" uid="uid://cvc7de348u84a" path="res://assets/sprites/ui/home.png" id="2_8fwbo"]
 [ext_resource type="Texture2D" uid="uid://n7dyyh0vakud" path="res://assets/sprites/ui/settings.png" id="3_0bnpd"]
 [ext_resource type="Texture2D" uid="uid://bywaqa0kikyeo" path="res://assets/sprites/ui/home_pressed.png" id="3_2rlsb"]

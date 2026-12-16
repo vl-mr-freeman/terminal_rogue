@@ -1,0 +1,62 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://6pkxcdu1d1vh"]
+
+[ext_resource type="Shader" uid="uid://pehbr6abldqg" path="res://assets/shaders/rain_glitch.gdshader" id="1_udogl"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_udogl")
+shader_parameter/flat_sprite = true
+shader_parameter/rain_enabled = false
+shader_parameter/tile_w = 48.0
+shader_parameter/tile_h = 24.0
+shader_parameter/cell_h = 54.0
+shader_parameter/edge_heights = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/pixel_size = 1.0
+shader_parameter/density = 0.5
+shader_parameter/speed_min = 10.0
+shader_parameter/speed_max = 35.0
+shader_parameter/trail_min = 8.0
+shader_parameter/trail_max = 28.0
+shader_parameter/sparkle = 0.6
+shader_parameter/flicker_speed = 6.0
+shader_parameter/rain_levels = 4.0
+shader_parameter/flat_rain_amount = 0.6
+shader_parameter/head_color = Color(1, 1, 1, 1)
+shader_parameter/trail_color = Color(0.1, 1, 0.35, 1)
+shader_parameter/dim_color = Color(0, 0.3, 0.25, 1)
+shader_parameter/line_threshold = 0.5
+shader_parameter/line_boost = 0.8
+shader_parameter/fill_rain = 0.45
+shader_parameter/mask_size = Vector2i(0, 0)
+shader_parameter/mask_origin = Vector2i(0, 0)
+shader_parameter/grid_origin = Vector2(0, 0)
+shader_parameter/cell_u = Vector2(24, 12)
+shader_parameter/cell_v = Vector2(-24, 12)
+shader_parameter/ground_shift = Vector2(0, 0)
+shader_parameter/glitch_fps = 15.000000665
+shader_parameter/glitch_block = 1.0
+shader_parameter/tear_height = 2.0
+shader_parameter/tear_max = 6.0
+shader_parameter/tear_amount = 0.7
+shader_parameter/glitch_noise = 0.35
+shader_parameter/glitch_enabled = true
+shader_parameter/glitch_edge = 0.5
+shader_parameter/glitch_curve = 1.5
+shader_parameter/edge_intensity = 0.9
+shader_parameter/glitch_lower_neighbors = false
+shader_parameter/reveal_enabled = false
+shader_parameter/reveal_center = Vector2(0, 0)
+shader_parameter/reveal_radius = 0.0
+shader_parameter/reveal_width = 3.0
+shader_parameter/debug_mode = 0
+shader_parameter/glitch_intensity = 0.0
+shader_parameter/hit_burst = 0.0
+shader_parameter/materialize = 1.0
+shader_parameter/fx_glitch = 1.0
+shader_parameter/fx_band = 0.15
+shader_parameter/burst_boost = 0.6
+shader_parameter/dropout_amount = 0.6
+shader_parameter/echo_amount = 0.5
+shader_parameter/echo_offset = 3.0
+shader_parameter/flash_amount = 0.6
+shader_parameter/idle_chance = 1.0

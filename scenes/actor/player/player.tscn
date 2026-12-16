@@ -3,11 +3,12 @@
 [ext_resource type="Script" uid="uid://ct14n3pajnjc6" path="res://scripts/actor/player_controller.gd" id="1_45651"]
 [ext_resource type="Script" uid="uid://pgm1sd3syd54" path="res://scripts/actor/actor_movement.gd" id="1_itu6y"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://bd2d2emvvqapf" path="res://assets/animations/actor/actor.tres" id="3_fruo1"]
-[ext_resource type="Shader" uid="uid://qsyuovow4t2r" path="res://assets/shaders/glitch_sprite.gdshader" id="4_3d01t"]
+[ext_resource type="Material" uid="uid://6pkxcdu1d1vh" path="res://assets/materials/rain_glitch_actor.tres" id="4_r5x7r"]
 [ext_resource type="Script" uid="uid://cmmcqs0eropda" path="res://scripts/actor/actor_animator.gd" id="4_rwg1c"]
 [ext_resource type="Texture2D" uid="uid://vigl3dpj8e55" path="res://assets/sprites/actor/player/player.png" id="5_3d01t"]
 [ext_resource type="Script" uid="uid://b43vtels5n8e2" path="res://scripts/actor/actor_detector.gd" id="6_45651"]
 [ext_resource type="Script" uid="uid://ltvf8d8y81xv" path="res://scripts/actor/actor_health.gd" id="6_egpl5"]
+[ext_resource type="Material" uid="uid://b76v3ap3l0t44" path="res://assets/materials/rain_glitch_shield.tres" id="6_r5x7r"]
 [ext_resource type="Texture2D" uid="uid://d1twxtsbaraly" path="res://assets/sprites/other/shadow_green.png" id="7_8heeg"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="7_itu6y"]
 [ext_resource type="Texture2D" uid="uid://bldu180ejturg" path="res://assets/sprites/weapon/shield_green.png" id="7_vtuy4"]
@@ -312,27 +313,6 @@ _data = {
 &"walk_top_right": SubResource("Animation_x0gpd")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3jy3"]
-resource_local_to_scene = true
-shader = ExtResource("4_3d01t")
-shader_parameter/glitch_intensity = 0.0
-shader_parameter/hit_burst = 0.0
-shader_parameter/materialize = 1.0
-shader_parameter/fx_glitch = 1.0
-shader_parameter/fx_band = 0.15
-shader_parameter/burst_boost = 0.6
-shader_parameter/glitch_fps = 15.000000665
-shader_parameter/glitch_block = 1.0
-shader_parameter/tear_height = 2.0
-shader_parameter/tear_max = 6.0
-shader_parameter/tear_amount = 0.7
-shader_parameter/dropout_amount = 0.6
-shader_parameter/glitch_noise = 0.35
-shader_parameter/echo_amount = 0.5
-shader_parameter/echo_offset = 3.0
-shader_parameter/flash_amount = 0.6
-shader_parameter/idle_chance = 1.0
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_vtuy4"]
 atlas = ExtResource("5_3d01t")
 region = Rect2(32, 64, 32, 48)
@@ -444,26 +424,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vtuy4"]
-shader = ExtResource("4_3d01t")
-shader_parameter/glitch_intensity = 0.250000011875
-shader_parameter/hit_burst = 0.0
-shader_parameter/materialize = 1.0
-shader_parameter/fx_glitch = 1.0
-shader_parameter/fx_band = 0.15
-shader_parameter/burst_boost = 0.6
-shader_parameter/glitch_fps = 14.0
-shader_parameter/glitch_block = 1.0
-shader_parameter/tear_height = 2.0
-shader_parameter/tear_max = 6.0
-shader_parameter/tear_amount = 0.7
-shader_parameter/dropout_amount = 0.6
-shader_parameter/glitch_noise = 0.35
-shader_parameter/echo_amount = 0.5
-shader_parameter/echo_offset = 3.0
-shader_parameter/flash_amount = 0.6
-shader_parameter/idle_chance = 1.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_gw8h6"]
 radius = 50.0
 
@@ -508,7 +468,7 @@ script = ExtResource("4_rwg1c")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1716120253]
 light_mask = 4
 y_sort_enabled = true
-material = SubResource("ShaderMaterial_r3jy3")
+material = ExtResource("4_r5x7r")
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_4mfkd")
 animation = &"idle_front"
@@ -517,7 +477,7 @@ offset = Vector2(0, -16)
 [node name="Shield" type="Sprite2D" parent="." unique_id=1153470622]
 z_as_relative = false
 y_sort_enabled = true
-material = SubResource("ShaderMaterial_vtuy4")
+material = ExtResource("6_r5x7r")
 position = Vector2(0, -8)
 texture = ExtResource("7_vtuy4")
 offset = Vector2(0, -16)

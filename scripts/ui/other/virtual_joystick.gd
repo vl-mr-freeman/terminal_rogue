@@ -37,6 +37,7 @@ func _ready() -> void:
 		_base_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_base_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_base_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_base_sprite.use_parent_material = true
 		add_child(_base_sprite)
 
 	if not _stick_sprite:
@@ -45,6 +46,7 @@ func _ready() -> void:
 		_stick_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_stick_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_stick_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_stick_sprite.use_parent_material = true
 		add_child(_stick_sprite)
 	
 	await get_tree().process_frame

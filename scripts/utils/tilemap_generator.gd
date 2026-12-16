@@ -1,11 +1,25 @@
 class_name TileMapGenerator extends Node2D
 
 # ════════════════════════════════════════════════════════════════════
-#  НАПРАВЛЕНИЯ
-#  Привязаны к grid_to_isometric (Stacked Offset). Если на экране
-#  окажется повёрнуто не так, поменяй векторы в DIR_VECTORS.
-#    North = вверх-влево, East = вверх-вправо,
-#    South = вниз-вправо, West  = вниз-влево
+#  ОДНА КОМНАТА
+#  Старт: комнаты нет, в центре площадка-триггер 3x3 (тайлы), узел Trigger
+#  ждёт игрока. Игрок выстоял → GameEvents.battle_requested:
+#    1. площадка триггера и старая комната (если есть) испаряются
+#       в глитчах: площадка к центру, комната от дальних краёв к игроку;
+#    2. строится новая комната, проявляется из глитча расширяющимся
+#       кольцом от центра;
+#    3. emit room_generated → начинается бой.
+#  Все волны убиты → GameEvents.room_cleared → площадка проявляется
+#  из глитча, рядом с ней на свободной клетке в 1 блоке — терминал
+#  (тоже проявляется из глитчей, со своей копией материала),
+#  и только потом Trigger снова активен.
+#
+#  Растворение площадки привязано к удержанию триггера: TileMapGenerator
+#  в _process ведёт reveal_radius площадки по Trigger.get_progress(),
+#  поэтому глитч стартует с первого кадра стояния и плавно откатывается,
+#  если игрок ушёл. Фронт анимации — uniform reveal_radius в шейдере
+#  (расстояние от центра в клетках решётки). Тайлы ставятся сразу,
+#  видимость решает шейдер.
 # ════════════════════════════════════════════════════════════════════
 const DIR_N := 1
 const DIR_E := 2
@@ -18,13 +32,11 @@ const DIR_VECTORS := {
 		DIR_S: Vector2i(0, 1),
 		DIR_W: Vector2i(1, 0),
 }
-const GRID_DIRS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
-
-const NO_DOOR := Vector2i(2147483647, 2147483647)
 const MAX_NARROW_GAP := 2      # щели пола уже этого значения закрашиваются
-const ROOM_CLEARANCE := 3      # минимальное расстояние между полами разных комнат
+const MASK_PAD := 4            # запас маски глитча вокруг занятых клеток
+const MAX_LEVELS := 16         # должно совпадать с шейдером
+const WALL_MARGIN := 2.5       # запас радиуса на стены вокруг комнаты
 
-# Фигуры препятствий: "#" = клетка препятствия. Добавляй свои.
 const SHAPES := {
 		"dot":    ["#"],
 		"I":      ["####"],
@@ -47,42 +59,60 @@ const SHAPES := {
 @export var obstacle_low_layer: TileMapLayer
 ## Высокие препятствия (блокируют пули).
 @export var obstacle_high_layer: TileMapLayer
-## Отдельный слой для trigger и terminal (сцены-тайлы).
+## Площадка триггера и терминал. Получает ОТДЕЛЬНУЮ копию glitch_material.
 @export var interactive_layer: TileMapLayer
 
 @export_group("Tiles")
-## Пол. Выбор по weight.
 @export var floor_tiles: Array[TileVariant] = []
-## Колонны (углы, торцы, стыки).
-## directions = С КАКИХ СТОРОН к колонне подходит стена (соседние стены).
-## Угол из двух сторон = два флага. Пусто = ALL (запасной вариант).
+## directions = с каких сторон к колонне подходят соседние стены.
 @export var wall_pillars: Array[TileVariant] = []
-## Прямые участки стены между колоннами.
-## directions = в какую сторону СМОТРИТ стена, то есть где комната.
-## North+South на одном тайле допустимо.
+## directions = куда смотрит стена (где пол).
 @export var wall_segments: Array[TileVariant] = []
-## Препятствия. directions = с каких сторон фигура продолжается (соседи той же фигуры).
-## Пусто = ALL. Так можно делать торцы, например.
 @export var obstacles_low: Array[TileVariant] = []
 @export var obstacles_high: Array[TileVariant] = []
 
-@export_group("Interactive")
-## Сцена-тайл зоны боя (рисуется 3x3 в центре комнаты).
-## Для Scenes Collection: source_id = ID источника, atlas_coords = (0,0),
-## alternative_tile = ID сцены внутри источника.
-@export var trigger_tile: TileVariant
-## Сцена-тайл зоны выхода (рисуется 3x3 у входа в комнату при room_cleared).
-@export var exit_trigger_tile: TileVariant
-## Сцена-тайл терминала (рисуется одним тайлом в центре).
-@export var terminal_tile: TileVariant
-## Автоматически ставить триггер при генерации комнаты.
-## Выключи, если хочешь вызывать generate_trigger() сам.
-@export var auto_trigger := true
+@export_group("Glitch")
+## Общий ShaderMaterial (rain_glitch_tileset.tres). Генератор сам назначит
+## его слоям, а для interactive_layer сделает копию.
+@export var glitch_material: ShaderMaterial
+## Время проявления комнаты (сек).
+@export var reveal_time := 1.4
+## Время испарения старой комнаты (сек).
+@export var dissolve_time := 1.0
+## Время появления/исчезновения площадки триггера (сек).
+@export var pad_time := 0.7
+## Ширина глитч-полосы у фронта комнаты (в клетках).
+@export var reveal_width := 3.0
+## То же для площадки триггера.
+@export var pad_glitch_width := 1.5
+## Насколько полоса площадки расширяется к моменту полного удержания
+## (плавный и динамичный глитч: чем дольше стоит игрок, тем глубже помехи).
+@export var pad_glitch_width_gain := 2.0
 
-@export_group("Corridor")
-@export_range(1, 9, 2) var corridor_width := 3
-## Длина коридора (расстояние между комнатами) в клетках.
-@export var room_spacing_range := Vector2i(4, 8)
+@export_group("Terminal")
+## Сцена терминала. После зачистки комнаты спавнится рядом с триггером
+## (в 1 блоке от площадки) и проявляется из глитчей. При перегенерации
+## комнаты растворяется вместе с ней.
+@export var terminal_scene: PackedScene
+## Время появления/растворения терминала (сек).
+@export var terminal_time := 0.7
+## Радиус проявления терминала (в клетках решётки, от его клетки).
+@export var terminal_reveal_radius := 2.2
+## Ширина глитч-полосы у фронта терминала (в клетках).
+@export var terminal_glitch_width := 1.2
+## Запасные кольца поиска клетки терминала, если все клетки в 1 блоке заняты.
+@export var terminal_ring_fallback := 3
+
+@export_group("Interactive")
+## ATLAS-тайл площадки (рисуется 3x3 вокруг spawn_cell).
+## Сцена-тайл не подойдёт: шейдер слоя на сцены не действует.
+@export var trigger_tile: TileVariant
+## Клетка триггера, игрока и центра каждой комнаты.
+@export var spawn_cell := Vector2i.ZERO
+## Больше не используется для спавна: терминал появляется сценой
+## terminal_scene со своим глитч-материалом (шейдер слоя на сцены
+## не действует). Оставлен для обратной совместимости.
+@export var terminal_tile: TileVariant
 
 @export_group("Room body")
 @export var body_width_range := Vector2i(12, 16)
@@ -90,64 +120,72 @@ const SHAPES := {
 
 @export_group("Alcoves")
 @export var alcove_count_range := Vector2i(1, 3)
-## Длина закутка вдоль стены (лучше не меньше corridor_width + 1).
 @export var alcove_length_range := Vector2i(4, 7)
-## Насколько закуток выступает наружу.
 @export var alcove_depth_range := Vector2i(3, 5)
 
 @export_group("Holes")
 @export var hole_count_range := Vector2i(0, 2)
 @export var hole_size_range := Vector2i(2, 4)
-## Минимальное расстояние от дыры до края комнаты и до других дыр.
 @export var hole_margin := 3
 
 @export_group("Obstacles")
-## Сколько фигур высоких препятствий ставить (расставляются первыми).
 @export var obstacle_high_count_range := Vector2i(1, 3)
-## Сколько фигур низких препятствий ставить (обходят высокие и друг друга).
 @export var obstacle_low_count_range := Vector2i(2, 4)
 @export var obstacle_shapes: Array[String] = ["dot", "I", "I3", "L", "U", "T", "plus", "square", "Z"]
-## Свободных клеток между препятствием и стеной/дырой.
 @export var obstacle_wall_margin := 2
-## Свободных клеток между разными препятствиями (общее для low и high).
 @export var obstacle_spacing := 2
-## Радиус свободной зоны вокруг центра (триггер/терминал/спавн игрока).
-## Не ставь меньше 1, иначе 3x3 не поместится.
+## Свободная зона вокруг центра. Не меньше 2, иначе площадка 3x3 не поместится.
 @export var center_clear_radius := 3
-## Глубина свободной зоны перед дверью.
-@export var door_clear_depth := 4
 
 @export_group("Misc")
 @export var spawn_point_count := 10
-@export var max_attempts := 30
 ## 0 = случайный сид.
 @export var random_seed := 0
-## Сгенерировать первую комнату в _ready (первая комната всегда без terminal).
-@export var auto_generate_first := true
 
 
 # ════════════════════════════════════════════════════════════════════
 #  ДАННЫЕ
-# ════════════════════════════════════════════════════════════════════
+# ═══════════════════════════════════════════════════════E═════════════
 class GeneratedRoom extends RefCounted:
 		var id := 0
-		var cells := {}              # Vector2i -> true, пол комнаты
-		var obstacles := {}          # Vector2i -> true, ВСЕ препятствия (low + high)
-		var corridor := {}           # Vector2i -> true, коридор, ведущий В эту комнату
+		var cells := {}              # Vector2i -> true, пол
+		var obstacles := {}          # Vector2i -> true, все препятствия
+		var obstacle_paint := {}     # Vector2i -> [high: bool, TileVariant]
 		var body := Rect2i()
-		var center := Vector2i.ZERO  # клетка (для триггера)
-		var entrance := Vector2i.ZERO   # клетка двери, через которую вошли
-		var trigger_cells: Array[Vector2i] = []   # клетки, занятые зоной trigger
-		# То, что нужно игре (глобальные координаты):
+		var center := Vector2i.ZERO
 		var center_world := Vector2.ZERO
-		var entrance_world := Vector2.ZERO
 		var spawn_points: Array[Vector2] = []
 
-var _rooms: Array[GeneratedRoom] = []
-var _floor := {}   # Vector2i -> true. Пол всех комнат и коридоров.
+var _room: GeneratedRoom
+var _floor := {}            # Vector2i -> true, пол текущей комнаты (для стен)
 var _next_id := 0
-var _last_dir := Vector2i.ZERO
 var _rng := RandomNumberGenerator.new()
+var _busy := false
+
+var _pad_material: ShaderMaterial
+var _room_radius := 0.0
+var _pad_radius := 0.0
+
+# ── терминал ──
+var _terminal: Node2D
+var _terminal_dying: Node2D
+var _terminal_material: ShaderMaterial
+var _terminal_fx_tween: Tween
+var _terminal_radius := 0.0
+var _terminal_center := Vector2.ZERO
+var _tile_size := Vector2(48, 24)
+var _grid_origin := Vector2.ZERO
+var _center_lattice := Vector2.ZERO
+
+
+func _enter_tree() -> void:
+		GameEvents.battle_requested.connect(_on_battle_requested)
+		GameEvents.room_cleared.connect(_on_room_cleared)
+
+
+func _exit_tree() -> void:
+		GameEvents.battle_requested.disconnect(_on_battle_requested)
+		GameEvents.room_cleared.disconnect(_on_room_cleared)
 
 
 func _ready() -> void:
@@ -156,292 +194,406 @@ func _ready() -> void:
 		else:
 				_rng.seed = random_seed
 		_validate_setup()
+		_setup_glitch()
+		_paint_pad()
+		_refresh_glitch_mask()
+		_set_room_radius(0.0)
+		_set_pad_radius(_pad_full_radius())
+		Trigger.set_pad_active(true)
 
-		if auto_generate_first:
-				generate_next_room()
-func _enter_tree() -> void:
-	GameEvents.next_room_requested.connect(_on_next_room_requested)
-	GameEvents.room_cleared.connect(_on_room_cleared)
+# ════════════════════════════════════════════════════════════════════
+#  ЦИКЛ
+# ════════════════════════════════════════════════════════════════════
+func _on_battle_requested() -> void:
+		if _busy:
+				return
+		_busy = true
+
+		# Площадка уже растворена (_process ведёт её радиус по удержанию),
+		# поэтому сразу испаряем старую комнату; терминал уходит с её фронтом.
+		_dissolve_terminal()
+		if _room != null:
+				var out := create_tween()
+				out.tween_method(_set_room_radius, _room_radius, 0.0, dissolve_time)
+				await out.finished
+				if not is_inside_tree():
+						return
+		_on_terminal_gone()      # терминал растворился вместе с комнатой
+
+		# 2. Новая комната (без изменений) ...
+
+		# 2. Новая комната: радиус 0 → тайлы ставятся невидимыми → фронт растёт.
+		_erase_pad()
+		_clear_room_tiles()
+		_set_room_radius(0.0)
+		var room := _build_room_data()
+		_paint_room(room)
+		_refresh_glitch_mask()
+
+		var into := create_tween()
+		into.tween_method(_set_room_radius, 0.0, _room_full_radius(room), reveal_time)
+		await into.finished
+		if not is_inside_tree():
+				return
+
+		GameEvents.room_generated.emit(room.id, room.center_world, room.spawn_points)
+		_busy = false
 
 
-func _exit_tree() -> void:
-	GameEvents.next_room_requested.disconnect(_on_next_room_requested)
-	GameEvents.room_cleared.disconnect(_on_room_cleared)
-
-## Зона у выхода сработала: терминал и триггеры старой комнаты умирают
-## вместе со стиранием её клеток. Сносим её и создаём следующую.
-func _on_next_room_requested() -> void:
-	destroy_previous_room()
-	generate_next_room()
-
-## Все волны убиты: боевая зона «сгорела», у входа появляются
-## зона выхода и терминал.
+## Бой окончен: площадка проявляется из глитча, рядом собирается терминал,
+## затем триггер снова активен.
 func _on_room_cleared() -> void:
-	var room := _last_room()
-	if room == null:
-		return
-	_clear_trigger(room)
-	generate_exit_zone(room)
-	destroy_previous_room()
-	generate_next_room()
+		_set_pad_radius(0.0)        # тайлы появятся невидимыми
+		_paint_pad()
+		_refresh_glitch_mask()      # маска должна знать о новых клетках
 
-func _emit_room_generated(room: GeneratedRoom) -> void:
-	# Факт «комната готова»: слушают PlayerSpawner (room_index == 0),
-	# TilemapEnemySpawner (spawn_points) и SaveFlow (чекпоинт).
-	GameEvents.room_generated.emit(room.id, room.center_world, room.spawn_points)
+		# Терминал спавним отложенно: room_cleared может прилететь из
+		# физического колбэка, а для проверки клетки нужен direct_space_state.
+		_spawn_terminal.call_deferred()
+
+		var tw := create_tween()
+		tw.tween_method(_set_pad_radius, 0.0, _pad_full_radius(), pad_time)
+		await tw.finished
+		if not is_inside_tree():
+				return
+
+		Trigger.set_pad_active(true)
+
+
+func _process(_delta: float) -> void:
+		# Площадка тает и собирается синхронно с удержанием триггера:
+		# эффект стартует с первого кадра стояния и плавно откатывается,
+		# когда игрок ушёл. Пока идёт бой/перегенерация, радиусом правят
+		# твины генератора.
+		if _busy or not Trigger.is_pad_active():
+				return
+		var p := Trigger.get_progress()
+		_set_pad_radius(_pad_full_radius() * (1.0 - p))
+		if _pad_material != null:
+				_pad_material.set_shader_parameter(&"reveal_width",
+								pad_glitch_width * (1.0 + pad_glitch_width_gain * p))
+
 
 # ════════════════════════════════════════════════════════════════════
 #  ПУБЛИЧНЫЙ API
 # ════════════════════════════════════════════════════════════════════
-func generate_next_room() -> GeneratedRoom:
-		# Первая комната: центр тела в (0, 0)
-		if _rooms.is_empty():
-				var first := _build_room_shape()
-				_translate_room(first, -first.center)
-				_commit_room(first, {})
-				_emit_room_generated(first)
-				return first
+## Точка спавна игрока и позиция триггера (центр комнаты).
+func get_spawn_world_pos() -> Vector2:
+		return _to_world(spawn_cell)
 
-		var prev: GeneratedRoom = _rooms.back()
-		var dirs: Array = GRID_DIRS.filter(func(d): return d != -_last_dir)
-		for _attempt in max_attempts:
-				var dir: Vector2i = dirs[_rng.randi() % dirs.size()]
-				var room := _build_room_shape()
-				if _try_attach(prev, room, dir):
-						_last_dir = dir
-						_emit_room_generated(room)
-						return room
 
-		push_error("TileMapGenerator: не удалось разместить комнату за %d попыток" % max_attempts)
+## Ставит terminal в клетку комнаты. Вызов сейчас отключён.
+func generate_terminal(room: GeneratedRoom = null, at_cell := Vector2i.MIN) -> bool:
+		if room == null:
+				room = _room
+		if room == null or interactive_layer == null or terminal_tile == null:
+				push_error("TileMapGenerator: нет комнаты, interactive_layer или terminal_tile")
+				return false
+		var cell := room.center if at_cell == Vector2i.MIN else at_cell
+		if not room.cells.has(cell):
+				push_warning("TileMapGenerator: клетка терминала %s не является полом" % cell)
+				return false
+		_paint(interactive_layer, cell, terminal_tile)
+		return true
+
+
+# ════════════════════════════════════════════════════════════════════
+#  ГЛИТЧ: МАТЕРИАЛЫ И РАДИУСЫ
+# ════════════════════════════════════════════════════════════════════
+func _setup_glitch() -> void:
+		if floor_layer == null:
+				return
+		if floor_layer.tile_set != null:
+				_tile_size = Vector2(floor_layer.tile_set.tile_size)
+		_grid_origin = floor_layer.to_global(floor_layer.map_to_local(Vector2i.ZERO))
+		_center_lattice = _world_to_lattice(get_spawn_world_pos())
+
+		if glitch_material == null:
+				return
+		_pad_material = glitch_material.duplicate() as ShaderMaterial
+		# edge_heights обычно заполняет другой скрипт; копируем то, что уже есть.
+		var heights = glitch_material.get_shader_parameter("edge_heights")
+		if heights != null:
+				_pad_material.set_shader_parameter("edge_heights", heights)
+
+		for l in [floor_layer, wall_layer, obstacle_low_layer, obstacle_high_layer]:
+				if l != null:
+						l.material = glitch_material
+		if interactive_layer != null:
+				interactive_layer.material = _pad_material
+
+		var h := _tile_size * 0.5
+		_set_both(&"tile_w", _tile_size.x)
+		_set_both(&"tile_h", _tile_size.y)
+		_set_both(&"cell_u", Vector2(h.x, h.y))
+		_set_both(&"cell_v", Vector2(-h.x, h.y))
+		_set_both(&"grid_origin", _grid_origin)
+		_set_both(&"reveal_enabled", true)
+		_set_both(&"reveal_center", _center_lattice)
+		glitch_material.set_shader_parameter(&"reveal_width", reveal_width)
+		_pad_material.set_shader_parameter(&"reveal_width", pad_glitch_width)
+
+
+func _set_both(param: StringName, value: Variant) -> void:
+		for m: ShaderMaterial in [glitch_material, _pad_material, _terminal_material]:
+				if m != null:
+						m.set_shader_parameter(param, value)
+
+
+func _set_room_radius(r: float) -> void:
+		_room_radius = r
+		if glitch_material != null:
+				glitch_material.set_shader_parameter(&"reveal_radius", r)
+
+
+func _set_pad_radius(r: float) -> void:
+		_pad_radius = r
+		if _pad_material != null:
+				_pad_material.set_shader_parameter(&"reveal_radius", r)
+
+
+## Площадка 3x3: самая дальняя клетка на расстоянии ~1.42 + запас на полосу глитча.
+func _pad_full_radius() -> float:
+		return 2.0 + pad_glitch_width
+
+
+func _room_full_radius(room: GeneratedRoom) -> float:
+		var far := 0.0
+		for c in room.cells:
+				far = maxf(far, Vector2(c - room.center).length())
+		return far + WALL_MARGIN + reveal_width
+
+
+## Мир → координаты решётки (те же формулы, что в _refresh_glitch_mask и шейдере).
+func _world_to_lattice(world: Vector2) -> Vector2:
+		var h := _tile_size * 0.5
+		var p := world - _grid_origin
+		return Vector2((p.x / h.x + p.y / h.y) * 0.5, (p.y / h.y - p.x / h.x) * 0.5)
+
+
+# ════════════════════════════════════════════════════════════════════
+#  ТРИГГЕР
+# ════════════════════════════════════════════════════════════════════
+
+const PAD_HALF := 1   # 3x3
+
+func grid_to_isometric(grid_pos: Vector2i) -> Vector2i:
+		return Vector2i(int(floor((grid_pos.y - grid_pos.x) / 2.0)), grid_pos.x + grid_pos.y)
+
+func _pad_cells() -> Array[Vector2i]:
+		var cells: Array[Vector2i] = []
+		for dx in range(-PAD_HALF, PAD_HALF + 1):
+				for dy in range(-PAD_HALF, PAD_HALF + 1):
+						# та же конвертация, что у остальных тайлов; если spawn_cell у тебя
+						# уже в координатах карты — убери grid_to_isometric
+						cells.append(grid_to_isometric(spawn_cell + Vector2i(dx, dy)))
+		return cells
+
+func _paint_pad() -> void:
+		if trigger_tile == null:
+				return
+		for c in _pad_cells():
+				interactive_layer.set_cell(c, trigger_tile.source_id,
+								trigger_tile.atlas_coords, trigger_tile.alternative_tile)
+
+func _erase_pad() -> void:
+		for c in _pad_cells():
+				interactive_layer.erase_cell(c)
+
+
+# ════════════════════════════════════════════════════════════════════
+#  ТЕРМИНАЛ
+#  Появляется после зачистки комнаты: спавнится на свободной клетке
+#  в 1 блоке от площадки триггера (с проверкой пола, препятствий и
+#  физического пересечения) и проявляется из глитчей расширяющимся
+#  кольцом от своей клетки — для этого у его спрайта своя копия
+#  glitch_material с индивидуальными reveal_center / reveal_radius.
+#  При battle_requested (перегенерация комнаты) растворяется в глитчах.
+# ════════════════════════════════════════════════════════════════════
+
+func _spawn_terminal() -> void:
+		_kill_terminal_fx()
+		if is_instance_valid(_terminal):
+				_terminal.queue_free()
+		_terminal = null
+		if is_instance_valid(_terminal_dying):
+				_terminal_dying.queue_free()
+		_terminal_dying = null
+
+		var scene := terminal_scene
+		if scene == null:
+				scene = load("res://scenes/interactive/terminal.tscn")
+		if scene == null:
+				push_warning("TileMapGenerator: terminal_scene не назначен — терминал не появится")
+				return
+
+		var grid := _pick_terminal_cell()
+		if grid == Vector2i.MIN:
+				push_warning("TileMapGenerator: рядом с триггером нет свободной клетки для терминала")
+				return
+
+		var node := scene.instantiate() as Node2D
+		if node == null:
+				push_error("TileMapGenerator: terminal_scene не является Node2D")
+				return
+		var world := _to_world(grid)
+		get_tree().current_scene.add_child(node)
+		node.global_position = world
+		_terminal = node
+		_terminal_center = _world_to_lattice(world)
+		_setup_terminal_material(node)
+		_set_terminal_radius(0.0)
+
+		# Проявление из глитчей: кольцо от клетки терминала.
+		_terminal_fx_tween = create_tween()
+		_terminal_fx_tween.tween_method(_set_terminal_radius, 0.0, terminal_reveal_radius, terminal_time)
+
+
+func _dissolve_terminal() -> void:
+		_kill_terminal_fx()
+		if not is_instance_valid(_terminal):
+				return
+		_terminal_dying = _terminal
+		_terminal = null
+		if glitch_material != null:
+				var sprite := _find_sprite(_terminal_dying)
+				if sprite != null:
+						sprite.material = glitch_material
+
+
+func _on_terminal_gone() -> void:
+		if is_instance_valid(_terminal_dying):
+				_terminal_dying.queue_free()
+		_terminal_dying = null
+
+
+func _kill_terminal_fx() -> void:
+		if _terminal_fx_tween != null and _terminal_fx_tween.is_valid() and _terminal_fx_tween.is_running():
+				_terminal_fx_tween.kill()
+
+
+func _set_terminal_radius(r: float) -> void:
+		_terminal_radius = r
+		if _terminal_material != null:
+				_terminal_material.set_shader_parameter(&"reveal_radius", r)
+
+
+func _setup_terminal_material(node: Node2D) -> void:
+		if glitch_material == null:
+				push_warning("TileMapGenerator: glitch_material не назначен — терминал появится без глитч-эффекта")
+				return
+		# Копия общего материала: своя маска не нужна, но нужны reveal_center
+		# и reveal_radius, независимые от комнаты.
+		_terminal_material = glitch_material.duplicate() as ShaderMaterial
+		_terminal_material.set_shader_parameter(&"reveal_enabled", true)
+		_terminal_material.set_shader_parameter(&"reveal_center", _terminal_center)
+		_terminal_material.set_shader_parameter(&"reveal_width", terminal_glitch_width)
+		_set_terminal_radius(0.0)
+		var sprite := _find_sprite(node)
+		if sprite != null:
+				sprite.material = _terminal_material
+		else:
+				push_warning("TileMapGenerator: у терминала не найден Sprite2D — глитч-эффект не применён")
+
+
+func _find_sprite(node: Node) -> Sprite2D:
+		if node is Sprite2D:
+				return node
+		for c in node.get_children():
+				var s := _find_sprite(c)
+				if s != null:
+						return s
 		return null
 
 
-func destroy_previous_room() -> void:
-		if _rooms.size() < 2:
-				return
-		var old: GeneratedRoom = _rooms.pop_front()
-		var current: GeneratedRoom = _rooms[0]
-
-		var to_erase := {}
-		for c in old.cells:
-				to_erase[c] = true
-		for c in current.corridor:
-				to_erase[c] = true
-		current.corridor = {}
-
-		for c in to_erase:
-				_floor.erase(c)
-				var cell := _to_cell(c)
-				floor_layer.erase_cell(cell)
-				obstacle_low_layer.erase_cell(cell)
-				obstacle_high_layer.erase_cell(cell)
-				interactive_layer.erase_cell(cell)
-
-		# Стены пересчитываются по оставшемуся полу:
-		# у старой комнаты исчезают, проём в текущей закрывается.
-		_refresh_walls(_bounds_of(to_erase).grow(2))
-
-
-## Рисует зону 3x3 из trigger в центре комнаты.
-## room = null → последняя сгенерированная комната.
-func generate_trigger(room: GeneratedRoom = null) -> bool:
-		if room == null:
-				room = _last_room()
-		if room == null or not _check_interactive(trigger_tile, "trigger_tile"):
-				return false
-
-		var cells: Array[Vector2i] = []
-		for dx in range(-1, 2):
-				for dy in range(-1, 2):
-						var c := room.center + Vector2i(dx, dy)
-						if not room.cells.has(c) or room.obstacles.has(c):
-								push_warning("TileMapGenerator: центр комнаты %d непригоден для триггера (клетка %s)" % [room.id, c])
-								return false
-						cells.append(c)
-
-		_clear_trigger(room)   # на случай повторного вызова
-		for c in cells:
-				_paint(interactive_layer, c, trigger_tile)
-		room.trigger_cells = cells
-		return true
+## Клетка на кольце Chebyshev-расстояния PAD_HALF + ring от spawn_cell:
+## «1 блок от триггера» — первое кольцо за краем площадки 3×3.
+## Сначала перебирается ring = 1, при нехватке места — запасные кольца.
+func _pick_terminal_cell() -> Vector2i:
+		if _room == null:
+				return Vector2i.MIN
+		for ring in range(1, maxi(terminal_ring_fallback, 1) + 1):
+				var candidates: Array[Vector2i] = []
+				var reach := PAD_HALF + ring
+				for dy in range(-reach, reach + 1):
+						for dx in range(-reach, reach + 1):
+								if maxi(absi(dx), absi(dy)) != reach:
+										continue
+								var g := spawn_cell + Vector2i(dx, dy)
+								if not _room.cells.has(g):
+										continue
+								if _room.obstacles.has(g):
+										continue
+								if not _terminal_cell_free(g):
+										continue
+								candidates.append(g)
+				if not candidates.is_empty():
+						_shuffle(candidates)
+						return candidates[0]
+		return Vector2i.MIN
 
 
-## Ставит terminal: по умолчанию в центр комнаты, at_cell — в конкретную клетку.
-## clear_trigger = true → зона trigger убирается целиком.
-## clear_trigger = false → остаётся кольцо trigger вокруг терминала.
-func generate_terminal(room: GeneratedRoom = null, clear_trigger := false, at_cell := Vector2i.MIN) -> bool:
-	if room == null:
-		room = _last_room()
-	if room == null or not _check_interactive(terminal_tile, "terminal_tile"):
-		return false
-	var cell := room.center if at_cell == Vector2i.MIN else at_cell
-	if not room.cells.has(cell):
-		push_warning("TileMapGenerator: клетка терминала %s не является полом" % cell)
-		return false
-
-	if clear_trigger:
-		_clear_trigger(room)
-	else:
-		room.trigger_cells.erase(cell)   # клетка перекрывается терминалом
-	_paint(interactive_layer, cell, terminal_tile)
-	return true
-
-
-## Зона выхода: exit_trigger_tile 3x3 у входа в комнату, терминал — рядом,
-## на 2 клетки вглубь комнаты от центра зоны. Тайлы — Scenes Collection:
-## нарисованная клетка сама инстанцирует свою сцену (Trigger/Terminal).
-func generate_exit_zone(room: GeneratedRoom = null) -> bool:
-	if room == null:
-		room = _last_room()
-	if room == null or not _check_interactive(exit_trigger_tile, "exit_trigger_tile"):
-		return false
-
-	var inward := Vector2i(signi(room.center.x - room.entrance.x), signi(room.center.y - room.entrance.y))
-	var zone_center := room.entrance + inward * 2   # 2 клетки вглубь от двери
-	var cells: Array[Vector2i] = []
-	for dx in range(-1, 2):
-		for dy in range(-1, 2):
-			var c := zone_center + Vector2i(dx, dy)
-			if not room.cells.has(c):
-				push_warning("TileMapGenerator: зона выхода у клетки %s непригодна" % zone_center)
-				return false
-			cells.append(c)
-
-	for c in cells:
-		_paint(interactive_layer, c, exit_trigger_tile)
-	generate_terminal(room, false, zone_center + inward * 2)
-	return true
-
-
-# ════════════════════════════════════════════════════════════════════
-#  INTERACTIVE (внутреннее)
-# ════════════════════════════════════════════════════════════════════
-func _clear_trigger(room: GeneratedRoom) -> void:
-		for c in room.trigger_cells:
-				interactive_layer.erase_cell(_to_cell(c))
-		room.trigger_cells = []
-
-
-func _last_room() -> GeneratedRoom:
-		if _rooms.is_empty():
-				push_warning("TileMapGenerator: нет ни одной комнаты")
-				return null
-		return _rooms.back()
-
-
-func _check_interactive(tile: TileVariant, tile_name: String) -> bool:
-		if interactive_layer == null:
-				push_error("TileMapGenerator: interactive_layer не назначен")
-				return false
-		if tile == null:
-				push_error("TileMapGenerator: %s не назначен" % tile_name)
-				return false
-		return true
-
-
-# ════════════════════════════════════════════════════════════════════
-#  РАЗМЕЩЕНИЕ КОМНАТЫ ОТНОСИТЕЛЬНО ПРЕДЫДУЩЕЙ
-# ════════════════════════════════════════════════════════════════════
-func _try_attach(prev: GeneratedRoom, room: GeneratedRoom, dir: Vector2i) -> bool:
-		var half := _half()
-		var perp := Vector2i(absi(dir.y), absi(dir.x))
-
-		var door_a := _find_door(prev, dir)    # на дальней стороне старой комнаты
-		if door_a == NO_DOOR:
-				return false
-		var door_b := _find_door(room, -dir)   # на ближней стороне новой комнаты
-		if door_b == NO_DOOR:
-				return false
-
-		var gap := _rand_range(room_spacing_range)
-		var target_b := door_a + dir * (gap + 1)
-
-		# Коридор: клетки строго между дверями
-		var corridor := {}
-		for step in range(1, gap + 1):
-				for k in range(-half - 1, half + 2):
-						if _floor.has(door_a + dir * step + perp * k):
-								return false                      # упёрлись в чужое
-				for k in range(-half, half + 1):
-						corridor[door_a + dir * step + perp * k] = true
-
-		# Новая комната не должна подходить вплотную к чему-либо
-		_translate_room(room, target_b - door_b)
-		if not _area_is_free(room.cells, ROOM_CLEARANCE):
-				return false
-
-		# Успех: только теперь трогаем мир.
-		# В старой комнате убираем препятствия (любого типа), мешающие проходу.
-		_clear_obstacles(prev, _door_strip(door_a, -dir))
-
-		var reserved := {}
-		for c in _door_strip(target_b, dir):
-				reserved[c] = true
-		room.corridor = corridor
-		_commit_room(room, reserved)
-		room.entrance_world = _to_world(target_b)
-		room.entrance = target_b
-		return true
-
-
-## Ищет клетку «двери» на самой дальней плоскости комнаты в направлении face.
-## Требуется, чтобы весь пролёт ширины коридора был полом.
-func _find_door(room: GeneratedRoom, face: Vector2i) -> Vector2i:
-		var half := _half()
-		var perp := Vector2i(absi(face.y), absi(face.x))
-		var max_p := -(1 << 30)
-		for c in room.cells:
-				max_p = maxi(max_p, _proj(c, face))
-
-		var strict: Array[Vector2i] = []
-		var loose: Array[Vector2i] = []
-		for c in room.cells:
-				if _proj(c, face) != max_p:
+## Физическая проверка клетки: терминал не должен пересекаться с другими
+## объектами (игрок, враги, предметы и т.п.). Тайлы уже отбракованы по
+## данным комнаты (_room.cells / _room.obstacles), поэтому TileMapLayer
+## в запросе игнорируются.
+func _terminal_cell_free(grid: Vector2i) -> bool:
+		var space := get_world_2d().direct_space_state
+		if space == null:
+				return true
+		var shape := CircleShape2D.new()
+		shape.radius = mini(_tile_size.x, _tile_size.y) * 0.35
+		var q := PhysicsShapeQueryParameters2D.new()
+		q.shape = shape
+		q.transform = Transform2D(0.0, _to_world(grid))
+		q.collide_with_bodies = true
+		q.collide_with_areas = false
+		q.collision_mask = 0x7FFFFFFF
+		for hit in space.intersect_shape(q, 8):
+				var col: Object = hit.get("collider")
+				if col is TileMapLayer:
 						continue
-				var span_ok := true
-				for k in range(-half, half + 1):
-						if not room.cells.has(c + perp * k):
-								span_ok = false
-								break
-				if not span_ok:
-						continue
-				loose.append(c)
-				var blocked := false
-				for s in _door_strip(c, -face):
-						if room.obstacles.has(s):
-								blocked = true
-								break
-				if not blocked:
-						strict.append(c)
-
-		var pool := strict if not strict.is_empty() else loose
-		if pool.is_empty():
-				return NO_DOOR
-		return pool[_rng.randi() % pool.size()]
-
-
-## Зона перед дверью (шире коридора на 1 с каждой стороны), inward — внутрь комнаты.
-func _door_strip(door: Vector2i, inward: Vector2i) -> Array[Vector2i]:
-		var half := _half() + 1
-		var perp := Vector2i(absi(inward.y), absi(inward.x))
-		var out: Array[Vector2i] = []
-		for d in range(0, door_clear_depth + 1):
-				for k in range(-half, half + 1):
-						out.append(door + inward * d + perp * k)
-		return out
-
-
-func _area_is_free(cells: Dictionary, radius: int) -> bool:
-		for c in cells:
-				for dx in range(-radius, radius + 1):
-						for dy in range(-radius, radius + 1):
-								if _floor.has(c + Vector2i(dx, dy)):
-										return false
+				return false
 		return true
 
 
 # ════════════════════════════════════════════════════════════════════
-#  ФОРМА КОМНАТЫ: тело → закутки → закрытие щелей → дыры
+#  ДАННЫЕ И ОТРИСОВКА КОМНАТЫ
+# ════════════════════════════════════════════════════════════════════
+func _build_room_data() -> GeneratedRoom:
+		var room := _build_room_shape()
+		_translate_room(room, spawn_cell - room.center)
+		_generate_obstacles(room)
+		room.id = _next_id
+		_next_id += 1
+		room.center_world = _to_world(room.center)
+		room.spawn_points = _pick_spawn_points(room)
+		_room = room
+		return room
+
+
+## Красит всё сразу. Невидимость до начала проявления обеспечивает радиус 0.
+func _paint_room(room: GeneratedRoom) -> void:
+		for c in room.cells:
+				_floor[c] = true
+		for c in room.cells:
+				_paint(floor_layer, c, _pick_variant(floor_tiles, 0))
+		for c in room.obstacle_paint:
+				var job: Array = room.obstacle_paint[c]
+				_paint(obstacle_high_layer if job[0] else obstacle_low_layer, c, job[1])
+		_refresh_walls(_bounds_of(room.cells).grow(2))
+
+
+func _clear_room_tiles() -> void:
+		_floor.clear()
+		_room = null
+		for l in [floor_layer, wall_layer, obstacle_low_layer, obstacle_high_layer]:
+				if l != null:
+						l.clear()
+
+
+# ════════════════════════════════════════════════════════════════════
+#  ФОРМА КОМНАТЫ
 # ════════════════════════════════════════════════════════════════════
 func _build_room_shape() -> GeneratedRoom:
 		var room := GeneratedRoom.new()
@@ -449,14 +601,11 @@ func _build_room_shape() -> GeneratedRoom:
 		var cells := {}
 		_add_rect(cells, body)
 
-		# 1.2 закутки
 		for _i in _rand_range(alcove_count_range):
 				_add_rect(cells, _make_alcove(body))
 
-		# Узкие щели между выступами превратились бы в стенку шириной в клетку
 		_fill_narrow_gaps(cells)
 
-		# 1.3 дыры
 		var c := body.get_center()
 		var r := center_clear_radius
 		var safe_zone := Rect2i(c - Vector2i(r, r), Vector2i(r * 2 + 1, r * 2 + 1))
@@ -485,18 +634,18 @@ func _build_room_shape() -> GeneratedRoom:
 func _make_alcove(body: Rect2i) -> Rect2i:
 		var along := _rand_range(alcove_length_range)
 		var depth := _rand_range(alcove_depth_range)
-		var attach := 3   # минимум клеток, по которым закуток примыкает к телу
+		var attach := 3
 		match _rng.randi() % 4:
-				0:  # сверху (-y)
+				0:
 						var x := _rng.randi_range(body.position.x - along + attach, body.end.x - attach)
 						return Rect2i(x, body.position.y - depth, along, depth + 1)
-				1:  # снизу (+y)
+				1:
 						var x := _rng.randi_range(body.position.x - along + attach, body.end.x - attach)
 						return Rect2i(x, body.end.y - 1, along, depth + 1)
-				2:  # слева (-x)
+				2:
 						var y := _rng.randi_range(body.position.y - along + attach, body.end.y - attach)
 						return Rect2i(body.position.x - depth, y, depth + 1, along)
-				_:  # справа (+x)
+				_:
 						var y := _rng.randi_range(body.position.y - along + attach, body.end.y - attach)
 						return Rect2i(body.end.x - 1, y, depth + 1, along)
 
@@ -530,19 +679,15 @@ func _dist_to_floor(cells: Dictionary, c: Vector2i, dir: Vector2i) -> int:
 
 
 # ════════════════════════════════════════════════════════════════════
-#  ПРЕПЯТСТВИЯ
-#  Сначала высокие, потом низкие. Обе группы используют общие
-#  `blocked` (зазоры) и `room.obstacles` (занятые клетки),
-#  поэтому друг с другом не пересекаются и не слипаются.
+#  ПРЕПЯТСТВИЯ (данные; красятся в _paint_room)
 # ════════════════════════════════════════════════════════════════════
-func _generate_obstacles(room: GeneratedRoom, reserved: Dictionary) -> void:
+func _generate_obstacles(room: GeneratedRoom) -> void:
 		if obstacle_shapes.is_empty():
 				return
-		var blocked: Dictionary = reserved.duplicate()
+		var blocked: Dictionary = {}
 		var bounds := _bounds_of(room.cells)
 		var r := center_clear_radius
 		var center_zone := Rect2i(room.center - Vector2i(r, r), Vector2i(r * 2 + 1, r * 2 + 1))
-
 		_scatter_obstacles(room, blocked, bounds, center_zone, obstacle_high_count_range, true)
 		_scatter_obstacles(room, blocked, bounds, center_zone, obstacle_low_count_range, false)
 
@@ -550,10 +695,8 @@ func _generate_obstacles(room: GeneratedRoom, reserved: Dictionary) -> void:
 func _scatter_obstacles(room: GeneratedRoom, blocked: Dictionary, bounds: Rect2i,
 				center_zone: Rect2i, count_range: Vector2i, high: bool) -> void:
 		var list: Array[TileVariant] = obstacles_high if high else obstacles_low
-		var layer: TileMapLayer = obstacle_high_layer if high else obstacle_low_layer
-		if list.is_empty() or layer == null:
+		if list.is_empty():
 				return
-
 		for _i in _rand_range(count_range):
 				for _attempt in 30:
 						var shape := _random_shape()
@@ -562,7 +705,7 @@ func _scatter_obstacles(room: GeneratedRoom, blocked: Dictionary, bounds: Rect2i
 								_rng.randi_range(bounds.position.x, maxi(bounds.position.x, bounds.end.x - size.x)),
 								_rng.randi_range(bounds.position.y, maxi(bounds.position.y, bounds.end.y - size.y)))
 						if _can_place_shape(room, shape, origin, blocked, center_zone):
-								_place_shape(room, shape, origin, blocked, list, layer)
+								_place_shape(room, shape, origin, blocked, list, high)
 								break
 
 
@@ -578,11 +721,10 @@ func _can_place_shape(room: GeneratedRoom, shape: Array[Vector2i], origin: Vecto
 
 
 func _place_shape(room: GeneratedRoom, shape: Array[Vector2i], origin: Vector2i,
-				blocked: Dictionary, list: Array[TileVariant], layer: TileMapLayer) -> void:
+				blocked: Dictionary, list: Array[TileVariant], high: bool) -> void:
 		var shape_set := {}
 		for s in shape:
 				shape_set[s] = true
-
 		for s in shape:
 				var mask := 0
 				for bit in DIR_BITS:
@@ -590,7 +732,7 @@ func _place_shape(room: GeneratedRoom, shape: Array[Vector2i], origin: Vector2i,
 								mask |= bit
 				var c := origin + s
 				room.obstacles[c] = true
-				_paint(layer, c, _pick_variant(list, mask))
+				room.obstacle_paint[c] = [high, _pick_variant(list, mask)]
 				for dx in range(-obstacle_spacing, obstacle_spacing + 1):
 						for dy in range(-obstacle_spacing, obstacle_spacing + 1):
 								blocked[c + Vector2i(dx, dy)] = true
@@ -605,14 +747,12 @@ func _random_shape() -> Array[Vector2i]:
 				for x in row.length():
 						if row[x] == "#":
 								cells.append(Vector2i(x, y))
-
-		for _r in _rng.randi_range(0, 3):                       # поворот на 90°
+		for _r in _rng.randi_range(0, 3):
 				for i in cells.size():
 						cells[i] = Vector2i(-cells[i].y, cells[i].x)
-		if _rng.randf() < 0.5:                                   # отражение
+		if _rng.randf() < 0.5:
 				for i in cells.size():
 						cells[i] = Vector2i(-cells[i].x, cells[i].y)
-
 		var mn := Vector2i(1 << 30, 1 << 30)
 		for c in cells:
 				mn = Vector2i(mini(mn.x, c.x), mini(mn.y, c.y))
@@ -628,49 +768,9 @@ func _shape_size(shape: Array[Vector2i]) -> Vector2i:
 		return mx + Vector2i.ONE
 
 
-func _clear_obstacles(room: GeneratedRoom, cells: Array[Vector2i]) -> void:
-		for c in cells:
-				if room.obstacles.has(c):
-						room.obstacles.erase(c)
-						var cell := _to_cell(c)
-						obstacle_low_layer.erase_cell(cell)
-						obstacle_high_layer.erase_cell(cell)
-
-
 # ════════════════════════════════════════════════════════════════════
-#  ОТРИСОВКА
+#  СТЕНЫ
 # ════════════════════════════════════════════════════════════════════
-func _commit_room(room: GeneratedRoom, reserved: Dictionary) -> void:
-		room.id = _next_id
-		_next_id += 1
-
-		for c in room.cells:
-				_floor[c] = true
-		for c in room.corridor:
-				_floor[c] = true
-		for c in room.cells:
-				_paint(floor_layer, c, _pick_variant(floor_tiles, 0))
-		for c in room.corridor:
-				_paint(floor_layer, c, _pick_variant(floor_tiles, 0))
-
-		_generate_obstacles(room, reserved)
-
-		# Стены пересчитываем только вокруг нового. Старая комната меняется
-		# лишь там, где в её стене появился проём под коридор.
-		var all := room.cells.duplicate()
-		all.merge(room.corridor)
-		_refresh_walls(_bounds_of(all).grow(2))
-
-		room.center_world = _to_world(room.center)
-		room.entrance_world = room.center_world
-		room.entrance = room.center
-		room.spawn_points = _pick_spawn_points(room)
-		_rooms.append(room)
-
-		if auto_trigger:
-				generate_trigger(room)
-
-
 func _refresh_walls(region: Rect2i) -> void:
 		for x in range(region.position.x, region.end.x):
 				for y in range(region.position.y, region.end.y):
@@ -680,7 +780,6 @@ func _refresh_walls(region: Rect2i) -> void:
 								_paint_wall(c)
 
 
-## Стена = клетка без пола, рядом (в т.ч. по диагонали) с полом.
 func _is_wall(c: Vector2i) -> bool:
 		if _floor.has(c):
 				return false
@@ -692,8 +791,8 @@ func _is_wall(c: Vector2i) -> bool:
 
 
 func _paint_wall(c: Vector2i) -> void:
-		var conn := 0     # с каких сторон есть соседние стены
-		var facing := 0   # с каких сторон есть пол
+		var conn := 0
+		var facing := 0
 		for bit in DIR_BITS:
 				var n: Vector2i = c + DIR_VECTORS[bit]
 				if _is_wall(n):
@@ -719,14 +818,56 @@ func _paint(layer: TileMapLayer, c: Vector2i, v: TileVariant) -> void:
 				push_error("TileMapGenerator: _paint вызван с пустым слоем")
 				return
 		if v == null:
-				return   # нет подходящего варианта, проверь массивы тайлов
+				return
 		layer.set_cell(_to_cell(c), v.source_id, v.atlas_coords, v.alternative_tile)
 
 
 # ════════════════════════════════════════════════════════════════════
+#  МАСКА ПУСТОТЫ (глитч на кромках). Пересчитывается раз за фазу.
+#  R = строка атласа + 1, 0 = пусто.
+# ════════════════════════════════════════════════════════════════════
+func _refresh_glitch_mask() -> void:
+		if glitch_material == null or floor_layer == null:
+				return
+		var layers := [floor_layer, wall_layer, obstacle_low_layer, obstacle_high_layer, interactive_layer]
+		var h := _tile_size * 0.5
+		var base: Vector2 = floor_layer.map_to_local(Vector2i.ZERO)
+		var entries: Array = []
+		var lo := Vector2i(1 << 30, 1 << 30)
+		var hi := Vector2i(-(1 << 30), -(1 << 30))
+		for l in layers:
+				if l == null:
+						continue
+				for c in l.get_used_cells():
+						var p: Vector2 = l.map_to_local(c) - base
+						var a := (p.x / h.x + p.y / h.y) * 0.5
+						var b := (p.y / h.y - p.x / h.x) * 0.5
+						var lat := Vector2i(roundi(a), roundi(b))
+						var level := clampi(l.get_cell_atlas_coords(c).y + 1, 1, MAX_LEVELS - 1)
+						entries.append([lat, level])
+						lo = lo.min(lat)
+						hi = hi.max(lat)
+
+		if entries.is_empty():
+				_set_both(&"mask_size", Vector2i.ZERO)
+				return
+
+		var rect := Rect2i(lo - Vector2i(MASK_PAD, MASK_PAD), hi - lo + Vector2i(1 + 2 * MASK_PAD, 1 + 2 * MASK_PAD))
+		var bytes := PackedByteArray()
+		bytes.resize(rect.size.x * rect.size.y)
+		for e in entries:
+				var q: Vector2i = e[0] - rect.position
+				var idx := q.y * rect.size.x + q.x
+				if e[1] > bytes[idx]:
+						bytes[idx] = e[1]
+		var img := Image.create_from_data(rect.size.x, rect.size.y, false, Image.FORMAT_R8, bytes)
+		_set_both(&"grid_mask", ImageTexture.create_from_image(img))
+		_set_both(&"mask_size", rect.size)
+		_set_both(&"mask_origin", rect.position)
+
+
+# ════════════════════════════════════════════════════════════════════
 #  ВЫБОР ТАЙЛА ПО НАПРАВЛЕНИЮ
-#  Приоритет: точное совпадение → вариант, покрывающий маску
-#  (наименее «лишний») → ALL → наибольшее пересечение → любой.
 # ════════════════════════════════════════════════════════════════════
 func _pick_variant(list: Array[TileVariant], mask: int) -> TileVariant:
 		if list.is_empty():
@@ -788,51 +929,56 @@ func _pick_spawn_points(room: GeneratedRoom) -> Array[Vector2]:
 
 
 # ════════════════════════════════════════════════════════════════════
-#  ДИАГНОСТИКА НАСТРОЕК (пишет в консоль, ничего не блокирует)
+#  ДИАГНОСТИКА НАСТРОЕК
 # ════════════════════════════════════════════════════════════════════
 func _validate_setup() -> bool:
-	var ok := true
-	var named_layers := {
-			"floor_layer": floor_layer,
-			"wall_layer": wall_layer,
-			"obstacle_low_layer": obstacle_low_layer,
-			"obstacle_high_layer": obstacle_high_layer,
-			"interactive_layer": interactive_layer,
-	}
-	var seen := {}
-	for n in named_layers:
-			var l: TileMapLayer = named_layers[n]
-			if l == null:
-					push_error("TileMapGenerator: %s не назначен" % n)
-					ok = false
-					continue
-			if l.tile_set == null:
-					push_error("TileMapGenerator: у %s нет TileSet" % n)
-					ok = false
-			if seen.has(l):
-					push_error("TileMapGenerator: %s и %s указывают на один и тот же слой" % [seen[l], n])
-					ok = false
-			seen[l] = n
+		var ok := true
+		var named_layers := {
+				"floor_layer": floor_layer,
+				"wall_layer": wall_layer,
+				"obstacle_low_layer": obstacle_low_layer,
+				"obstacle_high_layer": obstacle_high_layer,
+				"interactive_layer": interactive_layer,
+		}
+		var seen := {}
+		for n in named_layers:
+				var l: TileMapLayer = named_layers[n]
+				if l == null:
+						push_error("TileMapGenerator: %s не назначен" % n)
+						ok = false
+						continue
+				if l.tile_set == null:
+						push_error("TileMapGenerator: у %s нет TileSet" % n)
+						ok = false
+				if seen.has(l):
+						push_error("TileMapGenerator: %s и %s указывают на один и тот же слой" % [seen[l], n])
+						ok = false
+				seen[l] = n
 
-	ok = _check_variants("floor_tiles", floor_tiles, floor_layer) and ok
-	ok = _check_variants("wall_pillars", wall_pillars, wall_layer) and ok
-	ok = _check_variants("wall_segments", wall_segments, wall_layer) and ok
-	ok = _check_variants("obstacles_low", obstacles_low, obstacle_low_layer) and ok
-	ok = _check_variants("obstacles_high", obstacles_high, obstacle_high_layer) and ok
+		if glitch_material == null:
+				push_warning("TileMapGenerator: glitch_material не назначен — глитч-анимации не будет")
+		if center_clear_radius < 2:
+				push_warning("TileMapGenerator: center_clear_radius < 2, площадка 3x3 может задеть препятствия")
 
-	if trigger_tile == null:
-		push_warning("TileMapGenerator: trigger_tile не назначен")
-	else:
-		ok = _check_variant("trigger_tile", trigger_tile, interactive_layer) and ok
-	if exit_trigger_tile == null:
-		push_warning("TileMapGenerator: exit_trigger_tile не назначен")
-	else:
-		ok = _check_variant("exit_trigger_tile", exit_trigger_tile, interactive_layer) and ok
-	if terminal_tile == null:
-		push_warning("TileMapGenerator: terminal_tile не назначен")
-	else:
-		ok = _check_variant("terminal_tile", terminal_tile, interactive_layer) and ok
-	return ok
+		ok = _check_variants("floor_tiles", floor_tiles, floor_layer) and ok
+		ok = _check_variants("wall_pillars", wall_pillars, wall_layer) and ok
+		ok = _check_variants("wall_segments", wall_segments, wall_layer) and ok
+		ok = _check_variants("obstacles_low", obstacles_low, obstacle_low_layer) and ok
+		ok = _check_variants("obstacles_high", obstacles_high, obstacle_high_layer) and ok
+
+		if trigger_tile == null:
+				push_error("TileMapGenerator: trigger_tile не назначен")
+				ok = false
+		else:
+				ok = _check_variant("trigger_tile", trigger_tile, interactive_layer) and ok
+				var src := interactive_layer.tile_set.get_source(trigger_tile.source_id) if interactive_layer != null and interactive_layer.tile_set != null else null
+				if src is TileSetScenesCollectionSource:
+						push_warning("TileMapGenerator: trigger_tile — сцена-тайл, шейдерный глитч на него не действует")
+		if terminal_tile != null:
+				ok = _check_variant("terminal_tile", terminal_tile, interactive_layer) and ok
+		if terminal_scene == null:
+				push_warning("TileMapGenerator: terminal_scene не назначен — терминал после зачистки не появится")
+		return ok
 
 
 func _check_variants(list_name: String, list: Array[TileVariant], layer: TileMapLayer) -> bool:
@@ -851,17 +997,16 @@ func _check_variant(label: String, v: TileVariant, layer: TileMapLayer) -> bool:
 				push_error("TileMapGenerator: %s пустой (null)" % label)
 				return false
 		if layer == null or layer.tile_set == null:
-				return true   # об этом уже сообщено выше
+				return true
 		var ts := layer.tile_set
 		if not ts.has_source(v.source_id):
 				push_error("TileMapGenerator: %s: в TileSet нет source_id=%d" % [label, v.source_id])
 				return false
-
 		var source := ts.get_source(v.source_id)
 		if source is TileSetAtlasSource:
 				var atlas := source as TileSetAtlasSource
 				if not atlas.has_tile(v.atlas_coords):
-						push_error("TileMapGenerator: %s: в атласе нет тайла %s (нужны координаты начала тайла)" % [label, v.atlas_coords])
+						push_error("TileMapGenerator: %s: в атласе нет тайла %s" % [label, v.atlas_coords])
 						return false
 				if not atlas.has_alternative_tile(v.atlas_coords, v.alternative_tile):
 						push_error("TileMapGenerator: %s: у тайла %s нет alternative_tile=%d" % [label, v.atlas_coords, v.alternative_tile])
@@ -869,7 +1014,7 @@ func _check_variant(label: String, v: TileVariant, layer: TileMapLayer) -> bool:
 		elif source is TileSetScenesCollectionSource:
 				var scenes := source as TileSetScenesCollectionSource
 				if not scenes.has_scene_tile_id(v.alternative_tile):
-						push_error("TileMapGenerator: %s: в источнике сцен нет сцены с ID=%d (alternative_tile = ID сцены)" % [label, v.alternative_tile])
+						push_error("TileMapGenerator: %s: в источнике сцен нет сцены с ID=%d" % [label, v.alternative_tile])
 						return false
 		return true
 
@@ -923,14 +1068,6 @@ func _bounds_of(cells: Dictionary) -> Rect2i:
 				mn = Vector2i(mini(mn.x, c.x), mini(mn.y, c.y))
 				mx = Vector2i(maxi(mx.x, c.x), maxi(mx.y, c.y))
 		return Rect2i(mn, mx - mn + Vector2i.ONE)
-
-
-func _proj(c: Vector2i, d: Vector2i) -> int:
-		return c.x * d.x + c.y * d.y
-
-
-func _half() -> int:
-		return corridor_width >> 1
 
 
 func _rand_range(v: Vector2i) -> int:
