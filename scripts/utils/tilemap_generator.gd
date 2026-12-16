@@ -32,21 +32,21 @@ const DIR_VECTORS := {
 		DIR_S: Vector2i(0, 1),
 		DIR_W: Vector2i(1, 0),
 }
-const MAX_NARROW_GAP := 2      # щели пола уже этого значения закрашиваются
-const MASK_PAD := 4            # запас маски глитча вокруг занятых клеток
-const MAX_LEVELS := 16         # должно совпадать с шейдером
-const WALL_MARGIN := 2.5       # запас радиуса на стены вокруг комнаты
+const MAX_NARROW_GAP := 2 # щели пола уже этого значения закрашиваются
+const MASK_PAD := 4 # запас маски глитча вокруг занятых клеток
+const MAX_LEVELS := 16 # должно совпадать с шейдером
+const WALL_MARGIN := 2.5 # запас радиуса на стены вокруг комнаты
 
 const SHAPES := {
-		"dot":    ["#"],
-		"I":      ["####"],
-		"I3":     ["###"],
-		"L":      ["###", "#..", "#.."],   # «Г»
-		"U":      ["###", "#.#"],          # «П»
-		"T":      ["###", ".#.", ".#."],
-		"plus":   [".#.", "###", ".#."],
+		"dot": ["#"],
+		"I": ["####"],
+		"I3": ["###"],
+		"L": ["###", "#..", "#.."], # «Г»
+		"U": ["###", "#.#"], # «П»
+		"T": ["###", ".#.", ".#."],
+		"plus": [".#.", "###", ".#."],
 		"square": ["##", "##"],
-		"Z":      ["##.", ".##"],
+		"Z": ["##.", ".##"],
 }
 
 # ════════════════════════════════════════════════════════════════════
@@ -148,16 +148,16 @@ const SHAPES := {
 # ═══════════════════════════════════════════════════════E═════════════
 class GeneratedRoom extends RefCounted:
 		var id := 0
-		var cells := {}              # Vector2i -> true, пол
-		var obstacles := {}          # Vector2i -> true, все препятствия
-		var obstacle_paint := {}     # Vector2i -> [high: bool, TileVariant]
+		var cells := {} # Vector2i -> true, пол
+		var obstacles := {} # Vector2i -> true, все препятствия
+		var obstacle_paint := {} # Vector2i -> [high: bool, TileVariant]
 		var body := Rect2i()
 		var center := Vector2i.ZERO
 		var center_world := Vector2.ZERO
 		var spawn_points: Array[Vector2] = []
 
 var _room: GeneratedRoom
-var _floor := {}            # Vector2i -> true, пол текущей комнаты (для стен)
+var _floor := {} # Vector2i -> true, пол текущей комнаты (для стен)
 var _next_id := 0
 var _rng := RandomNumberGenerator.new()
 var _busy := false
@@ -181,11 +181,13 @@ var _center_lattice := Vector2.ZERO
 func _enter_tree() -> void:
 		GameEvents.battle_requested.connect(_on_battle_requested)
 		GameEvents.room_cleared.connect(_on_room_cleared)
+		GameEvents.terminal_consumed.connect(_on_terminal_consumed)
 
 
 func _exit_tree() -> void:
 		GameEvents.battle_requested.disconnect(_on_battle_requested)
 		GameEvents.room_cleared.disconnect(_on_room_cleared)
+		GameEvents.terminal_consumed.disconnect(_on_terminal_consumed)
 
 
 func _ready() -> void:
@@ -218,7 +220,7 @@ func _on_battle_requested() -> void:
 				await out.finished
 				if not is_inside_tree():
 						return
-		_on_terminal_gone()      # терминал растворился вместе с комнатой
+		_on_terminal_gone() # терминал растворился вместе с комнатой
 
 		# 2. Новая комната (без изменений) ...
 
@@ -243,9 +245,9 @@ func _on_battle_requested() -> void:
 ## Бой окончен: площадка проявляется из глитча, рядом собирается терминал,
 ## затем триггер снова активен.
 func _on_room_cleared() -> void:
-		_set_pad_radius(0.0)        # тайлы появятся невидимыми
+		_set_pad_radius(0.0) # тайлы появятся невидимыми
 		_paint_pad()
-		_refresh_glitch_mask()      # маска должна знать о новых клетках
+		_refresh_glitch_mask() # маска должна знать о новых клетках
 
 		# Терминал спавним отложенно: room_cleared может прилететь из
 		# физического колбэка, а для проверки клетки нужен direct_space_state.
@@ -375,7 +377,7 @@ func _world_to_lattice(world: Vector2) -> Vector2:
 #  ТРИГГЕР
 # ════════════════════════════════════════════════════════════════════
 
-const PAD_HALF := 1   # 3x3
+const PAD_HALF := 1 # 3x3
 
 func grid_to_isometric(grid_pos: Vector2i) -> Vector2i:
 		return Vector2i(int(floor((grid_pos.y - grid_pos.x) / 2.0)), grid_pos.x + grid_pos.y)
@@ -459,6 +461,20 @@ func _dissolve_terminal() -> void:
 				var sprite := _find_sprite(_terminal_dying)
 				if sprite != null:
 						sprite.material = glitch_material
+
+
+## Терминал использован (игрок забрал предмет): растворяем его собственным
+## глитч-материалом (копией) — фронт сжимается к центру клетки терминала —
+## и удаляем со сцены. Общий материал комнаты здесь не трогаем.
+func _on_terminal_consumed() -> void:
+		if not is_instance_valid(_terminal):
+				return
+		_kill_terminal_fx()
+		_terminal_dying = _terminal
+		_terminal = null
+		_terminal_fx_tween = create_tween()
+		_terminal_fx_tween.tween_method(_set_terminal_radius, _terminal_radius, 0.0, terminal_time)
+		_terminal_fx_tween.finished.connect(_on_terminal_gone)
 
 
 func _on_terminal_gone() -> void:
@@ -834,7 +850,7 @@ func _refresh_glitch_mask() -> void:
 		var base: Vector2 = floor_layer.map_to_local(Vector2i.ZERO)
 		var entries: Array = []
 		var lo := Vector2i(1 << 30, 1 << 30)
-		var hi := Vector2i(-(1 << 30), -(1 << 30))
+		var hi := Vector2i(- (1 << 30), - (1 << 30))
 		for l in layers:
 				if l == null:
 						continue
@@ -1063,7 +1079,7 @@ func _has_clearance(cells: Dictionary, c: Vector2i, margin: int) -> bool:
 
 func _bounds_of(cells: Dictionary) -> Rect2i:
 		var mn := Vector2i(1 << 30, 1 << 30)
-		var mx := Vector2i(-(1 << 30), -(1 << 30))
+		var mx := Vector2i(- (1 << 30), - (1 << 30))
 		for c in cells:
 				mn = Vector2i(mini(mn.x, c.x), mini(mn.y, c.y))
 				mx = Vector2i(maxi(mx.x, c.x), maxi(mx.y, c.y))

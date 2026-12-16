@@ -13,3 +13,5 @@ signal battle_requested()
 
 ## Все волны текущей комнаты зачищены — триггер возвращается из глитчей.
 signal room_cleared()
+
+signal terminal_consumed()

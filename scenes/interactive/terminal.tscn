@@ -135,6 +135,7 @@ radius = 48.0
 y_sort_enabled = true
 script = ExtResource("1_vs6ym")
 loot_table = Array[ExtResource("2_2y75x")]([SubResource("Resource_wmnmg"), SubResource("Resource_h4jlt"), SubResource("Resource_ljdt1"), SubResource("Resource_m6xkt"), SubResource("Resource_mej3f"), SubResource("Resource_ga4cl"), SubResource("Resource_hwh0y"), SubResource("Resource_w1dli"), SubResource("Resource_4x3dr"), SubResource("Resource_83iny"), SubResource("Resource_4mts6"), SubResource("Resource_6ual0")])
+free_attempts = null
 
 [node name="Sprite2D (Terminal)" type="Sprite2D" parent="." unique_id=332748585]
 material = ExtResource("1_sy66w")
