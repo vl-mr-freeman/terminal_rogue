@@ -32,6 +32,7 @@ blend_point_3/name = &"3"
 blend_point_4/node = SubResource("AnimationNodeAnimation_45651")
 blend_point_4/pos = Vector2(0, -1)
 blend_point_4/name = &"4"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 1, 4)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ct7pk"]
 animation = &"walk_left"
@@ -83,6 +84,7 @@ blend_point_6/name = &"6"
 blend_point_7/node = SubResource("AnimationNodeAnimation_r5x7r")
 blend_point_7/pos = Vector2(-1, -1)
 blend_point_7/name = &"7"
+triangles = PackedInt32Array(0, 1, 2, 0, 1, 3, 0, 2, 4, 1, 2, 5, 1, 3, 6, 0, 3, 7)
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_stx4r"]
 advance_mode = 2

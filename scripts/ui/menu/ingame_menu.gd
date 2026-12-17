@@ -4,6 +4,7 @@ class_name InGameMenu extends MenuScreen
 @onready var _protection_bar: Bar = $"CanvasLayer/VBoxContainer (Statistics)/HBoxContainer/Bar (Protection)"
 @onready var _skill_bar: TextureProgressBar = $"CanvasLayer/Container (Buttons)/TextureProgressBar (Skill)"
 @onready var _shoot_bar: TextureProgressBar = $"CanvasLayer/Container (Buttons)/TextureProgressBar (Shoot)"
+@onready var _passive_icon: TextureRect = $"CanvasLayer/VBoxContainer (Statistics)/TextureRect (Passive)"
 
 @onready var _save: TextureRect = $"CanvasLayer/TextureRect (Save)"
 @onready var _save_timer := Timer.new()
@@ -16,8 +17,10 @@ func _ready() -> void:
 		PlayerEvents.protection_changed.connect(_on_protection_changed)
 		PlayerEvents.ammo_changed.connect(_on_ammo_changed)
 		PlayerEvents.reload_started.connect(_on_reload_started)
+		PlayerEvents.reload_timing_changed.connect(_sync_reload)
 		PlayerEvents.reload_finished.connect(_on_reload_finished)
 		PlayerEvents.ability_charge_changed.connect(_on_ability_charge_changed)
+		PlayerEvents.passive_changed.connect(_on_passive_changed)
 		PlayerEvents.died.connect(_on_player_died)
 
 		SaveEvents.saved.connect(_on_saved)
@@ -44,15 +47,22 @@ func _on_ammo_changed(current: int, max: int) -> void:
 		_shoot_bar.value = current
 
 func _on_reload_started(duration: float) -> void:
+		_sync_reload(duration, duration)
+
+func _sync_reload(duration: float, remaining: float) -> void:
+		if remaining <= 0.0:
+				_on_reload_finished()
+				return
 		_reloading = true
 		_shoot_bar.step = 0.01
 		_shoot_bar.max_value = duration
-		_shoot_bar.value = 0.0
+		_shoot_bar.value = duration - remaining
 
 		if _reload_tween and _reload_tween.is_valid():
 				_reload_tween.kill()
 		_reload_tween = create_tween().set_trans(Tween.TRANS_LINEAR)
-		_reload_tween.tween_property(_shoot_bar, "value", duration, duration)
+		_reload_tween.set_pause_mode(Tween.TWEEN_PAUSE_STOP)
+		_reload_tween.tween_property(_shoot_bar, "value", duration, remaining)
 
 func _on_reload_finished() -> void:
 		_reloading = false
@@ -61,6 +71,14 @@ func _on_reload_finished() -> void:
 
 func _on_ability_charge_changed(current: float, _max: float) -> void:
 		_skill_bar.value = current
+
+func _on_passive_changed(passive_id: String, active: bool) -> void:
+		_passive_icon.visible = not passive_id.is_empty()
+		if passive_id.is_empty():
+			_passive_icon.texture = null
+			return
+		_passive_icon.texture = load("res://assets/sprites/abilities/passive_%s.png" % passive_id)
+		_passive_icon.modulate = Color.WHITE if active else Color(1.0, 1.0, 1.0, 0.35)
 
 func _on_player_died() -> void:
 		MenuEvents.menu_requested.emit(MenuEvents.Type.GAMEOVER)

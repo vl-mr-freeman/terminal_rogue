@@ -4,6 +4,7 @@ class_name ActorAbility extends Node2D
 ## только через публичный API ActorEquipment.
 
 signal charge_changed(current: float, max: float)
+signal phase_changed()
 
 const MAX_CHARGE := 100.0
 
@@ -23,7 +24,6 @@ func _ready() -> void:
         duration_timer.timeout.connect(_on_ability)
         add_child(duration_timer)
 
-        cooldown_timer.autostart = true
         cooldown_timer.wait_time = cooldown / 100.0
         cooldown_timer.timeout.connect(_on_cooldown)
         add_child(cooldown_timer)
@@ -34,32 +34,31 @@ func activate() -> bool:
 
         is_active = true
         can_use = false
+        phase_changed.emit()
 
-        equipment.set_dual_selection([equipment.weapon_count() - 2, equipment.weapon_count() - 1])
+        equipment.set_dual_fire(true)
 
         duration_timer.start()
 
         return true
 
 func _on_ability() -> void:
+        _current -= 1.0
         if _current <= 0.0:
                 if is_active:
-                        equipment.set_dual_selection([equipment.weapon_count() - 1])
+                        equipment.set_dual_fire(false)
                         cooldown_timer.start()
                 is_active = false
                 duration_timer.stop()
-                return
-
-        _current -= 1.0
+                phase_changed.emit()
         charge_changed.emit(_current, MAX_CHARGE)
 
 func _on_cooldown() -> void:
+        _current += 1.0
         if _current >= MAX_CHARGE:
                 can_use = true
                 cooldown_timer.stop()
-                return
-
-        _current += 1.0
+                phase_changed.emit()
         charge_changed.emit(_current, MAX_CHARGE)
 
 func get_charge() -> float:
@@ -67,3 +66,6 @@ func get_charge() -> float:
 
 func is_dual_fire_active() -> bool:
         return is_active
+
+func is_recharging() -> bool:
+        return not is_active and not can_use

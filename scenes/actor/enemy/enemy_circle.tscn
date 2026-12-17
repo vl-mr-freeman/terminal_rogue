@@ -583,7 +583,7 @@ metadata/_custom_type_script = "uid://dylxwbngibnom"
 
 [node name="ActorEffector" type="Node2D" parent="." unique_id=1245369262 node_paths=PackedStringArray("effectable")]
 script = ExtResource("12_7mqog")
-effectable = NodePath("")
+effectable = NodePath("../AnimatedSprite2D")
 metadata/_custom_type_script = "uid://dv2cdp1ks5cjq"
 
 [connection signal="area_entered" from="Weapon Detector" to="Weapon Detector" method="_on_area_entered"]

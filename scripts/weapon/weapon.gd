@@ -4,6 +4,7 @@ class_name Weapon extends Node2D
 signal ammo_changed(current: int, max: int)
 signal reload_started(duration: float)
 signal reload_finished()
+signal reload_timing_changed()
 
 @export_range(0.0, 10.0, 0.01) var fire_rate := 0.2
 @export_range(0, 100, 1) var ammo := 10
@@ -49,7 +50,28 @@ func is_pickable() -> bool:
 func get_ammo() -> int:
 		return _current_ammo
 
-func shoot() -> int:
+func set_speed_multiplier(multiplier: float) -> void:
+		_rescale_timer(_shoot_timer, fire_rate / multiplier)
+		_rescale_timer(_reload_timer, reload_time / multiplier)
+		if _is_reloading:
+				reload_timing_changed.emit()
+
+func _rescale_timer(timer: Timer, interval: float) -> void:
+		if interval <= 0.0 or is_equal_approx(timer.wait_time, interval):
+				return
+		if not timer.is_stopped():
+				var remaining := timer.time_left / timer.wait_time
+				timer.start(interval * remaining)
+		# start(seconds) также меняет wait_time для следующего запуска.
+		timer.wait_time = interval
+
+func get_reload_remaining() -> float:
+		return _reload_timer.time_left
+
+func get_reload_duration() -> float:
+		return _reload_timer.wait_time
+
+func shoot(source: ActorHealth = null) -> int:
 		if !_can_shoot || _current_ammo <= 0 || _is_reloading:
 				return 0
 
@@ -61,7 +83,7 @@ func shoot() -> int:
 		for _i in bullets_count:
 				var bullet: Bullet = bullet_scene.instantiate() 
 				var bullet_direction = direction.rotated(deg_to_rad(randf_range(-spread, spread)))
-				bullet.initialize(bullet_direction)
+				bullet.initialize(bullet_direction, source)
 				get_tree().current_scene.add_child(bullet)
 				bullet.global_position = muzzle.global_position
 		
@@ -83,7 +105,7 @@ func reload():
 		_can_shoot = false
 		_is_reloading = true
 		
-		reload_started.emit(reload_time)
+		reload_started.emit(_reload_timer.wait_time)
 		_reload_timer.start()
 		
 func _on_reload_finished():

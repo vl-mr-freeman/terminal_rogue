@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://biqm68b6628ic" path="res://assets/sprites/ui/Item.png" id="9_pl3mh"]
 [ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://assets/materials/rain_glitch_ui_texture.tres" id="10_1x1qi"]
 
-[node name="Control (MenuTerminal)" type="Control" unique_id=192548198]
+[node name="Control (MenuTerminal)" type="Control" unique_id=192548198 groups=["TerminalMenu"]]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 8
@@ -23,9 +23,6 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6p3nf")
-loot_table = Array[Dictionary]([{
-"id": "pistol"
-}, {}])
 slot_frame_texture = ExtResource("9_pl3mh")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482535323]
