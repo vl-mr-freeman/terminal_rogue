@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cjwopymmastao" path="res://scripts/actor/enemy_controller.gd" id="1_6hyh0"]
 [ext_resource type="Script" uid="uid://hl7kcwp8waw2" path="res://scripts/actor/navigation/target_navigation.gd" id="2_p7kp8"]
 [ext_resource type="Shader" uid="uid://pehbr6abldqg" path="res://assets/shaders/rain_glitch.gdshader" id="3_p1nuy"]
-[ext_resource type="Texture2D" uid="uid://crcepylt7jdps" path="res://assets/sprites/actor/enemy/enemy_circle2.png" id="4_6hyh0"]
+[ext_resource type="Texture2D" uid="uid://3f0nchn0qcjn" path="res://assets/sprites/actor/enemy/enemy_circle.png" id="4_qpvst"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://bd2d2emvvqapf" path="res://assets/animations/actor/actor.tres" id="5_jckjd"]
 [ext_resource type="Script" uid="uid://cmmcqs0eropda" path="res://scripts/actor/actor_animator.gd" id="6_3xmt4"]
 [ext_resource type="Script" uid="uid://b43vtels5n8e2" path="res://scripts/actor/actor_detector.gd" id="7_8nfsp"]
@@ -79,47 +79,47 @@ shader_parameter/echo_offset = 3.0
 shader_parameter/flash_amount = 0.6
 shader_parameter/idle_chance = 1.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_p7kp8"]
-atlas = ExtResource("4_6hyh0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ovfk"]
+atlas = ExtResource("4_qpvst")
 region = Rect2(32, 64, 32, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qpvst"]
-atlas = ExtResource("4_6hyh0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mqog"]
+atlas = ExtResource("4_qpvst")
 region = Rect2(32, 128, 32, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_p1nuy"]
-atlas = ExtResource("4_6hyh0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_jckjd"]
+atlas = ExtResource("4_qpvst")
 region = Rect2(0, 128, 32, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jckjd"]
-atlas = ExtResource("4_6hyh0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xmt4"]
+atlas = ExtResource("4_qpvst")
 region = Rect2(64, 128, 32, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3xmt4"]
-atlas = ExtResource("4_6hyh0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_8nfsp"]
+atlas = ExtResource("4_qpvst")
 region = Rect2(0, 64, 32, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8nfsp"]
-atlas = ExtResource("4_6hyh0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_aiuvl"]
+atlas = ExtResource("4_qpvst")
 region = Rect2(64, 64, 32, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_aiuvl"]
-atlas = ExtResource("4_6hyh0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_vulgx"]
+atlas = ExtResource("4_qpvst")
 region = Rect2(32, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_irxtc"]
-atlas = ExtResource("4_6hyh0")
+atlas = ExtResource("4_qpvst")
 region = Rect2(0, 0, 32, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tu6yf"]
-atlas = ExtResource("4_6hyh0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1nuy"]
+atlas = ExtResource("4_qpvst")
 region = Rect2(64, 0, 32, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3xmt4"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_p7kp8")
+"texture": SubResource("AtlasTexture_8ovfk")
 }],
 "loop": 1,
 "name": &"idle_front",
@@ -127,7 +127,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qpvst")
+"texture": SubResource("AtlasTexture_7mqog")
 }],
 "loop": 1,
 "name": &"walk_down",
@@ -135,7 +135,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_p1nuy")
+"texture": SubResource("AtlasTexture_jckjd")
 }],
 "loop": 1,
 "name": &"walk_down_left",
@@ -143,7 +143,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jckjd")
+"texture": SubResource("AtlasTexture_3xmt4")
 }],
 "loop": 1,
 "name": &"walk_down_right",
@@ -151,7 +151,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3xmt4")
+"texture": SubResource("AtlasTexture_8nfsp")
 }],
 "loop": 1,
 "name": &"walk_left",
@@ -159,7 +159,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8nfsp")
+"texture": SubResource("AtlasTexture_aiuvl")
 }],
 "loop": 1,
 "name": &"walk_right",
@@ -167,7 +167,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_aiuvl")
+"texture": SubResource("AtlasTexture_vulgx")
 }],
 "loop": 1,
 "name": &"walk_top",
@@ -183,7 +183,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tu6yf")
+"texture": SubResource("AtlasTexture_p1nuy")
 }],
 "loop": 1,
 "name": &"walk_top_right",
@@ -506,7 +506,6 @@ parameters/walk/blend_position = Vector2(0, 0)
 script = ExtResource("6_3xmt4")
 
 [node name="Shield" type="Sprite2D" parent="." unique_id=348747349]
-visible = false
 z_as_relative = false
 y_sort_enabled = true
 material = ExtResource("8_3xmt4")
@@ -532,18 +531,22 @@ collision_layer = 0
 collision_mask = 8
 monitorable = false
 script = ExtResource("7_8nfsp")
+ray_cast_collision_mask = 2
 
 [node name="CollisionShape2D (Weapon Detector)" type="CollisionShape2D" parent="Weapon Detector" unique_id=1168657180]
 position = Vector2(0, -24)
 shape = SubResource("CircleShape2D_khmag")
 
-[node name="Aim Detector" type="Area2D" parent="." unique_id=984970257]
+[node name="Aim Detector" type="Area2D" parent="." unique_id=984970257 node_paths=PackedStringArray("area_exceptions", "body_exceptions")]
 visible = false
 position = Vector2(0, -24)
 collision_layer = 0
 collision_mask = 4
 monitorable = false
 script = ExtResource("7_8nfsp")
+ray_cast_collision_mask = 2
+area_exceptions = [NodePath("../ActorHealth")]
+body_exceptions = [NodePath("..")]
 group_exceptions = Array[StringName]([&"Enemy"])
 
 [node name="CollisionShape2D (Aim Detector)" type="CollisionShape2D" parent="Aim Detector" unique_id=905766956]

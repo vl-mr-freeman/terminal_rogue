@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cmq68xrk2odb8"
-path="res://.godot/imported/E-SQUARE.otf-30b02b3b969397e7f94728d6b6a94ecf.fontdata"
+uid="uid://bqr5qjt5fno7i"
+path="res://.godot/imported/TerminalRogue-Regular.ttf-effd686b1c0323a4efdcba695f6a6631.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/E-SQUARE.otf"
-dest_files=["res://.godot/imported/E-SQUARE.otf-30b02b3b969397e7f94728d6b6a94ecf.fontdata"]
+source_file="res://assets/fonts/TerminalRogue-Regular.ttf"
+dest_files=["res://.godot/imported/TerminalRogue-Regular.ttf-effd686b1c0323a4efdcba695f6a6631.fontdata"]
 
 [params]
 
@@ -22,7 +22,7 @@ msdf_size=48
 allow_system_fallback=true
 force_autohinter=false
 modulate_color_glyphs=false
-hinting=1
+hinting=3
 subpixel_positioning=4
 keep_rounding_remainders=true
 oversampling=0.0

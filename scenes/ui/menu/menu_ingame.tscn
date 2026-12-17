@@ -19,8 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://ceu1pf3ietoh1" path="res://assets/sprites/ui/shield.png" id="14_idx1i"]
 [ext_resource type="Texture2D" uid="uid://hq14d2tb1ckm" path="res://assets/sprites/ui/skill_pressed.png" id="15_pvm57"]
 [ext_resource type="Texture2D" uid="uid://bs8oeypq2ghaw" path="res://assets/sprites/ui/save.png" id="18_ev2uk"]
-[ext_resource type="FontFile" uid="uid://cmq68xrk2odb8" path="res://assets/fonts/E-SQUARE.otf" id="18_trydy"]
 [ext_resource type="Texture2D" uid="uid://363xg3kuhllx" path="res://assets/sprites/ui/save_negative.png" id="19_ev2uk"]
+[ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="22_hm5t7"]
 
 [sub_resource type="Animation" id="Animation_trydy"]
 resource_name = "Blink"
@@ -135,16 +135,15 @@ texture_normal = ExtResource("11_idx1i")
 texture_pressed = ExtResource("9_to44m")
 
 [node name="Label (SegmentCount)" type="Label" parent="CanvasLayer" unique_id=632790297]
-visible = false
 offset_left = 275.0
 offset_top = 23.0
-offset_right = 389.0
-offset_bottom = 51.0
-theme_override_colors/font_color = Color(0.521569, 1, 0.521569, 1)
+offset_right = 369.0
+offset_bottom = 41.0
+theme_override_colors/font_color = Color(0.5372549, 0.8, 0.5372549, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("18_trydy")
-theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("22_hm5t7")
+theme_override_font_sizes/font_size = 17
 text = "1 Segment"
 
 [node name="Container (Buttons)" type="Container" parent="CanvasLayer" unique_id=1327190045]
@@ -259,6 +258,28 @@ texture = ExtResource("18_ev2uk")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/TextureRect (Save)" unique_id=10621878]
 libraries/ = SubResource("AnimationLibrary_ev2uk")
 autoplay = &"Blink"
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1682623895]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -222.0
+offset_top = -67.0
+offset_right = 257.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5372549, 0.8, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("22_hm5t7")
+theme_override_font_sizes/font_size = 16
+text = "Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm
+Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz
+1 2 3 4 5 6 7 8 9"
 
 [connection signal="released" from="CanvasLayer/Container (Pause)/TouchScreenButton (Pause)" to="." method="_on_touch_screen_button_pause_released"]
 [connection signal="joystick_moved" from="CanvasLayer/UIJoystick" to="CanvasLayer/UIJoystick" method="_on_joystick_moved"]

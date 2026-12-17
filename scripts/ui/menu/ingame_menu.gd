@@ -13,6 +13,7 @@ var _reloading := false
 var _reload_tween: Tween
 
 func _ready() -> void:
+		super._ready()
 		PlayerEvents.health_changed.connect(_on_health_changed)
 		PlayerEvents.protection_changed.connect(_on_protection_changed)
 		PlayerEvents.ammo_changed.connect(_on_ammo_changed)
@@ -81,10 +82,10 @@ func _on_passive_changed(passive_id: String, active: bool) -> void:
 		_passive_icon.modulate = Color.WHITE if active else Color(1.0, 1.0, 1.0, 0.35)
 
 func _on_player_died() -> void:
-		MenuEvents.menu_requested.emit(MenuEvents.Type.GAMEOVER)
+		MenuEvents.menu_requested.emit(MenuEvents.Type.GAMEOVER, false)
 
 func _on_touch_screen_button_pause_released() -> void:
-		MenuEvents.menu_requested.emit(MenuEvents.Type.PAUSE)
+		MenuEvents.menu_requested.emit(MenuEvents.Type.PAUSE, false)
 
 func _on_saved() -> void:
 	if self._save_timer.is_stopped():

@@ -18,7 +18,18 @@ class_name PlayerController extends Node2D
 @onready var audio_stream_bling: AudioStreamPlayer2D = $"AudioStreamPlayer2D (Bling)"
 
 
+var _input_locked := true
+
+
+func _set_gameplay_locked(locked: bool) -> void:
+	_input_locked = locked
+	if locked:
+		movement._direction = Vector2.ZERO
+
+
 func _ready() -> void:
+	GameEvents.gameplay_locked.connect(_set_gameplay_locked.bind(true))
+	GameEvents.gameplay_unlocked.connect(_set_gameplay_locked.bind(false))
 	equipment.max_weapons = 2
 	GameEvents.room_generated.connect(_on_room_generated)
 
@@ -29,6 +40,8 @@ func _on_room_generated(_index: int, _center: Vector2, _points: Array[Vector2]) 
 
 
 func _input(event: InputEvent) -> void:
+	if _input_locked:
+		return
 	if event.is_action_pressed("equip"):
 		_handle_equip_input()
 	if event.is_action_pressed("ability") or Input.is_action_pressed("ability"):
@@ -67,6 +80,9 @@ func _try_activate_ability() -> void:
 
 
 func _process(_delta: float) -> void:
+	if _input_locked:
+		_update_animation(Vector2.ZERO)
+		return
 	var movement_direction := Input.get_vector("move_left", "move_right", "move_up", "move_down").normalized()
 	movement._direction = movement_direction
 	var current_weapons: Array[Weapon] = equipment.get_current_weapons()

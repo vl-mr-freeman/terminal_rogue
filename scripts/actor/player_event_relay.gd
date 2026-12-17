@@ -36,8 +36,6 @@ func _on_protection_changed(_previous: float, current: float, max: float) -> voi
 		PlayerEvents.protection_changed.emit(current, max)
 
 func _on_take_damage(_damage: float) -> void:
-		PlayerEvents.health_changed.emit(_health.get_health(), _health.get_health_max())
-		PlayerEvents.protection_changed.emit(_health.get_protection(), _health.get_protection_max())
 		if _health.is_dead():
 				PlayerEvents.died.emit()
 

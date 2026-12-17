@@ -20,11 +20,11 @@
 radius = 6.0
 height = 20.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_p7kp8"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwqtd"]
 atlas = ExtResource("4_6hyh0")
 region = Rect2(32, 64, 32, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qpvst"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5j4eg"]
 atlas = ExtResource("4_6hyh0")
 region = Rect2(32, 128, 32, 48)
 
@@ -60,7 +60,7 @@ region = Rect2(64, 0, 32, 48)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_p7kp8")
+"texture": SubResource("AtlasTexture_fwqtd")
 }],
 "loop": 1,
 "name": &"idle_front",
@@ -68,7 +68,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qpvst")
+"texture": SubResource("AtlasTexture_5j4eg")
 }],
 "loop": 1,
 "name": &"walk_down",
@@ -472,18 +472,21 @@ collision_layer = 0
 collision_mask = 8
 monitorable = false
 script = ExtResource("7_8nfsp")
+ray_cast_collision_mask = 2
 
 [node name="CollisionShape2D (Weapon Detector)" type="CollisionShape2D" parent="Weapon Detector" unique_id=1168657180]
 position = Vector2(0, -24)
 shape = SubResource("CircleShape2D_khmag")
 
-[node name="Aim Detector" type="Area2D" parent="." unique_id=984970257]
-visible = false
+[node name="Aim Detector" type="Area2D" parent="." unique_id=984970257 node_paths=PackedStringArray("area_exceptions", "body_exceptions")]
 position = Vector2(0, -24)
 collision_layer = 0
 collision_mask = 4
 monitorable = false
 script = ExtResource("7_8nfsp")
+ray_cast_collision_mask = 2
+area_exceptions = [NodePath("../ActorHealth")]
+body_exceptions = [NodePath("..")]
 group_exceptions = Array[StringName]([&"Enemy"])
 
 [node name="CollisionShape2D (Aim Detector)" type="CollisionShape2D" parent="Aim Detector" unique_id=905766956]

@@ -35,6 +35,7 @@ Sfx="*uid://b64mcw4g5cksi"
 GameEvents="*uid://ygxb14gq7elm"
 PlayerEvents="*uid://c75av4wg038nc"
 SaveEvents="*uid://4ihp8mgridyr"
+TimeScale="*uid://dea1xpofpgg85"
 
 [display]
 

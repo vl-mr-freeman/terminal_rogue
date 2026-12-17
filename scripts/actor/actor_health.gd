@@ -24,10 +24,16 @@ func damage(amount: float, source: ActorHealth = null, minimum_hp := 0.0, allow_
 		if source:
 				amount *= source.outgoing_multiplier
 		amount *= incoming_multiplier
+		var previous_health := _health_current
+		var previous_protection := _protection_current
 		var absorbed: float = min(amount, _protection_current)
 		_protection_current -= absorbed
 		_health_current = maxf(minf(minimum_hp, _health_current), _health_current - (amount - absorbed))
 
+		if previous_health != _health_current:
+				after_health_change.emit(previous_health, _health_current, _health_max)
+		if previous_protection != _protection_current:
+				after_protection_change.emit(previous_protection, _protection_current, _protection_max)
 		after_take_damage.emit(amount)
 		if is_dead():
 				died.emit(source, allow_chain)
@@ -38,8 +44,8 @@ func heal(health: float, proteciton: float = 0.0) -> void:
 		var previous_health = self._health_current
 		var previous_protection = self._protection_current
 
-		self._health_current += health
-		self._protection_current += proteciton
+		self._health_current = minf(_health_max, _health_current + health)
+		self._protection_current = minf(_protection_max, _protection_current + proteciton)
 
 		after_health_change.emit(previous_health, self._health_current, self._health_max)
 		after_protection_change.emit(previous_protection, self._protection_current, self._protection_max)
