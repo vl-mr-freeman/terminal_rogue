@@ -17,3 +17,4 @@ class_name TerminalRarity extends Resource
 ## Звук выпадения при выборе именно этого предмета (проигрывается
 ## при подтверждении Select, у каждого предмета свой).
 @export var drop_sound: AudioStream
+@export_range(-1, 3) var tier := -1

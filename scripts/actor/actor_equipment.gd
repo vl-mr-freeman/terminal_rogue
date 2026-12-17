@@ -11,6 +11,7 @@ signal weapons_changed()
 var _weapons: Array[Weapon] = []
 var _current_weapons: Array[int] = []
 var _dual_fire := false
+var _temporary_weapon: Weapon
 
 func set_dual_fire(enabled: bool) -> void:
         _dual_fire = enabled
@@ -30,7 +31,32 @@ func get_current_weapons() -> Array[Weapon]:
         for i in _current_weapons:
                 if i < _weapons.size():
                         result.append(_weapons[i])
+        if _dual_fire and is_instance_valid(_temporary_weapon):
+                result.append(_temporary_weapon)
         return result
+
+
+func set_temporary_dual_weapon(weapon: Weapon) -> void:
+        if is_instance_valid(_temporary_weapon):
+                clear_temporary_dual_weapon()
+        _temporary_weapon = weapon
+        if not is_instance_valid(weapon):
+                return
+        weapon.set_pickable(false)
+        # Клон наследует текущий поворот и отражение руки от ActorAimer.
+        weapon.reparent(pickup_marker_back, false)
+        weapon.position = Vector2.ZERO
+        weapon.visible = _dual_fire
+
+
+func clear_temporary_dual_weapon() -> void:
+        if not is_instance_valid(_temporary_weapon):
+                _temporary_weapon = null
+                return
+        var weapon := _temporary_weapon
+        _temporary_weapon = null
+        weapon.hide()
+        weapon.queue_free()
 
 func get_weapons() -> Array[Weapon]:
         return _weapons
@@ -96,6 +122,8 @@ func pickup_weapon(weapon: Weapon) -> void:
         weapon.set_pickable(false)
         
         _weapons.append(weapon)
+        if _weapons.size() >= 2:
+                clear_temporary_dual_weapon()
         
         # При подборе нового оружия делаем его активным
         _select_latest()
@@ -130,3 +158,8 @@ func _update_weapon_visibility() -> void:
                         if weapon.get_parent() != marker:
                                 weapon.reparent(marker)
                         weapon.position = Vector2.ZERO
+        if is_instance_valid(_temporary_weapon):
+                _temporary_weapon.visible = _dual_fire
+                if _temporary_weapon.get_parent() != pickup_marker_back:
+                        _temporary_weapon.reparent(pickup_marker_back, false)
+                _temporary_weapon.position = Vector2.ZERO

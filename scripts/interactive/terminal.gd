@@ -1,26 +1,21 @@
 class_name Terminal extends Node2D
 
 const GROUP := &"terminal"
-const WEAPON_CHANCE := 0.7
+const RewardProfile := preload("res://scripts/interactive/terminal_reward_profile.gd")
 
+@export var reward_profile: RewardProfile = RewardProfile.new()
 @export var loot_table: Array[TerminalLootEntry] = []
 @onready var _interactive_area: Area2D = $"Area2D (Interactive)"
 
 var _consumed := false
 var _granting := false
 var _entries: Array[TerminalLootEntry] = []
-var _passive_ids: Dictionary = {}
 var _selected: TerminalLootEntry
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
 	_entries.assign(loot_table)
-	for id in RewardCatalog.PASSIVE_IDS:
-		var entry := TerminalLootEntry.new()
-		entry.icon = load("res://assets/sprites/abilities/passive_%s.png" % id) as Texture2D
-		_entries.append(entry)
-		_passive_ids[entry] = id
 
 
 func interact() -> void:
@@ -36,7 +31,7 @@ func is_reward_claimed() -> bool:
 
 
 func display_entries() -> Array[TerminalLootEntry]:
-	return _entries.duplicate()
+	return _available()
 
 
 func current_offer() -> TerminalLootEntry:
@@ -55,32 +50,30 @@ func _passive() -> PassiveAbility:
 	return player.get_node_or_null("PassiveAbility") as PassiveAbility if player else null
 
 
-func _available(want_passive: bool) -> Array[TerminalLootEntry]:
+func _available() -> Array[TerminalLootEntry]:
 	var result: Array[TerminalLootEntry] = []
-	if want_passive and _passive() == null:
+	if reward_profile == null:
 		return result
+	var has_passive := _passive() != null
 	for entry in _entries:
-		if entry == null or _passive_ids.has(entry) != want_passive:
+		if not reward_profile.allows(entry):
 			continue
-		if not want_passive and entry.scene == null:
+		if entry.category == TerminalLootEntry.Category.ACTIVE:
+			continue
+		if entry.category == TerminalLootEntry.Category.PASSIVE and not has_passive:
 			continue
 		result.append(entry)
 	return result
 
 
 func can_retry() -> bool:
-	return not _consumed and not _granting and (not _available(false).is_empty() or not _available(true).is_empty())
+	return not _consumed and not _granting and not _available().is_empty()
 
 
 func roll_offer() -> TerminalLootEntry:
-	if not can_retry():
+	if _consumed or _granting:
 		return null
-	var weapons := _available(false)
-	var passives := _available(true)
-	var pool := weapons
-	if weapons.is_empty() or (not passives.is_empty() and randf() >= WEAPON_CHANCE):
-		pool = passives
-	_selected = pool.pick_random() as TerminalLootEntry
+	_selected = reward_profile.choose(_available()) if reward_profile != null else null
 	return _selected
 
 
@@ -102,9 +95,9 @@ func grant_item(entry: TerminalLootEntry) -> bool:
 
 
 func _grant_to_player(entry: TerminalLootEntry) -> bool:
-	if _passive_ids.has(entry):
+	if entry.category == TerminalLootEntry.Category.PASSIVE:
 		var passive := _passive()
-		var passive_id: String = _passive_ids[entry]
+		var passive_id: String = entry.reward_id
 		if passive == null or passive.current_passive_id == passive_id:
 			return false
 		return passive.apply_passive(passive_id)

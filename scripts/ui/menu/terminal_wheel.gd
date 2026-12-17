@@ -42,6 +42,9 @@ const ICON_INSET := 4.0
 var _window: Control
 var _strip: Control
 var _slots: Array[Control] = []
+const RewardProfile := preload("res://scripts/interactive/terminal_reward_profile.gd")
+
+var _reward_profile: RewardProfile
 var _entries: Array[TerminalLootEntry] = []
 var _center_index := 0
 var _spinning := false
@@ -76,7 +79,8 @@ func _ready() -> void:
 
 ## Задать содержимое колеса (вызывается меню при открытии терминала).
 ## Редкость каждого предмета берётся из самой записи (TerminalLootEntry.rarity).
-func setup(entries: Array[TerminalLootEntry]) -> void:
+func setup(entries: Array[TerminalLootEntry], profile: RewardProfile) -> void:
+				_reward_profile = profile
 				_entries = entries
 				_kill_spin()
 				_rebuild_strip()
@@ -291,26 +295,8 @@ func _kill_spin() -> void:
 #  ВЕСА И ЗВУК
 # ════════════════════════════════════════════════════════════════════
 
-## Выпадение по весам probability: шанс предмета = probability / сумма весов.
 func _roll_weighted_entry() -> TerminalLootEntry:
-				if _entries.is_empty():
-								return null
-
-				var total := 0.0
-				for entry in _entries:
-								total += maxf(0.0, entry.probability)
-
-				if total <= 0.0:
-								return _entries[randi() % _entries.size()]
-
-				var roll := randf() * total
-				var acc := 0.0
-				for entry in _entries:
-								acc += maxf(0.0, entry.probability)
-								if roll <= acc:
-												return entry
-
-				return _entries.back()
+	return _reward_profile.choose(_entries)
 
 
 func _play(stream: AudioStream) -> void:

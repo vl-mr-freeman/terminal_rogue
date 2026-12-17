@@ -37,7 +37,7 @@ func _process(_delta: float) -> void:
 func _on_show_started() -> void:
 	if not is_instance_valid(_terminal):
 		return
-	wheel.setup(_terminal.display_entries())
+	wheel.setup(_terminal.display_entries(), _terminal.reward_profile)
 	var entry := _terminal.current_offer()
 	if entry == null:
 		entry = _terminal.roll_offer()

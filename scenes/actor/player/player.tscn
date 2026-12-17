@@ -575,9 +575,10 @@ script = ExtResource("12_da11b")
 shakable = NodePath("../Camera2D")
 metadata/_custom_type_script = "uid://bovrtd83imkic"
 
-[node name="ActorAbility" type="Node2D" parent="." unique_id=2032078872 node_paths=PackedStringArray("equipment")]
+[node name="ActorAbility" type="Node2D" parent="." unique_id=2032078872 node_paths=PackedStringArray("equipment", "health")]
 script = ExtResource("10_da3jf")
 equipment = NodePath("../ActorEquipment")
+health = NodePath("../ActorHealth")
 metadata/_custom_type_script = "uid://dg0ual8lc7p1i"
 
 [node name="PassiveAbility" type="Node" parent="." node_paths=PackedStringArray("health", "movement", "equipment", "ability")]

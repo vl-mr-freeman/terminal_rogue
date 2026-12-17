@@ -94,11 +94,31 @@ func on_enemy_killed(enemy: ActorHealth, can_trigger_explosion: bool) -> void:
 
 func _detonate(origin: ActorHealth) -> void:
 	var center := origin.global_position
+	_show_explosion(center)
 	for target in get_tree().get_nodes_in_group("Enemy"):
 		if target is ActorHealth and target != origin and target.global_position.distance_to(center) <= explosion_radius:
 			target.damage(explosion_enemy_damage, health, 0.0, false)
 	if health.global_position.distance_to(center) <= explosion_radius:
 		health.damage(explosion_player_damage, null, 1.0, false)
+
+
+func _show_explosion(center: Vector2) -> void:
+	var world := get_tree().current_scene
+	var sheet := load("res://assets/sprites/effects/passive_explosion.png") as Texture2D
+	if world == null or sheet == null:
+		return
+	var effect := Sprite2D.new()
+	effect.texture = sheet
+	effect.hframes = 4
+	effect.vframes = 3
+	world.add_child(effect)
+	effect.global_position = center
+	var animation := effect.create_tween()
+	for frame in range(1, 12):
+		animation.tween_interval(0.03)
+		animation.tween_callback(effect.set_frame.bind(frame))
+	animation.tween_interval(0.03)
+	animation.tween_callback(effect.queue_free)
 
 
 func _refresh_modifiers() -> void:
