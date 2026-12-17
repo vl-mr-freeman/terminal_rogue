@@ -23,12 +23,12 @@ func damage(amount: float) -> void:
 		after_protection_change.emit(previous_protection, self._protection_current, self._protection_max)
 		after_take_damage.emit(amount)
 
-func heal(health: float, proteciton: float = 0.0) -> void:
+func heal(health: float, protection: float = 0.0) -> void:
 		var previous_health = self._health_current
 		var previous_protection = self._protection_current
 
-		self._health_current += health
-		self._protection_current += proteciton
+		self._health_current = min(self._health_max, self._health_current + health)
+		self._protection_current = min(self._protection_max, self._protection_current + protection)
 
 		after_health_change.emit(previous_health, self._health_current, self._health_max)
 		after_protection_change.emit(previous_protection, self._protection_current, self._protection_max)

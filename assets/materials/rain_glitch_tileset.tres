@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://34p15uib3gbx"]
 
-[ext_resource type="Shader" uid="uid://pehbr6abldqg" path="res://assets/shaders/rain_glitch.gdshader" id="1_ji8ve"]
+[ext_resource type="Shader" uid="uid://pehbr6abldqg" path="res://shaders/rain_glitch.gdshader" id="1_ji8ve"]
 
 [sub_resource type="Image" id="Image_ji8ve"]
 data = {
@@ -61,6 +61,7 @@ shader_parameter/reveal_center = Vector2(0, 0)
 shader_parameter/reveal_radius = 0.0
 shader_parameter/reveal_width = 3.0
 shader_parameter/debug_mode = 0
+shader_parameter/time_override = -1.0
 shader_parameter/glitch_intensity = 0.250000011875
 shader_parameter/hit_burst = 0.0
 shader_parameter/materialize = 1.0
