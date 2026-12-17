@@ -15,6 +15,11 @@ func get_equipment() -> ActorEquipment:
 
 var _static: bool = true
 
+## Враг умирает: после первого смертельного удара его тело «глитчится»
+## до исчезновения, но пули ещё могут прилететь. Флаг страхует от
+## повторного enemy_killed (двойные очки) и повторных disappear-твинов.
+var _dying := false
+
 func _ready() -> void:
         var tween := effector.appear()
         if tween: await tween.finished
@@ -55,9 +60,14 @@ func _process(_delta: float) -> void:
                         current_weapon.shoot()
 
 func _on_actor_health_after_take_damage(damage: float) -> void:
+        if _dying:
+                return
         effector.glitch(health._health_current / health._health_max)
-        
+
         if health.is_dead():
+                _dying = true
+                # Факт «враг уничтожен» — для глобального счёта очков.
+                GameEvents.enemy_killed.emit()
                 if randf() >= 0.9:
                         var heal_scene = preload("res://scenes/weapon/heal.tscn").instantiate()
                         get_tree().current_scene.add_child.call_deferred(heal_scene)

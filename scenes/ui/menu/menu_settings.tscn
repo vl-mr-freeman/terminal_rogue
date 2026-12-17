@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://c0d851ggkrxu6" path="res://assets/sprites/ui/vfx.png" id="5_ywggk"]
 [ext_resource type="Texture2D" uid="uid://h5g7muluabpr" path="res://assets/sprites/ui/music.png" id="6_ngbvi"]
 [ext_resource type="Texture2D" uid="uid://ds3k51m8j3iys" path="res://assets/sprites/ui/vibration.png" id="8_mishw"]
+[ext_resource type="Texture2D" uid="uid://d3ynqkd1f6ee8" path="res://assets/sprites/ui/input_frame.png" id="9_nick"]
+[ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="10_nick"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0b1cv"]
 texture = ExtResource("3_x3vyp")
@@ -20,6 +22,8 @@ expand_margin_bottom = 6.0
 texture = ExtResource("3_x3vyp")
 expand_margin_top = 6.0
 expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nick"]
 
 [node name="Control (MenuSettings)" type="Control" unique_id=192548198]
 process_mode = 3
@@ -57,9 +61,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -90.0
-offset_top = -50.0
+offset_top = -56.0
 offset_right = 88.00189
-offset_bottom = 47.0
+offset_bottom = 54.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -155,6 +159,46 @@ step = 0.1
 value = 1.0
 metadata/_edit_use_anchors_ = true
 
-[connection signal="drag_ended" from="CanvasLayer/VBoxContainer/HBoxContainer (Master)/MasterVolume" to="." method="_on_master_volume_drag_ended"]
+[node name="HBoxContainer (Nickname)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1913061414]
+custom_minimum_size = Vector2(144, 20)
+layout_mode = 2
+
+[node name="NicknameFrame" type="NinePatchRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)" unique_id=1913061415]
+material = ExtResource("4_7dpwb")
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("9_nick")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="NicknameEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)/NicknameFrame" unique_id=1913061416]
+material = ExtResource("4_7dpwb")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -2.0
+offset_right = -4.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.537255, 0.8, 0.537255, 1)
+theme_override_colors/font_placeholder_color = Color(0.537255, 0.8, 0.537255, 0.4)
+theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
+theme_override_colors/caret_color = Color(0.537255, 0.8, 0.537255, 1)
+theme_override_colors/selection_color = Color(0.537255, 0.8, 0.537255, 0.3)
+theme_override_fonts/font = ExtResource("10_nick")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxEmpty_nick")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_nick")
+text = "Nick"
+max_length = 16
+emoji_menu_enabled = false
+caret_blink = true
+
 [connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Master)/MasterVolume" to="." method="_on_volume_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Music)/MusicVolume" to="." method="_on_music_volume_value_changed"]
+[connection signal="text_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)/NicknameFrame/NicknameEdit" to="." method="_on_nickname_text_changed"]

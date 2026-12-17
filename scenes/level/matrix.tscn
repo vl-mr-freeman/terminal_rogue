@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://c1t2t53ixcieh" path="res://scenes/actor/enemy/enemy_circle.tscn" id="20_yabhx"]
 [ext_resource type="PackedScene" uid="uid://coiy8uy76mu4x" path="res://scenes/weapon/uzi.tscn" id="21_gg1wd"]
 [ext_resource type="PackedScene" uid="uid://c77yu0hm3cfag" path="res://scenes/interactive/terminal.tscn" id="22_term"]
+[ext_resource type="Script" uid="uid://bop3r1n5tn0yj" path="res://scripts/save/save_flow.gd" id="23_save"]
 
 [sub_resource type="Resource" id="Resource_snurj"]
 script = ExtResource("9_t8485")
@@ -329,6 +330,9 @@ entries = Array[ExtResource("14_uonyc")]([SubResource("Resource_5bliq")])
 [node name="PlayerSpawner" type="Node2D" parent="." unique_id=197189065]
 script = ExtResource("16_uonyc")
 metadata/_custom_type_script = "uid://dix7wuxof1ilx"
+
+[node name="SaveFlow" type="Node2D" parent="." unique_id=2300000001]
+script = ExtResource("23_save")
 
 [connection signal="changed" from="TilemapGenerator/Floor" to="TilemapGenerator/Floor" method="_on_changed"]
 [connection signal="changed" from="TilemapGenerator/Wall" to="TilemapGenerator/Wall" method="_on_changed"]

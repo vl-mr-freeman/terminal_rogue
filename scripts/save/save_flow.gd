@@ -70,6 +70,9 @@ func _on_save_requested() -> void:
         save_data._player_protection = _protection_current
         save_data._player_protection_max = _protection_max
         save_data._weapons_scene_paths = _weapon_paths.duplicate()
+        # Очки — часть чекпоинта: сохраняем то, что накопилось к новой комнате.
+        save_data._score_current = PlayerScore.current
+        save_data._score_best = PlayerScore.best
         SaveLoad.save(save_data)
         SaveEvents.saved.emit()
 

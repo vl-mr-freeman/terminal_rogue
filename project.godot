@@ -36,6 +36,8 @@ GameEvents="*uid://ygxb14gq7elm"
 PlayerEvents="*uid://c75av4wg038nc"
 SaveEvents="*uid://4ihp8mgridyr"
 TimeScale="*uid://dea1xpofpgg85"
+LeaderboardClient="*uid://ntr0yrp6l8hh"
+PlayerScore="*uid://cs6lumvebirc"
 
 [display]
 

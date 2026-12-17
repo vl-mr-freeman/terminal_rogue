@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://b88647782gl34"]
+
+[ext_resource type="Script" uid="uid://bjhj8pxub21xi" path="res://scripts/ui/other/player_row.gd" id="1_row"]
+[ext_resource type="Script" uid="uid://bcwelabgt8qs4" path="res://scripts/ui/other/player_nickname.gd" id="2_name"]
+[ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="3_font"]
+
+[node name="PlayerRow" type="NinePatchRect" unique_id=742529160]
+custom_minimum_size = Vector2(0, 22)
+size_flags_horizontal = 3
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+script = ExtResource("1_row")
+
+[node name="Layout" type="HBoxContainer" parent="." unique_id=1400910619]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_right = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="Rank" type="Label" parent="Layout" unique_id=2138747387]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.537255, 0.8, 0.537255, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 16
+text = "0:"
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="Layout" unique_id=1216923195]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.537255, 0.8, 0.537255, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 16
+text = "Player0000"
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("2_name")
+
+[node name="Score" type="Label" parent="Layout" unique_id=1762908490]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.537255, 0.8, 0.537255, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 16
+text = "0/0"
+horizontal_alignment = 2
+vertical_alignment = 1

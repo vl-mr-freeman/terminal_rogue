@@ -24,7 +24,7 @@ signal show_finished
 signal hide_started
 signal hide_finished
 
-const GLITCH_SHADER_PATH := "res://shaders/rain_glitch.gdshader"
+const GLITCH_SHADER_PATH := "res://assets/shaders/rain_glitch.gdshader"
 ## Типы узлов, которым можно назначить глитч-материал, если своего нет.
 const GLITCHABLE_TYPES: Array[String] = [
 		"TextureRect", "TouchScreenButton", "TextureProgressBar", "Sprite2D", "NinePatchRect",

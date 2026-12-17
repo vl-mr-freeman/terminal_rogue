@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://34p15uib3gbx"]
 
-[ext_resource type="Shader" uid="uid://pehbr6abldqg" path="res://shaders/rain_glitch.gdshader" id="1_ji8ve"]
+[ext_resource type="Shader" uid="uid://pehbr6abldqg" path="res://assets/shaders/rain_glitch.gdshader" id="1_ji8ve"]
 
 [sub_resource type="Image" id="Image_ji8ve"]
 data = {
