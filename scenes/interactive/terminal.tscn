@@ -32,110 +32,18 @@
 [ext_resource type="PackedScene" uid="uid://d4g5y1mxufcyy" path="res://scenes/weapon/snipe.tscn" id="28_4mts6"]
 [ext_resource type="Texture2D" uid="uid://btvba6tu23aeg" path="res://assets/sprites/weapon/launcher.png" id="29_6ual0"]
 [ext_resource type="PackedScene" uid="uid://x7ebogyk3nuj" path="res://scenes/weapon/launcher.tscn" id="30_gmnsf"]
-[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="41_nbbus"]
-[ext_resource type="Texture2D" uid="uid://caxdwe4pxeb3f" path="res://assets/sprites/ui/terminal_passives/passive_01.png" id="PassiveIcon_01"]
-[ext_resource type="Texture2D" uid="uid://7axtcc55r5a2" path="res://assets/sprites/ui/terminal_passives/passive_02.png" id="PassiveIcon_02"]
-[ext_resource type="Texture2D" uid="uid://ds1ott8wjk4rx" path="res://assets/sprites/ui/terminal_passives/passive_03.png" id="PassiveIcon_03"]
-[ext_resource type="Texture2D" uid="uid://bd3j6jjlhsb0t" path="res://assets/sprites/ui/terminal_passives/passive_04.png" id="PassiveIcon_04"]
-[ext_resource type="Texture2D" uid="uid://blpyj6itjbs04" path="res://assets/sprites/ui/terminal_passives/passive_05.png" id="PassiveIcon_05"]
-[ext_resource type="Texture2D" uid="uid://c87kpugkbyuoi" path="res://assets/sprites/ui/terminal_passives/passive_06.png" id="PassiveIcon_06"]
-[ext_resource type="Texture2D" uid="uid://dm1ymdtnugxnn" path="res://assets/sprites/ui/terminal_passives/passive_07.png" id="PassiveIcon_07"]
-[ext_resource type="Script" uid="uid://c6h1efw3u8um7" path="res://scripts/interactive/terminal_reward_profile.gd" id="RewardProfile"]
+
+[ext_resource type="Script" path="res://scripts/interactive/terminal_reward_profile.gd" id="RewardProfile"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/terminal_passives/passive_01.png" id="PassiveIcon_01"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/terminal_passives/passive_02.png" id="PassiveIcon_02"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/terminal_passives/passive_03.png" id="PassiveIcon_03"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/terminal_passives/passive_04.png" id="PassiveIcon_04"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/terminal_passives/passive_05.png" id="PassiveIcon_05"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/terminal_passives/passive_06.png" id="PassiveIcon_06"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/terminal_passives/passive_07.png" id="PassiveIcon_07"]
 
 [sub_resource type="Resource" id="TerminalWeights"]
 script = ExtResource("RewardProfile")
-
-[sub_resource type="Resource" id="Resource_wmnmg"]
-script = ExtResource("2_2y75x")
-scene = ExtResource("4_j2um3")
-icon = ExtResource("3_1lbp2")
-rarity = ExtResource("9_i23fb")
-reward_id = "pioner"
-
-[sub_resource type="Resource" id="Resource_h4jlt"]
-script = ExtResource("2_2y75x")
-scene = ExtResource("6_h4jlt")
-icon = ExtResource("5_j2um3")
-rarity = ExtResource("9_i23fb")
-reward_id = "uzi"
-
-[sub_resource type="Resource" id="Resource_ljdt1"]
-script = ExtResource("2_2y75x")
-scene = ExtResource("8_i23fb")
-icon = ExtResource("7_x1132")
-rarity = ExtResource("9_i23fb")
-reward_id = "mp5"
-
-[sub_resource type="Resource" id="Resource_m6xkt"]
-script = ExtResource("2_2y75x")
-scene = ExtResource("10_ga4cl")
-icon = ExtResource("9_k8ass")
-rarity = ExtResource("9_i23fb")
-reward_id = "p90"
-
-[sub_resource type="Resource" id="Resource_mej3f"]
-script = ExtResource("2_2y75x")
-scene = ExtResource("14_k8ass")
-icon = ExtResource("13_i23fb")
-rarity = ExtResource("5_hwh0y")
-reward_id = "rifle"
-metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
-
-[sub_resource type="Resource" id="Resource_ga4cl"]
-script = ExtResource("2_2y75x")
-scene = ExtResource("16_vfmbk")
-icon = ExtResource("15_ga4cl")
-rarity = ExtResource("5_hwh0y")
-reward_id = "coilgun"
-metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
-
-[sub_resource type="Resource" id="Resource_hwh0y"]
-script = ExtResource("2_2y75x")
-scene = ExtResource("18_k8mto")
-icon = ExtResource("17_hwh0y")
-rarity = ExtResource("5_hwh0y")
-reward_id = "viper"
-metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
-
-[sub_resource type="Resource" id="Resource_w1dli"]
-script = ExtResource("2_2y75x")
-scene = ExtResource("20_okia7")
-icon = ExtResource("19_hyl6t")
-rarity = ExtResource("5_hwh0y")
-reward_id = "autogun"
-metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
-
-[sub_resource type="Resource" id="Resource_4x3dr"]
-script = ExtResource("2_2y75x")
-scene = ExtResource("23_r06xq")
-icon = ExtResource("21_xvea7")
-rarity = ExtResource("22_1ejq1")
-reward_id = "shotgun"
-metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
-
-[sub_resource type="Resource" id="Resource_83iny"]
-script = ExtResource("2_2y75x")
-scene = ExtResource("25_8tald")
-icon = ExtResource("24_tn4j2")
-rarity = ExtResource("22_1ejq1")
-reward_id = "smg"
-metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
-
-[sub_resource type="Resource" id="Resource_4mts6"]
-script = ExtResource("2_2y75x")
-scene = ExtResource("28_4mts6")
-icon = ExtResource("26_tn4j2")
-rarity = ExtResource("27_8tald")
-reward_id = "snipe"
-metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
-
-[sub_resource type="Resource" id="Resource_6ual0"]
-script = ExtResource("2_2y75x")
-scene = ExtResource("30_gmnsf")
-icon = ExtResource("29_6ual0")
-rarity = ExtResource("27_8tald")
-reward_id = "launcher"
-metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
 
 [sub_resource type="Resource" id="Passive_01"]
 resource_name = "Passive 01"
@@ -193,12 +101,97 @@ rarity = ExtResource("9_i23fb")
 category = 1
 reward_id = "07"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_oss61"]
-shader = ExtResource("41_nbbus")
-shader_parameter/outline_color = Color(1, 1, 1, 1)
-shader_parameter/blink_color = Color(0, 0, 0, 1)
-shader_parameter/blink_intensity = 0.0
-shader_parameter/outline_thickness = 1.0
+[sub_resource type="Resource" id="Resource_wmnmg"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("4_j2um3")
+reward_id = "pioner"
+icon = ExtResource("3_1lbp2")
+rarity = ExtResource("9_i23fb")
+
+[sub_resource type="Resource" id="Resource_h4jlt"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("6_h4jlt")
+reward_id = "uzi"
+icon = ExtResource("5_j2um3")
+rarity = ExtResource("9_i23fb")
+
+[sub_resource type="Resource" id="Resource_ljdt1"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("8_i23fb")
+reward_id = "mp5"
+icon = ExtResource("7_x1132")
+rarity = ExtResource("9_i23fb")
+
+[sub_resource type="Resource" id="Resource_m6xkt"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("10_ga4cl")
+reward_id = "p90"
+icon = ExtResource("9_k8ass")
+rarity = ExtResource("9_i23fb")
+
+[sub_resource type="Resource" id="Resource_mej3f"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("14_k8ass")
+reward_id = "rifle"
+icon = ExtResource("13_i23fb")
+rarity = ExtResource("5_hwh0y")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_ga4cl"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("16_vfmbk")
+reward_id = "coilgun"
+icon = ExtResource("15_ga4cl")
+rarity = ExtResource("5_hwh0y")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_hwh0y"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("18_k8mto")
+reward_id = "viper"
+icon = ExtResource("17_hwh0y")
+rarity = ExtResource("5_hwh0y")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_w1dli"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("20_okia7")
+reward_id = "autogun"
+icon = ExtResource("19_hyl6t")
+rarity = ExtResource("5_hwh0y")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_4x3dr"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("23_r06xq")
+reward_id = "shotgun"
+icon = ExtResource("21_xvea7")
+rarity = ExtResource("22_1ejq1")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_83iny"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("25_8tald")
+reward_id = "smg"
+icon = ExtResource("24_tn4j2")
+rarity = ExtResource("22_1ejq1")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_4mts6"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("28_4mts6")
+reward_id = "snipe"
+icon = ExtResource("26_tn4j2")
+rarity = ExtResource("27_8tald")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
+
+[sub_resource type="Resource" id="Resource_6ual0"]
+script = ExtResource("2_2y75x")
+scene = ExtResource("30_gmnsf")
+reward_id = "launcher"
+icon = ExtResource("29_6ual0")
+rarity = ExtResource("27_8tald")
+metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_5xjwb"]
 points = PackedVector2Array(-24, -1, 0, 12, 24, -1, 0, -12)
@@ -211,12 +204,6 @@ y_sort_enabled = true
 script = ExtResource("1_vs6ym")
 reward_profile = SubResource("TerminalWeights")
 loot_table = Array[ExtResource("2_2y75x")]([SubResource("Resource_wmnmg"), SubResource("Resource_h4jlt"), SubResource("Resource_ljdt1"), SubResource("Resource_m6xkt"), SubResource("Resource_mej3f"), SubResource("Resource_ga4cl"), SubResource("Resource_hwh0y"), SubResource("Resource_w1dli"), SubResource("Resource_4x3dr"), SubResource("Resource_83iny"), SubResource("Resource_4mts6"), SubResource("Resource_6ual0"), SubResource("Passive_01"), SubResource("Passive_02"), SubResource("Passive_03"), SubResource("Passive_04"), SubResource("Passive_05"), SubResource("Passive_06"), SubResource("Passive_07")])
-
-[node name="Sprite2D (Terminal Outline)" type="Sprite2D" parent="." unique_id=1442520359]
-material = SubResource("ShaderMaterial_oss61")
-position = Vector2(0, -8)
-texture = ExtResource("1_m430i")
-offset = Vector2(0, -8)
 
 [node name="Sprite2D (Terminal)" type="Sprite2D" parent="." unique_id=332748585]
 material = ExtResource("1_sy66w")
@@ -241,5 +228,4 @@ monitoring = false
 [node name="CollisionShape2D (Interactive)" type="CollisionShape2D" parent="Area2D (Interactive)" unique_id=443403478]
 shape = SubResource("CircleShape2D_5xjwb")
 
-[node name="Marker2D (Item Spawn)" type="Marker2D" parent="." unique_id=751295952]
 position = Vector2(-32, 16)
