@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://daf0m4ohktjol"
+path="res://.godot/imported/button_released.sfxr-411d02958d685292554bdf0b4df44329.sample"
+
+[deps]
+
+source_file="res://assets/audio/ui/button_released.sfxr"
+dest_files=["res://.godot/imported/button_released.sfxr-411d02958d685292554bdf0b4df44329.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

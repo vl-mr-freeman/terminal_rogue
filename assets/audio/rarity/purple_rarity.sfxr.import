@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://dimksyi2e5jv8"
+path="res://.godot/imported/purple_rarity.sfxr-21f615e481b8ef36b0a97deae3e8d6b8.sample"
+
+[deps]
+
+source_file="res://assets/audio/rarity/purple_rarity.sfxr"
+dest_files=["res://.godot/imported/purple_rarity.sfxr-21f615e481b8ef36b0a97deae3e8d6b8.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

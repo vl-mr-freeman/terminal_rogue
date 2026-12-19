@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bu1i5wfbku855" path="res://scripts/weapon/bullet.gd" id="1_d0dyf"]
 [ext_resource type="Texture2D" uid="uid://3gdi82sjhdwo" path="res://assets/sprites/weapon/bullet/bullet_heavy.png" id="2_1y1br"]
+[ext_resource type="Script" path="res://scripts/weapon/damage_source.gd" id="90_dmg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hxwj"]
 size = Vector2(6, 5)
@@ -9,13 +10,14 @@ size = Vector2(6, 5)
 [node name="Bullet" type="Node2D" unique_id=801324660]
 y_sort_enabled = true
 script = ExtResource("1_d0dyf")
-damage = 25
 speed_range = Vector2(600, 800)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=663731971]
 texture = ExtResource("2_1y1br")
 
 [node name="Area2D (Collider)" type="Area2D" parent="." unique_id=1933163741]
+script = ExtResource("90_dmg")
+damage = 25
 collision_layer = 16
 collision_mask = 6
 

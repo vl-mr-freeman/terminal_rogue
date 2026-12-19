@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://cnhutmiyh70pv"
+path="res://.godot/imported/tick.sfxr-6295fa2ad811ce8a7a400cff8e4136ed.sample"
+
+[deps]
+
+source_file="res://assets/audio/ui/tick.sfxr"
+dest_files=["res://.godot/imported/tick.sfxr-6295fa2ad811ce8a7a400cff8e4136ed.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

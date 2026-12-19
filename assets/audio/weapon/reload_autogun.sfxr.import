@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://bs3prrlsbsv8"
+path="res://.godot/imported/reload_autogun.sfxr-1944c3de86fae4eb3f1ab8fcf5d08737.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/reload_autogun.sfxr"
+dest_files=["res://.godot/imported/reload_autogun.sfxr-1944c3de86fae4eb3f1ab8fcf5d08737.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

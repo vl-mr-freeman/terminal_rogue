@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bp5jmwdgwriio" path="res://assets/sprites/ui/item_blue.png" id="1_4qgya"]
 [ext_resource type="Script" uid="uid://bx4r8uay44iwx" path="res://scripts/interactive/terminal_rarity.gd" id="2_4qgya"]
-[ext_resource type="AudioStream" uid="uid://div5uxiito2dj" path="res://assets/audio/blue_rarity.sfxr" id="2_rbaxg"]
+[ext_resource type="AudioStream" uid="uid://div5uxiito2dj" path="res://assets/audio/rarity/blue_rarity.sfxr" id="2_rbaxg"]
 
 [resource]
 script = ExtResource("2_4qgya")

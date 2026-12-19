@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://ea0kt3xm86bv"
+path="res://.godot/imported/reload_launcher.sfxr-0f3458e42f32afbe3cac510cd4be00d7.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/reload_launcher.sfxr"
+dest_files=["res://.godot/imported/reload_launcher.sfxr-0f3458e42f32afbe3cac510cd4be00d7.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

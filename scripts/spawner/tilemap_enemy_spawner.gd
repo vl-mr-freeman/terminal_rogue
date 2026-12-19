@@ -216,7 +216,7 @@ func _spawn_enemy_in_wave() -> void:
 		_alive_enemies += 1
 		enemy.tree_exited.connect(_on_enemy_removed)
 
-		var equipment : ActorEquipment = enemy.get_equipment()
+		var equipment : ActorEquipment = enemy.get_node("ActorEquipment") as ActorEquipment
 		if equipment:
 				var weapon_entry: WeaponSpawnEntry = entry.pick_weapon(float(_room_count), wave_progress)
 				if weapon_entry and weapon_entry.scene:

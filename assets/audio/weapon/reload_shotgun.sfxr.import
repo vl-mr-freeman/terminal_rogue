@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://bh8as2n2tmsls"
+path="res://.godot/imported/reload_shotgun.sfxr-bf508afdf8ec14f34125d48f57c8a32d.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/reload_shotgun.sfxr"
+dest_files=["res://.godot/imported/reload_shotgun.sfxr-bf508afdf8ec14f34125d48f57c8a32d.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

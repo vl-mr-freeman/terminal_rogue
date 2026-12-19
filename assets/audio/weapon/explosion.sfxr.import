@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://dw4l6kbmj2fhq"
+path="res://.godot/imported/explosion.sfxr-16659b0b5e4ad45af81647050a53a1bb.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/explosion.sfxr"
+dest_files=["res://.godot/imported/explosion.sfxr-16659b0b5e4ad45af81647050a53a1bb.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

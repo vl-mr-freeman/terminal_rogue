@@ -4,8 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://86gukhbcc4xq" path="res://scenes/weapon/bullet/medium_bullet.tscn" id="2_u2r4n"]
 [ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="3_kk7gt"]
 [ext_resource type="Texture2D" uid="uid://dokyvysktcuh0" path="res://assets/sprites/weapon/smg.png" id="4_cqjml"]
-[ext_resource type="AudioStream" uid="uid://bsg8dga2dqg1t" path="res://assets/audio/SFX_Gunshots/Retro Gun SingleShot 04.mp3" id="5_kk7gt"]
+[ext_resource type="AudioStream" uid="uid://rw24dbyxserx" path="res://assets/audio/weapon/shoot_smg.sfxr" id="5_kk7gt"]
 [ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/other/shadow_white.png" id="6_u2r4n"]
+[ext_resource type="AudioStream" uid="uid://cnphbmnrdfw8y" path="res://assets/audio/weapon/reload_smg.sfxr" id="reload_smg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
 resource_local_to_scene = true
@@ -63,6 +64,8 @@ ammo = 25
 reload_time = 1.0
 spread = 2.0
 bullet_scene = ExtResource("2_u2r4n")
+shoot_sound = ExtResource("5_kk7gt")
+reload_sound = ExtResource("reload_smg")
 scene_path = "res://scenes/weapon/smg.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1560476947]
@@ -82,9 +85,6 @@ shape = SubResource("RectangleShape2D_lanok")
 z_index = 1
 y_sort_enabled = true
 position = Vector2(28, -2)
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1128005580]
-stream = ExtResource("5_kk7gt")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=897120060]
 z_as_relative = false

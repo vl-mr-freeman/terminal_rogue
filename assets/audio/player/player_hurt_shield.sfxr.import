@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://dw18p2sq8ioku"
+path="res://.godot/imported/player_hurt_shield.sfxr-2b5f15ac046782d21a43929e1b5a1cad.sample"
+
+[deps]
+
+source_file="res://assets/audio/player/player_hurt_shield.sfxr"
+dest_files=["res://.godot/imported/player_hurt_shield.sfxr-2b5f15ac046782d21a43929e1b5a1cad.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

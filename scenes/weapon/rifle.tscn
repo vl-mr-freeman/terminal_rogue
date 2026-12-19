@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="2_a708l"]
 [ext_resource type="PackedScene" uid="uid://86gukhbcc4xq" path="res://scenes/weapon/bullet/medium_bullet.tscn" id="2_r7d84"]
 [ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="3_a708l"]
-[ext_resource type="AudioStream" uid="uid://dsgiky8wdd56t" path="res://assets/audio/SFX_Gunshots/Retro Gun Multishots 6 Delay9 03.mp3" id="5_a708l"]
+[ext_resource type="AudioStream" uid="uid://c31u78i2wsnoc" path="res://assets/audio/weapon/shoot_rifle.sfxr" id="5_a708l"]
 [ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/other/shadow_white.png" id="6_fmnq0"]
+[ext_resource type="AudioStream" uid="uid://bqu8akdnu1iir" path="res://assets/audio/weapon/reload_rifle.sfxr" id="reload_rifle"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
 resource_local_to_scene = true
@@ -63,6 +64,8 @@ ammo = 20
 reload_time = 1.0
 spread = 3.0
 bullet_scene = ExtResource("2_r7d84")
+shoot_sound = ExtResource("5_a708l")
+reload_sound = ExtResource("reload_rifle")
 scene_path = "res://scenes/weapon/rifle.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=905588961]
@@ -80,9 +83,6 @@ shape = SubResource("RectangleShape2D_lanok")
 
 [node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1410702243]
 position = Vector2(28, -1)
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=233770128]
-stream = ExtResource("5_a708l")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=219425768]
 z_as_relative = false

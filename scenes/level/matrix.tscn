@@ -15,8 +15,10 @@
 [ext_resource type="Script" uid="uid://l3bn0k3x0a85" path="res://scripts/spawner/weapon_spawn_entry.gd" id="16_6jjd3"]
 [ext_resource type="Script" uid="uid://dix7wuxof1ilx" path="res://scripts/spawner/player_spawner.gd" id="16_uonyc"]
 [ext_resource type="TileSet" uid="uid://dwpoj0x8qxawp" path="res://assets/tilesets/obstacle_high_tileset.tres" id="16_yl14x"]
+[ext_resource type="Script" uid="uid://503lunkn0teg" path="res://scripts/audio/environment_music.gd" id="20_1a5x7"]
 [ext_resource type="PackedScene" uid="uid://c1t2t53ixcieh" path="res://scenes/actor/enemy/enemy_circle.tscn" id="20_yabhx"]
 [ext_resource type="PackedScene" uid="uid://coiy8uy76mu4x" path="res://scenes/weapon/uzi.tscn" id="21_gg1wd"]
+[ext_resource type="AudioStream" uid="uid://yn56ns5mwcy1" path="res://assets/audio/environment/environment.mp3" id="21_o34t1"]
 [ext_resource type="PackedScene" uid="uid://c77yu0hm3cfag" path="res://scenes/interactive/terminal.tscn" id="22_term"]
 [ext_resource type="Script" uid="uid://bop3r1n5tn0yj" path="res://scripts/save/save_flow.gd" id="23_save"]
 
@@ -331,8 +333,13 @@ entries = Array[ExtResource("14_uonyc")]([SubResource("Resource_5bliq")])
 script = ExtResource("16_uonyc")
 metadata/_custom_type_script = "uid://dix7wuxof1ilx"
 
-[node name="SaveFlow" type="Node2D" parent="." unique_id=2300000001]
+[node name="SaveFlow" type="Node2D" parent="." unique_id=787056632]
 script = ExtResource("23_save")
+
+[node name="EnvironmentMusic" type="Node" parent="." unique_id=1191668595]
+process_mode = 3
+script = ExtResource("20_1a5x7")
+music_stream = ExtResource("21_o34t1")
 
 [connection signal="changed" from="TilemapGenerator/Floor" to="TilemapGenerator/Floor" method="_on_changed"]
 [connection signal="changed" from="TilemapGenerator/Wall" to="TilemapGenerator/Wall" method="_on_changed"]

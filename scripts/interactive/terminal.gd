@@ -38,11 +38,22 @@ func current_offer() -> TerminalLootEntry:
 	return _selected
 
 
-func _find_player() -> PlayerController:
+func _find_player() -> Node2D:
+	# Корень сцены игрока — CharacterBody2D с ActorMovement (группа Player).
 	for node in get_tree().get_nodes_in_group("Player"):
-		if node is PlayerController and not node.is_queued_for_deletion():
-			return node as PlayerController
+		if node is CharacterBody2D and not node.is_queued_for_deletion():
+			return node
 	return null
+
+
+## Компоненты сцены игрока: у корня (CharacterBody2D + ActorMovement)
+## больше нет .health/.equipment — берём узлы по именам.
+func _player_health(player: Node2D) -> ActorHealth:
+	return player.get_node("ActorHealth") as ActorHealth
+
+
+func _player_equipment(player: Node2D) -> ActorEquipment:
+	return player.get_node("ActorEquipment") as ActorEquipment
 
 
 func _passive() -> PassiveAbility:
@@ -103,7 +114,7 @@ func _grant_to_player(entry: TerminalLootEntry) -> bool:
 		return passive.apply_passive(passive_id)
 	var player := _find_player()
 	var world := get_tree().current_scene
-	if not player or player.health.is_dead() or not world or player.equipment.max_weapons < 1:
+	if not player or _player_health(player).is_dead() or not world or _player_equipment(player).max_weapons < 1:
 		return false
 	var node := entry.scene.instantiate()
 	var weapon := node as Weapon
@@ -111,8 +122,8 @@ func _grant_to_player(entry: TerminalLootEntry) -> bool:
 		node.free()
 		return false
 	world.add_child(weapon)
-	player.equipment.pickup_weapon(weapon)
-	if not player.equipment.get_weapons().has(weapon):
+	_player_equipment(player).pickup_weapon(weapon)
+	if not _player_equipment(player).get_weapons().has(weapon):
 		weapon.queue_free()
 		return false
 	return true

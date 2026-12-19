@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 enum Type { NONE, MAIN, INGAME, PAUSE, SETTINGS, STATISTICS, GAMEOVER, TERMINAL }
 

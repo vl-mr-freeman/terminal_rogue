@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://dh8hghfv2ox7d"
+path="res://.godot/imported/reload_snipe.sfxr-738692ed903b50af9d20228c51d6cf79.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/reload_snipe.sfxr"
+dest_files=["res://.godot/imported/reload_snipe.sfxr-738692ed903b50af9d20228c51d6cf79.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://bfaaevgka13fr"
+path="res://.godot/imported/spin.sfxr-40c8ef3be3f699c30269886e641f9f73.sample"
+
+[deps]
+
+source_file="res://assets/audio/ui/spin.sfxr"
+dest_files=["res://.godot/imported/spin.sfxr-40c8ef3be3f699c30269886e641f9f73.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

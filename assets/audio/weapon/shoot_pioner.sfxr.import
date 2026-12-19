@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://ev14aoka3du8"
+path="res://.godot/imported/shoot_pioner.sfxr-5f15223702f1a19f937d9b21e3383830.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/shoot_pioner.sfxr"
+dest_files=["res://.godot/imported/shoot_pioner.sfxr-5f15223702f1a19f937d9b21e3383830.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

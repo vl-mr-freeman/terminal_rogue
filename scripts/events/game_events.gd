@@ -17,14 +17,14 @@ signal room_cleared()
 signal terminal_consumed()
 
 ## Враг уничтожен. Примитивная схема очков: источник урона не важен,
-## слушает PlayerScore (+10 за каждого). Смерть врага излучает EnemyController.
+## слушает PlayerScore (+10 за каждого). Смерть врага излучает EnemyLifecycle (жизненный цикл сцены врага).
 signal enemy_killed()
 
 ## ── Блокировка геймплея (menu_main на старте игры) ────────────────────
 
 ## Игра запущена БЕЗ паузы: время идёт, мир живёт, но инпут игрока и
 ## игровые активности (спавн врагов и т.п.) заморожены, пока открыт
-## menu_main. Слушают PlayerController (инпут) и TilemapEnemySpawner (бой).
+## menu_main. Слушают PlayerInput (инпут) и TilemapEnemySpawner (бой).
 signal gameplay_locked()
 
 ## Игрок нажал Play — геймплей разблокирован, бой в первой комнате

@@ -11,9 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://bxd4t8fpsgbyi" path="res://assets/sprites/ui/Item_selected.png" id="9_bynhf"]
 [ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://assets/materials/rain_glitch_ui_texture.tres" id="10_1x1qi"]
 [ext_resource type="Script" uid="uid://nbdl6yvtjf7v" path="res://scripts/ui/menu/terminal_wheel.gd" id="11_wheel"]
-[ext_resource type="AudioStream" uid="uid://bfaaevgka13fr" path="res://assets/audio/spin.sfxr" id="12_51eq0"]
+[ext_resource type="AudioStream" uid="uid://bfaaevgka13fr" path="res://assets/audio/ui/spin.sfxr" id="12_51eq0"]
 [ext_resource type="Texture2D" uid="uid://c3abbwkim4w0i" path="res://assets/sprites/ui/item.png" id="12_ejn17"]
-[ext_resource type="AudioStream" uid="uid://cnhutmiyh70pv" path="res://assets/audio/tick.sfxr" id="13_ejn17"]
+[ext_resource type="AudioStream" uid="uid://cnhutmiyh70pv" path="res://assets/audio/ui/tick.sfxr" id="13_ejn17"]
 
 [node name="Control (MenuTerminal)" type="Control" unique_id=192548198 groups=["TerminalMenu"]]
 process_mode = 3

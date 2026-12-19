@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="TerminalRarity" format=3 uid="uid://bs44341pdqh45"]
 
 [ext_resource type="Texture2D" uid="uid://dwkpwp43mba13" path="res://assets/sprites/ui/item_red.png" id="1_tjovw"]
-[ext_resource type="AudioStream" uid="uid://baonvb1cycomv" path="res://assets/audio/red_rarity.sfxr" id="2_nth5q"]
+[ext_resource type="AudioStream" uid="uid://baonvb1cycomv" path="res://assets/audio/rarity/red_rarity.sfxr" id="2_nth5q"]
 [ext_resource type="Script" uid="uid://bx4r8uay44iwx" path="res://scripts/interactive/terminal_rarity.gd" id="2_tjovw"]
 
 [resource]

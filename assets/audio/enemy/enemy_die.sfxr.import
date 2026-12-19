@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://bfuf4skpc3n8r"
+path="res://.godot/imported/enemy_die.sfxr-deb8cb980c876c5bbb0e8a8b28e7666b.sample"
+
+[deps]
+
+source_file="res://assets/audio/enemy/enemy_die.sfxr"
+dest_files=["res://.godot/imported/enemy_die.sfxr-deb8cb980c876c5bbb0e8a8b28e7666b.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

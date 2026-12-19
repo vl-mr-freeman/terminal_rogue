@@ -4,8 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://86gukhbcc4xq" path="res://scenes/weapon/bullet/medium_bullet.tscn" id="2_amcgn"]
 [ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="3_amcgn"]
 [ext_resource type="Texture2D" uid="uid://6rlejnkv3gtw" path="res://assets/sprites/weapon/uzi.png" id="4_22hi3"]
-[ext_resource type="AudioStream" uid="uid://cge6qs4w5i8lh" path="res://assets/audio/SFX_Gunshots/20-WEAPON_1.mp3" id="5_amcgn"]
+[ext_resource type="AudioStream" uid="uid://bv76fiu0j8hlk" path="res://assets/audio/weapon/shoot_uzi.sfxr" id="5_amcgn"]
 [ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/other/shadow_white.png" id="6_51vyd"]
+[ext_resource type="AudioStream" uid="uid://b8sv0b0ljxkxe" path="res://assets/audio/weapon/reload_uzi.sfxr" id="reload_uzi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
 resource_local_to_scene = true
@@ -63,6 +64,8 @@ ammo = 25
 reload_time = 1.0
 spread = 5.0
 bullet_scene = ExtResource("2_amcgn")
+shoot_sound = ExtResource("5_amcgn")
+reload_sound = ExtResource("reload_uzi")
 scene_path = "res://scenes/weapon/uzi.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1713247731]
@@ -82,9 +85,6 @@ shape = SubResource("RectangleShape2D_lanok")
 z_index = 1
 y_sort_enabled = true
 position = Vector2(28, -2)
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=632349504]
-stream = ExtResource("5_amcgn")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=602766158]
 z_as_relative = false
