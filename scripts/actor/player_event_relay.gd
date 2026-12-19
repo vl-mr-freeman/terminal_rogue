@@ -13,6 +13,9 @@ class_name PlayerEventRelay extends Node
 var _bound_weapon: Weapon
 
 func _ready() -> void:
+		var passive: PassiveAbility = $"../PassiveAbility"
+		passive.passive_changed.connect(PlayerEvents.passive_changed.emit)
+		PlayerEvents.passive_changed.emit(passive.current_passive_id, passive.is_effect_active())
 		_health.after_health_change.connect(_on_health_changed)
 		_health.after_protection_change.connect(_on_protection_changed)
 		_health.after_take_damage.connect(_on_take_damage)
@@ -50,14 +53,18 @@ func _rebind_weapon(weapon: Weapon) -> void:
 				_bound_weapon.ammo_changed.disconnect(_on_weapon_ammo_changed)
 				_bound_weapon.reload_started.disconnect(_on_weapon_reload_started)
 				_bound_weapon.reload_finished.disconnect(_on_weapon_reload_finished)
+				_bound_weapon.reload_timing_changed.disconnect(_sync_reload)
 
 		_bound_weapon = weapon
+		PlayerEvents.reload_timing_changed.emit(0.0, 0.0)
 
 		if weapon:
 				weapon.ammo_changed.connect(_on_weapon_ammo_changed)
 				weapon.reload_started.connect(_on_weapon_reload_started)
 				weapon.reload_finished.connect(_on_weapon_reload_finished)
+				weapon.reload_timing_changed.connect(_sync_reload)
 				PlayerEvents.ammo_changed.emit(weapon.get_ammo(), weapon.ammo)
+				_sync_reload()
 		else:
 				PlayerEvents.ammo_changed.emit(0, 0)
 
@@ -69,3 +76,7 @@ func _on_weapon_reload_started(duration: float) -> void:
 
 func _on_weapon_reload_finished() -> void:
 		PlayerEvents.reload_finished.emit()
+		PlayerEvents.ammo_changed.emit(_bound_weapon.get_ammo(), _bound_weapon.ammo)
+
+func _sync_reload() -> void:
+		PlayerEvents.reload_timing_changed.emit(_bound_weapon.get_reload_duration(), _bound_weapon.get_reload_remaining())

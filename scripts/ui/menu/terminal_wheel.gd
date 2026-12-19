@@ -14,7 +14,7 @@ signal spin_started
 signal spin_finished(entry: TerminalLootEntry)
 
 @export_group("Wheel")
-## Размер одной ячейки (должен совпадать с размером текстуры слота Item.png).
+## Размер одной ячейки (должен совпадать с размером текстуры слота item.png).
 @export var slot_size: Vector2 = Vector2(42, 42)
 ## Зазор между слотами по горизонтали (пиксели).
 @export_range(0, 32, 1) var slot_gap: int = 4
@@ -27,7 +27,7 @@ signal spin_finished(entry: TerminalLootEntry)
 ## Минимальное и максимальное число ячеек, которое пролетает прокрутка.
 @export_range(1, 100, 1) var min_spin_steps: int = 15
 @export_range(1, 100, 1) var max_spin_steps: int = 25
-## Текстура рамки слота (Item.png). Рамка — нижний слой слота.
+## Текстура рамки слота (item.png). Рамка — нижний слой слота.
 @export var slot_frame_texture: Texture2D
 
 @export_group("Audio")
@@ -42,6 +42,9 @@ const ICON_INSET := 4.0
 var _window: Control
 var _strip: Control
 var _slots: Array[Control] = []
+const RewardProfile := preload("res://scripts/interactive/terminal_reward_profile.gd")
+
+var _reward_profile: RewardProfile
 var _entries: Array[TerminalLootEntry] = []
 var _center_index := 0
 var _spinning := false
@@ -76,7 +79,8 @@ func _ready() -> void:
 
 ## Задать содержимое колеса (вызывается меню при открытии терминала).
 ## Редкость каждого предмета берётся из самой записи (TerminalLootEntry.rarity).
-func setup(entries: Array[TerminalLootEntry]) -> void:
+func setup(entries: Array[TerminalLootEntry], profile: RewardProfile) -> void:
+				_reward_profile = profile
 				_entries = entries
 				_kill_spin()
 				_rebuild_strip()
@@ -84,9 +88,8 @@ func setup(entries: Array[TerminalLootEntry]) -> void:
 				_apply_offset_for_center()
 
 
-## Прокрутить колесо. Выпадение считается по весам probability,
-## целевая ячейка заполняется выигравшим предметом до старта прокрутки.
-func spin() -> void:
+## Прокрутить колесо к результату, выбранному терминалом.
+func spin(result: TerminalLootEntry) -> void:
 				if _spinning:
 								return
 				if _entries.is_empty():
@@ -96,7 +99,7 @@ func spin() -> void:
 				_ensure_strip_room()
 
 				var target := _center_index + randi_range(min_spin_steps, max_spin_steps)
-				_set_slot_item(_slots[target], _roll_weighted_entry())
+				_set_slot_item(_slots[target], result)
 
 				_spinning = true
 				_last_passed_cell = _center_index
@@ -278,7 +281,7 @@ func _on_spin_finished(target: int) -> void:
 				_center_index = target
 				var landed := current_entry()
 				# Звук выпадения — момент, когда предмет остановился на рулетке.
-				if landed != null:
+				if landed != null and landed.rarity != null:
 								_play(landed.rarity.drop_sound)
 				spin_finished.emit(landed)
 
@@ -292,26 +295,8 @@ func _kill_spin() -> void:
 #  ВЕСА И ЗВУК
 # ════════════════════════════════════════════════════════════════════
 
-## Выпадение по весам probability: шанс предмета = probability / сумма весов.
 func _roll_weighted_entry() -> TerminalLootEntry:
-				if _entries.is_empty():
-								return null
-
-				var total := 0.0
-				for entry in _entries:
-								total += maxf(0.0, entry.probability)
-
-				if total <= 0.0:
-								return _entries[randi() % _entries.size()]
-
-				var roll := randf() * total
-				var acc := 0.0
-				for entry in _entries:
-								acc += maxf(0.0, entry.probability)
-								if roll <= acc:
-												return entry
-
-				return _entries.back()
+	return _reward_profile.choose(_entries)
 
 
 func _play(stream: AudioStream) -> void:

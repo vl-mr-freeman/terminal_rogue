@@ -57,7 +57,7 @@ func _process(_delta: float) -> void:
                 
         if aim_detector.get_nearest_target() && !current_weapons.is_empty():
                 for current_weapon in current_weapons:
-                        current_weapon.shoot()
+                        current_weapon.shoot(health)
 
 func _on_actor_health_after_take_damage(damage: float) -> void:
         if _dying:

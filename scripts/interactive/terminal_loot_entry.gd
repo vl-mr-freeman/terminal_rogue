@@ -15,9 +15,19 @@ class_name TerminalLootEntry extends Resource
 @export var icon: Texture2D
 
 @export_group("Roll")
-## Вероятность (вес) выпадения относительно остальных строк таблицы.
-## Числа не обязаны суммироваться в 1.0: шанс = weight / сумма всех весов.
-@export_range(0.0, 1000.0, 0.01) var probability: float = 1.0
+## Относительный вес предмета внутри его категории и редкости.
+@export_range(0.0, 1000.0, 0.01) var item_weight: float = 1.0
 ## Редкость этого предмета: задник слота в меню (рисуется между рамкой
 ## слота и иконкой предмета).
 @export var rarity: TerminalRarity
+enum Category { WEAPON, PASSIVE, ACTIVE }
+@export var category: Category = Category.WEAPON
+@export var reward_id: String
+@export var enabled := true
+
+func is_available() -> bool:
+	if not enabled or not is_finite(item_weight) or item_weight <= 0.0 or icon == null or rarity == null or reward_id.is_empty():
+		return false
+	if category < 0 or category > Category.ACTIVE or rarity.tier < 0 or rarity.tier >= 4:
+		return false
+	return category != Category.WEAPON or scene != null

@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://bs8oeypq2ghaw" path="res://assets/sprites/ui/save.png" id="18_ev2uk"]
 [ext_resource type="Texture2D" uid="uid://363xg3kuhllx" path="res://assets/sprites/ui/save_negative.png" id="19_ev2uk"]
 [ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="22_hm5t7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ability_double_fire.png" id="23_ability"]
 
 [sub_resource type="Animation" id="Animation_trydy"]
 resource_name = "Blink"
@@ -106,6 +107,17 @@ texture = ExtResource("14_idx1i")
 [node name="Bar (Protection)" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer" unique_id=1264303299 instance=ExtResource("2_ev2uk")]
 custom_minimum_size = Vector2(180, 14)
 layout_mode = 2
+
+[node name="TextureRect (Passive)" type="TextureRect" parent="CanvasLayer/VBoxContainer (Statistics)" unique_id=1975300641]
+custom_minimum_size = Vector2(16, 16)
+size_flags_horizontal = 0
+custom_minimum_size = Vector2(16, 16)
+size_flags_horizontal = 0
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+visible = false
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Container (Pause)" type="Container" parent="CanvasLayer" unique_id=93726638]
 custom_minimum_size = Vector2(42, 42)
@@ -203,13 +215,14 @@ action = "ability"
 metadata/no_sfx = true
 
 [node name="TextureRect (Skill)" type="TextureRect" parent="CanvasLayer/Container (Buttons)" unique_id=846463463]
-visible = false
+visible = true
 custom_minimum_size = Vector2(24, 24)
 custom_maximum_size = Vector2(24, 24)
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(9, 96)
-texture = ExtResource("14_idx1i")
+material = ExtResource("5_knjun")
+texture = ExtResource("23_ability")
 
 [node name="UIJoystick" type="Control" parent="CanvasLayer" unique_id=1632780086]
 material = ExtResource("5_knjun")

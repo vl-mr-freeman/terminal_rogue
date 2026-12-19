@@ -1,123 +1,118 @@
 class_name Terminal extends Node2D
-## Терминал-автомат: игрок взаимодействует (E) — открывается меню колеса.
-## Терминал владеет ДАННЫМИ и ПРАВИЛАМИ (что может выпасть, сколько попыток,
-## что происходит при выборе), меню и колесо — только отображение.
-##
-## Поток:
-##   1. interact() -> меню терминала открывается, колесо сразу крутится
-##      (первый прокрут бесплатный и попытку не расходует);
-##   2. Retry: пока есть бесплатные попытки (free_attempts) — колесо крутится
-##      снова; когда они кончились — попытка уходит в рекламную ветку
-##      (_handle_ad_retry, сейчас пустая заглушка);
-##   3. Select: терминал спавнит выбранную сцену рядом с собой, играет звук
-##      и закрывает меню.
-##
-## Все предметы и вероятности настраиваются в инспекторе: loot_table
-## (сцена + иконка + вероятность + редкость + звук выпадения на запись).
 
 const GROUP := &"terminal"
+const RewardProfile := preload("res://scripts/interactive/terminal_reward_profile.gd")
 
-@export_group("Loot Table")
-## Таблица выпадения: что может выпасть из терминала. Редкость и звук
-## выпадения задаются в самой записи (TerminalLootEntry).
+@export var reward_profile: RewardProfile = RewardProfile.new()
 @export var loot_table: Array[TerminalLootEntry] = []
-
-@export_group("Attempts")
-## Бесплатные попытки прокрутки за одно открытие терминала. Дальше попытки
-## считаются рекламными (см. _handle_ad_retry).
-@export_range(0, 100, 1) var free_attempts: int = 2
-
-## Осталось бесплатных попыток в текущей сессии (сбрасывается на open()).
-var _attempts_left: int = 0
-
 @onready var _interactive_area: Area2D = $"Area2D (Interactive)"
 
-## Терминал одноразовый: после выдачи предмета активироваться снова нельзя.
 var _consumed := false
+var _granting := false
+var _entries: Array[TerminalLootEntry] = []
+var _selected: TerminalLootEntry
 
-## Точка спавна предмета: Marker2D на сцене терминала
-## (имя узла: "Marker2D (Item Spawn)"). Если маркера нет — предмет
-## появится прямо в позиции терминала.
-@onready var _item_spawn_marker: Marker2D = $"Marker2D (Item Spawn)"
 
 func _ready() -> void:
-				add_to_group(GROUP)
+	add_to_group(GROUP)
+	_entries.assign(loot_table)
 
 
 func interact() -> void:
-				if _consumed:
-								return
-				_attempts_left = free_attempts
-				MenuEvents.menu_requested.emit(MenuEvents.Type.TERMINAL, false)
+	if _consumed or _granting:
+		return
+	var menu := get_tree().get_first_node_in_group("TerminalMenu") as TerminalMenu
+	if menu:
+		menu.open_for_terminal(self)
 
 
-# ════════════════════════════════════════════════════════════════════
-#  ПУБЛИЧНЫЙ API ДЛЯ МЕНЮ (меню ничего не решает само)
-# ════════════════════════════════════════════════════════════════════
-
-## Игрок просит ещё прокрут. Возвращает true, если попытка выдана
-## (меню может крутить колесо), false — если попытка ушла в рекламную ветку.
-func consume_retry() -> bool:
-				if _attempts_left > 0:
-								_attempts_left -= 1
-								return true
-				_handle_ad_retry()
-				return false
+func is_reward_claimed() -> bool:
+	return _consumed
 
 
-## Игрок подтвердил выбор предмета. Спавним сцену рядом с терминалом
-## и закрываем меню (возврат к игровому HUD).
-func grant_item(entry: TerminalLootEntry) -> void:
-				if entry == null or entry.scene == null:
-								push_warning("Terminal: запись таблицы без сцены — предмет не выдан")
-								_close_menu()
-								return
-				_spawn_item(entry)
-				_consume()
-				_close_menu()
+func display_entries() -> Array[TerminalLootEntry]:
+	return _available()
 
 
-func attempts_left() -> int:
-				return _attempts_left
+func current_offer() -> TerminalLootEntry:
+	return _selected
 
 
-# ════════════════════════════════════════════════════════════════════
-#  РЕКЛАМНАЯ ВЕТКА (заглушка)
-# ════════════════════════════════════════════════════════════════════
-
-## Бесплатные попытки кончились — попытка считается рекламной.
-## Сейчас ветка ничего не делает. Сюда же встанет показ рекламы:
-## после успешного просмотра достаточно вызвать то, что вызывает
-## прокрут колеса (например, wheel.spin() через меню).
-func _handle_ad_retry() -> void:
-				pass # TODO(ads): показ рекламы и повторная прокрутка после неё.
+func _find_player() -> PlayerController:
+	for node in get_tree().get_nodes_in_group("Player"):
+		if node is PlayerController and not node.is_queued_for_deletion():
+			return node as PlayerController
+	return null
 
 
-# ════════════════════════════════════════════════════════════════════
-#  ВНУТРЕННЕЕ
-# ════════════════════════════════════════════════════════════════════
-
-## Одноразовость: снимаем с детекта (мониторимая область и слой),
-## выпадаем из группы терминалов и сообщаем генератору — он растворит
-## терминал в глитчах и удалит со сцены.
-func _consume() -> void:
-				_consumed = true
-				remove_from_group(GROUP)
-				if _interactive_area != null:
-								_interactive_area.monitorable = false
-								_interactive_area.collision_layer = 0
-				GameEvents.terminal_consumed.emit()
+func _passive() -> PassiveAbility:
+	var player := _find_player()
+	return player.get_node_or_null("PassiveAbility") as PassiveAbility if player else null
 
 
-func _spawn_item(entry: TerminalLootEntry) -> void:
-				var node := entry.scene.instantiate()
-				var parent := get_tree().current_scene
-				if parent == null:
-								parent = get_parent()
-				parent.add_child(node)
-				if node is Node2D:
-						(node as Node2D).global_position = _item_spawn_marker.global_position
+func _available() -> Array[TerminalLootEntry]:
+	var result: Array[TerminalLootEntry] = []
+	if reward_profile == null:
+		return result
+	var has_passive := _passive() != null
+	for entry in _entries:
+		if not reward_profile.allows(entry):
+			continue
+		if entry.category == TerminalLootEntry.Category.ACTIVE:
+			continue
+		if entry.category == TerminalLootEntry.Category.PASSIVE and not has_passive:
+			continue
+		result.append(entry)
+	return result
 
 
-func _close_menu() -> void:
-				MenuEvents.menu_requested.emit(MenuEvents.Type.INGAME, false)
+func can_retry() -> bool:
+	return not _consumed and not _granting and not _available().is_empty()
+
+
+func roll_offer() -> TerminalLootEntry:
+	if _consumed or _granting:
+		return null
+	_selected = reward_profile.choose(_available()) if reward_profile != null else null
+	return _selected
+
+
+func grant_item(entry: TerminalLootEntry) -> bool:
+	if _consumed or _granting or entry == null or entry != _selected:
+		return false
+	_granting = true
+	var granted := _grant_to_player(entry)
+	_granting = false
+	if not granted:
+		return false
+	_consumed = true
+	remove_from_group(GROUP)
+	_interactive_area.monitorable = false
+	_interactive_area.collision_layer = 0
+	GameEvents.terminal_consumed.emit()
+	MenuEvents.menu_requested.emit(MenuEvents.Type.INGAME, false)
+	return true
+
+
+func _grant_to_player(entry: TerminalLootEntry) -> bool:
+	if entry.category == TerminalLootEntry.Category.PASSIVE:
+		var passive := _passive()
+		var passive_id: String = entry.reward_id
+		if passive == null or passive.current_passive_id == passive_id:
+			return false
+		return passive.apply_passive(passive_id)
+	var player := _find_player()
+	var world := get_tree().current_scene
+	if not player or player.health.is_dead() or not world or player.equipment.max_weapons < 1:
+		return false
+	var node := entry.scene.instantiate()
+	var weapon := node as Weapon
+	if weapon == null:
+		node.free()
+		return false
+	world.add_child(weapon)
+	player.equipment.pickup_weapon(weapon)
+	if not player.equipment.get_weapons().has(weapon):
+		weapon.queue_free()
+		return false
+	return true

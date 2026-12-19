@@ -10,3 +10,4 @@ title = "Red"
 backdrop = ExtResource("1_tjovw")
 drop_sound = ExtResource("2_nth5q")
 metadata/_custom_type_script = "uid://bx4r8uay44iwx"
+tier = 2
