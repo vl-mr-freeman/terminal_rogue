@@ -97,7 +97,7 @@ func _rebind_weapon(weapon: Weapon) -> void:
 		weapon.reload_started.connect(_on_weapon_reload_started)
 		weapon.reload_finished.connect(_on_weapon_reload_finished)
 		weapon.reload_timing_changed.connect(_sync_reload)
-		_sync_reload()
+		_sync_reload(0.0, 0.0)
 	else:
 		PlayerEvents.emit_ammo_changed(0, 0)
 
@@ -114,5 +114,5 @@ func _on_weapon_reload_finished() -> void:
 	PlayerEvents.emit_reload_finished()
 
 
-func _sync_reload() -> void:
+func _sync_reload(_duration: float, _remaining: float) -> void:
 	PlayerEvents.emit_reload_timing_changed(_bound_weapon.reload_duration, _bound_weapon.reload_remaining)

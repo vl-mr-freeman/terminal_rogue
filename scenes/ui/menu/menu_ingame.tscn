@@ -20,8 +20,10 @@
 [ext_resource type="Texture2D" uid="uid://hq14d2tb1ckm" path="res://assets/sprites/ui/buttons/skill_button_pressed.png" id="15_pvm57"]
 [ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="22_hm5t7"]
 [ext_resource type="Texture2D" uid="uid://8vrn3p0f8iur" path="res://assets/sprites/ui/abilities/active/ability_double_fire.png" id="23_ability"]
+[ext_resource type="Script" uid="uid://cw3i3filyxets" path="res://scripts/ui/other/score_hud.gd" id="24_scorehud"]
+[ext_resource type="Material" path="res://assets/materials/rain_glitch_ui_text.tres" id="25_scoretext"]
 
-[node name="Control (MenuInGame)" type="Control" unique_id=524609933]
+[node name="Control (MenuInGame)" type="Control" unique_id=902423702]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -32,43 +34,43 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3rbob")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=678838887]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=301467116]
 
-[node name="VBoxContainer (Statistics)" type="VBoxContainer" parent="CanvasLayer" unique_id=1691060202]
+[node name="VBoxContainer (Statistics)" type="VBoxContainer" parent="CanvasLayer" unique_id=728848683]
 custom_minimum_size = Vector2(196, 36)
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 212.0
 offset_bottom = 52.0
 
-[node name="HBoxContainer (Health)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer (Statistics)" unique_id=1853133407]
+[node name="HBoxContainer (Health)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer (Statistics)" unique_id=1944058059]
 custom_minimum_size = Vector2(196, 16)
 layout_mode = 2
 
-[node name="TextureRect (Heart)" type="TextureRect" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Health)" unique_id=754627628]
+[node name="TextureRect (Heart)" type="TextureRect" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Health)" unique_id=816093389]
 material = ExtResource("2_52cgs")
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
 texture = ExtResource("2_nrj1f")
 
-[node name="Bar (Health)" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Health)" unique_id=485213484 instance=ExtResource("2_ev2uk")]
+[node name="Bar (Health)" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Health)" unique_id=516840297 instance=ExtResource("2_ev2uk")]
 custom_minimum_size = Vector2(180, 4)
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer (Statistics)" unique_id=101644873]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer (Statistics)" unique_id=1655406629]
 layout_mode = 2
 
-[node name="TextureRect (Shield)" type="TextureRect" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer" unique_id=492799753]
+[node name="TextureRect (Shield)" type="TextureRect" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer" unique_id=1937725823]
 material = ExtResource("2_52cgs")
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
 texture = ExtResource("14_idx1i")
 
-[node name="Bar (Protection)" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer" unique_id=208188872 instance=ExtResource("2_ev2uk")]
+[node name="Bar (Protection)" parent="CanvasLayer/VBoxContainer (Statistics)/HBoxContainer" unique_id=1264303299 instance=ExtResource("2_ev2uk")]
 custom_minimum_size = Vector2(180, 14)
 layout_mode = 2
 
-[node name="TextureRect (Passive)" type="TextureRect" parent="CanvasLayer/VBoxContainer (Statistics)" unique_id=2051827276]
+[node name="TextureRect (Passive)" type="TextureRect" parent="CanvasLayer/VBoxContainer (Statistics)" unique_id=1975300641]
 visible = false
 custom_minimum_size = Vector2(16, 16)
 custom_maximum_size = Vector2(16, 16)
@@ -77,7 +79,7 @@ size_flags_horizontal = 0
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Container (Pause)" type="Container" parent="CanvasLayer" unique_id=393493870]
+[node name="Container (Pause)" type="Container" parent="CanvasLayer" unique_id=93726638]
 custom_minimum_size = Vector2(42, 42)
 anchors_preset = 1
 anchor_left = 1.0
@@ -88,20 +90,28 @@ offset_right = -16.0
 offset_bottom = 58.0
 grow_horizontal = 0
 
-[node name="TouchScreenButton (Pause)" type="TouchScreenButton" parent="CanvasLayer/Container (Pause)" unique_id=1149867781]
+[node name="TouchScreenButton (Pause)" type="TouchScreenButton" parent="CanvasLayer/Container (Pause)" unique_id=490505318]
 material = ExtResource("5_knjun")
 texture_normal = ExtResource("11_idx1i")
 texture_pressed = ExtResource("9_to44m")
 
-[node name="Label (Score)" type="Label" parent="CanvasLayer" unique_id=2144635973]
+[node name="Control (Score)" type="Control" parent="CanvasLayer" unique_id=632790297]
+layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -28.0
 offset_top = 24.0
-offset_right = 27.0
-offset_bottom = 42.000027
+offset_right = 28.0
+offset_bottom = 42.0
 grow_horizontal = 2
+script = ExtResource("24_scorehud")
+
+[node name="Label (Score)" type="Label" parent="CanvasLayer/Control (Score)" unique_id=730112451]
+material = ExtResource("25_scoretext")
+layout_mode = 0
+offset_right = 55.0
+offset_bottom = 18.0
 theme_override_colors/font_color = Color(0.5372549, 0.8, 0.5372549, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
@@ -109,23 +119,34 @@ theme_override_fonts/font = ExtResource("22_hm5t7")
 theme_override_font_sizes/font_size = 17
 text = "0000"
 
-[node name="Label (Added Score)" type="Label" parent="CanvasLayer" unique_id=1265236700]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 30.0
-offset_top = 24.0
-offset_right = 85.0
-offset_bottom = 42.000027
-grow_horizontal = 2
+[node name="Label (Added Score)" type="Label" parent="CanvasLayer/Control (Score)" unique_id=492711830]
+material = ExtResource("25_scoretext")
+layout_mode = 0
+offset_left = 61.0
+offset_right = 100.0
+offset_bottom = 18.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("22_hm5t7")
 theme_override_font_sizes/font_size = 17
-text = "+00"
+text = "+0"
 
-[node name="Container (Buttons)" type="Container" parent="CanvasLayer" unique_id=178233006]
+[node name="Label (Multiplier)" type="Label" parent="CanvasLayer/Control (Score)" unique_id=156482273]
+material = ExtResource("25_scoretext")
+layout_mode = 0
+offset_left = 61.0
+offset_top = -7.0
+offset_right = 96.0
+offset_bottom = 5.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("22_hm5t7")
+theme_override_font_sizes/font_size = 11
+text = "x1.0"
+
+[node name="Container (Buttons)" type="Container" parent="CanvasLayer" unique_id=1327190045]
 custom_minimum_size = Vector2(128, 128)
 anchors_preset = 3
 anchor_left = 1.0
@@ -139,7 +160,7 @@ offset_bottom = -15.999939
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="TextureProgressBar (Shoot)" type="TextureProgressBar" parent="CanvasLayer/Container (Buttons)" unique_id=690897583]
+[node name="TextureProgressBar (Shoot)" type="TextureProgressBar" parent="CanvasLayer/Container (Buttons)" unique_id=1162239851]
 material = ExtResource("5_knjun")
 custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
@@ -152,7 +173,7 @@ fill_mode = 3
 texture_under = ExtResource("8_ah5xx")
 texture_progress = ExtResource("11_6ci2i")
 
-[node name="TouchScreenButton (Shoot)" type="TouchScreenButton" parent="CanvasLayer/Container (Buttons)" unique_id=1700170465]
+[node name="TouchScreenButton (Shoot)" type="TouchScreenButton" parent="CanvasLayer/Container (Buttons)" unique_id=468296525]
 material = ExtResource("5_knjun")
 position = Vector2(64, 64)
 texture_normal = ExtResource("8_ah5xx")
@@ -160,7 +181,7 @@ texture_pressed = ExtResource("11_6ci2i")
 action = "shoot"
 metadata/no_sfx = true
 
-[node name="TouchScreenButton (Switch)" type="TouchScreenButton" parent="CanvasLayer/Container (Buttons)" unique_id=1285494213]
+[node name="TouchScreenButton (Switch)" type="TouchScreenButton" parent="CanvasLayer/Container (Buttons)" unique_id=71364540]
 material = ExtResource("5_knjun")
 position = Vector2(86, 0)
 texture_normal = ExtResource("10_to44m")
@@ -168,7 +189,7 @@ texture_pressed = ExtResource("13_idx1i")
 action = "equip"
 metadata/no_sfx = true
 
-[node name="TextureProgressBar (Skill)" type="TextureProgressBar" parent="CanvasLayer/Container (Buttons)" unique_id=1565456352]
+[node name="TextureProgressBar (Skill)" type="TextureProgressBar" parent="CanvasLayer/Container (Buttons)" unique_id=775890954]
 material = ExtResource("5_knjun")
 custom_minimum_size = Vector2(42, 42)
 custom_maximum_size = Vector2(42, 42)
@@ -180,7 +201,7 @@ fill_mode = 3
 texture_under = ExtResource("10_nrj1f")
 texture_progress = ExtResource("15_pvm57")
 
-[node name="TouchScreenButton (Skill)" type="TouchScreenButton" parent="CanvasLayer/Container (Buttons)" unique_id=1440163550]
+[node name="TouchScreenButton (Skill)" type="TouchScreenButton" parent="CanvasLayer/Container (Buttons)" unique_id=2042812528]
 material = ExtResource("5_knjun")
 position = Vector2(0, 86)
 texture_normal = ExtResource("10_nrj1f")
@@ -188,7 +209,7 @@ texture_pressed = ExtResource("15_pvm57")
 action = "ability"
 metadata/no_sfx = true
 
-[node name="TextureRect (Skill)" type="TextureRect" parent="CanvasLayer/Container (Buttons)" unique_id=914946939]
+[node name="TextureRect (Skill)" type="TextureRect" parent="CanvasLayer/Container (Buttons)" unique_id=846463463]
 material = ExtResource("5_knjun")
 custom_minimum_size = Vector2(24, 24)
 custom_maximum_size = Vector2(24, 24)
@@ -197,7 +218,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(9, 96)
 texture = ExtResource("23_ability")
 
-[node name="UIJoystick" type="Control" parent="CanvasLayer" unique_id=676566728]
+[node name="UIJoystick" type="Control" parent="CanvasLayer" unique_id=1632780086]
 material = ExtResource("5_knjun")
 custom_minimum_size = Vector2(128, 128)
 custom_maximum_size = Vector2(128, 128)
@@ -220,3 +241,4 @@ return_speed = 16.0
 metadata/_custom_type_script = "uid://c38xjeb4ndo2"
 
 [connection signal="released" from="CanvasLayer/Container (Pause)/TouchScreenButton (Pause)" to="." method="_on_touch_screen_button_pause_released"]
+[connection signal="joystick_moved" from="CanvasLayer/UIJoystick" to="CanvasLayer/UIJoystick" method="_on_joystick_moved"]
