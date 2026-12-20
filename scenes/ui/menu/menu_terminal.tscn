@@ -14,7 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://bfaaevgka13fr" path="res://assets/audio/ui/spin.sfxr" id="12_51eq0"]
 [ext_resource type="Texture2D" uid="uid://c3abbwkim4w0i" path="res://assets/sprites/ui/item/item.png" id="12_ejn17"]
 [ext_resource type="AudioStream" uid="uid://cnhutmiyh70pv" path="res://assets/audio/ui/tick.sfxr" id="13_ejn17"]
-[ext_resource type="Script" uid="uid://qgw7u2vj1c0c" path="res://scripts/ui/menu/terminal_inventory_row.gd" id="14_invwheel"]
+[ext_resource type="Script" uid="uid://mcojy1tm8mx9m" path="res://scripts/ui/menu/terminal_inventory_row.gd" id="14_invwheel"]
 
 [node name="Control (MenuTerminal)" type="Control"]
 process_mode = 3

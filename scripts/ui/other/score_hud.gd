@@ -27,15 +27,14 @@ func _ready() -> void:
         _displayed_score = float(PlayerScore.current)
         _score_label.text = _format_score(PlayerScore.current)
         _added_label.text = _format_added(PlayerScore.pending)
-        _multiplier_label.text = _format_multiplier(PlayerScore.multiplier)
+        _multiplier_label.text = _format_multiplier(PlayerScore.combo.current_multiplier())
         _materialize[_score_label] = 1.0
         _materialize[_added_label] = 1.0 if PlayerScore.pending > 0 else 0.0
         _materialize[_multiplier_label] = 1.0 if PlayerScore.pending > 0 else 0.0
         PlayerScore.score_changed.connect(_on_score_changed)
-        PlayerScore.pending_changed.connect(_on_pending_changed)
-        PlayerScore.multiplier_changed.connect(_on_multiplier_changed)
-        PlayerScore.award_received.connect(_on_award_received)
-        PlayerScore.merge_started.connect(_on_merge_started)
+        PlayerScore.score_awarded.connect(_on_score_awarded)
+        PlayerScore.added_updated.connect(_on_added_updated)
+        PlayerScore.added_merged.connect(_on_added_merged)
         var screen := _find_screen()
         if screen != null:
                 screen.show_started.connect(_on_screen_transition_started)
@@ -84,29 +83,25 @@ func _spike(label: Label) -> void:
         _spikes[label] = GLITCH_SPIKE
 
 
-func _on_award_received(_reason: int, _amount: int) -> void:
+func _on_score_awarded(_gained: int, _multiplier: float) -> void:
         _pulse(_added_label)
         _pulse(_multiplier_label)
         _spike(_added_label)
         _spike(_multiplier_label)
 
 
-func _on_pending_changed(pending: int) -> void:
+func _on_added_updated(pending: int, multiplier: float) -> void:
         _added_label.text = _format_added(pending)
-        _layout()
-
-
-func _on_multiplier_changed(multiplier: float) -> void:
         _multiplier_label.text = _format_multiplier(multiplier)
         _layout()
 
 
-func _on_merge_started(from_total: int, to_total: int) -> void:
+func _on_added_merged(_merged: int) -> void:
         _pulse(_score_label)
         _spike(_score_label)
         _kill_merge()
         _merge_tween = create_tween()
-        _merge_tween.tween_method(_render_displayed_score, float(from_total), float(to_total), MERGE_DURATION) \
+        _merge_tween.tween_method(_render_displayed_score, _displayed_score, float(PlayerScore.current), MERGE_DURATION) \
                         .set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 

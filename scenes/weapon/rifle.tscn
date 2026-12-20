@@ -2,15 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://hfp8txl4ij6x" path="res://assets/sprites/weapon/rifle.png" id="1_r7d84"]
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="2_a708l"]
-[ext_resource type="PackedScene" uid="uid://86gukhbcc4xq" path="res://scenes/weapon/bullet/medium_bullet.tscn" id="2_r7d84"]
+[ext_resource type="PackedScene" path="res://scenes/weapon/bullet/rifle_bullet.tscn" id="2_r7d84"]
 [ext_resource type="AudioStream" uid="uid://c31u78i2wsnoc" path="res://assets/audio/weapon/shoot_rifle.sfxr" id="5_a708l"]
 [ext_resource type="AudioStream" uid="uid://bqu8akdnu1iir" path="res://assets/audio/weapon/reload_rifle.sfxr" id="reload_rifle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/muzzle_flash.png" id="91_flash"]
 
-[node name="Weapon (Rifle)" type="Node2D" groups=["Weapon"]]
+[node name="Weapon (Rifle)" type="Node2D" unique_id=2108420852 groups=["Weapon"]]
 y_sort_enabled = true
 script = ExtResource("2_a708l")
 fire_rate = 0.13
-magazine_size = 20
+ammo = 20
 reload_time = 1.0
 spread = 3.0
 bullet_scene = ExtResource("2_r7d84")
@@ -18,8 +19,13 @@ shoot_sound = ExtResource("5_a708l")
 reload_sound = ExtResource("reload_rifle")
 scene_path = "res://scenes/weapon/rifle.tscn"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=905588961]
 texture = ExtResource("1_r7d84")
 
-[node name="Marker2D (Muzzle)" type="Marker2D" parent="."]
+[node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1410702243]
 position = Vector2(28, -1)
+
+[node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("91_flash")
+

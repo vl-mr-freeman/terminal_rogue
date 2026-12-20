@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://vigl3dpj8e55" path="res://assets/sprites/actor/player/player.png" id="5_3d01t"]
 [ext_resource type="Script" uid="uid://b43vtels5n8e2" path="res://scripts/actor/actor_detector.gd" id="6_45651"]
 [ext_resource type="Script" uid="uid://ltvf8d8y81xv" path="res://scripts/actor/actor_health.gd" id="6_egpl5"]
-[ext_resource type="Script" uid="uid://ds2hbq6g75asl" path="res://scripts/actor/interact_detector.gd" id="6_interact"]
+[ext_resource type="Script" uid="uid://9qcf07jhqq9up" path="res://scripts/actor/interact_detector.gd" id="6_interact"]
 [ext_resource type="Material" uid="uid://b76v3ap3l0t44" path="res://assets/materials/rain_glitch_shield.tres" id="6_r5x7r"]
 [ext_resource type="Texture2D" uid="uid://d1twxtsbaraly" path="res://assets/sprites/shadow/shadow_green.png" id="7_8heeg"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="7_itu6y"]

@@ -2,15 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://bbhto01k2173p" path="res://assets/sprites/weapon/shotgun.png" id="1_m25pm"]
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="2_yy7hw"]
-[ext_resource type="PackedScene" uid="uid://dftkr7xbimjpf" path="res://scenes/weapon/bullet/light_bullet.tscn" id="3_m25pm"]
+[ext_resource type="PackedScene" path="res://scenes/weapon/bullet/shotgun_bullet.tscn" id="3_m25pm"]
 [ext_resource type="AudioStream" uid="uid://dn5knvcf3dlwo" path="res://assets/audio/weapon/shoot_shotgun.sfxr" id="5_x47sy"]
 [ext_resource type="AudioStream" uid="uid://bh8as2n2tmsls" path="res://assets/audio/weapon/reload_shotgun.sfxr" id="reload_shotgun"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/muzzle_flash.png" id="91_flash"]
 
-[node name="Weapon (Shotgun)" type="Node2D" groups=["Weapon"]]
+[node name="Weapon (Shotgun)" type="Node2D" unique_id=1523140180 groups=["Weapon"]]
 y_sort_enabled = true
 script = ExtResource("2_yy7hw")
 fire_rate = 0.5
-magazine_size = 5
+ammo = 5
 spread = 30.0
 bullets_per_shot_range = Vector2i(5, 7)
 bullet_scene = ExtResource("3_m25pm")
@@ -18,10 +19,15 @@ shoot_sound = ExtResource("5_x47sy")
 reload_sound = ExtResource("reload_shotgun")
 scene_path = "res://scenes/weapon/shotgun.tscn"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=795695169]
 texture = ExtResource("1_m25pm")
 
-[node name="Marker2D (Muzzle)" type="Marker2D" parent="."]
+[node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=109071249]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(28, -2)
+
+[node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("91_flash")
+

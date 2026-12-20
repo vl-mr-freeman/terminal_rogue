@@ -31,15 +31,16 @@ buses/default_bus_layout=""
 [autoload]
 
 Settings="*res://scripts/settings/settings_store.gd"
-Haptics="*res://scripts/core/haptics.gd"
 MenuEvents="*uid://dmj3kjn8esvcd"
 Sfx="*res://scenes/ui/other/sfx.tscn"
 GameEvents="*uid://ygxb14gq7elm"
 PlayerEvents="*uid://c75av4wg038nc"
 TimeScale="*uid://dea1xpofpgg85"
-LeaderboardClient="*uid://ntr0yrp6l8hh"
-PlayerScore="*uid://cs6lumvebirc"
+LeaderboardClient="*uid://p4had7gqgfqij"
+PlayerScore="*uid://psgnx3bvm30se"
 RunSync="*res://scripts/core/run_sync.gd"
+BulletPool="*res://scripts/weapon/bullet_pool.gd"
+Haptics="*uid://claawn2fhglrn"
 
 [display]
 

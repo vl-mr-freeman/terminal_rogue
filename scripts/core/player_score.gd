@@ -1,67 +1,68 @@
 extends Node
 
-enum Reason { ENEMY_KILL }
+const SCORE_PER_ENEMY := 10
 
 signal score_changed(current: int)
 
-signal pending_changed(pending: int)
+signal score_awarded(gained: int, multiplier: float)
 
-signal multiplier_changed(multiplier: float)
+signal added_updated(pending: int, multiplier: float)
 
-signal award_received(reason: Reason, amount: int)
+signal added_merged(pending: int)
 
-signal merge_started(from_total: int, to_total: int)
+@export var combo: ScoreCombo
 
 var current := 0:
         set(value):
                 current = maxi(value, 0)
                 score_changed.emit(current)
 
-var pending := 0:
-        set(value):
-                pending = maxi(value, 0)
-                pending_changed.emit(pending)
-
-var multiplier := 1.0:
-        set(value):
-                multiplier = maxf(value, 1.0)
-                multiplier_changed.emit(multiplier)
-
-var _payouts := {
-        Reason.ENEMY_KILL: 10,
-}
+var pending := 0
+var _last_award_time := -1000.0
 
 
 func _enter_tree() -> void:
-        GameEvents.enemy_killed.connect(_on_enemy_killed)
+        if combo == null:
+                combo = ScoreCombo.new()
+        GameEvents.enemy_killed.connect(add_for_enemy_kill)
         GameEvents.world_evaporated.connect(reset_run)
 
 
-func award(reason: Reason) -> void:
-        if not _payouts.has(reason):
-                return
-        var base := int(_payouts[reason])
-        var amount := roundi(float(base) * multiplier)
-        if amount <= 0:
-                return
-        pending += amount
-        award_received.emit(reason, amount)
+func _process(delta: float) -> void:
+        combo.tick(delta)
+        if pending > 0 and _now() - _last_award_time >= combo.merge_delay:
+                var merged := pending
+                pending = 0
+                added_merged.emit(merged)
 
 
-func commit_pending() -> void:
-        if pending <= 0:
+func award(points: int) -> void:
+        if points <= 0:
                 return
-        var from_total := current
-        current += pending
-        pending = 0
-        merge_started.emit(from_total, current)
+        var multiplier := combo.register_hit()
+        var gained := maxi(1, roundi(points * multiplier))
+        pending += gained
+        current += gained
+        _last_award_time = _now()
+        score_awarded.emit(gained, multiplier)
+        added_updated.emit(pending, multiplier)
+
+
+func add(points: int) -> void:
+        award(points)
+
+
+func add_for_enemy_kill() -> void:
+        award(SCORE_PER_ENEMY)
 
 
 func reset_run() -> void:
-        multiplier = 1.0
         pending = 0
+        _last_award_time = -1000.0
+        combo.reset()
         current = 0
+        added_updated.emit(0, combo.multiplier_min)
 
 
-func _on_enemy_killed() -> void:
-        award(Reason.ENEMY_KILL)
+func _now() -> float:
+        return float(Time.get_ticks_msec()) / 1000.0

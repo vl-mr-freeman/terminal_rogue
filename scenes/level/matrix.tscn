@@ -14,16 +14,14 @@
 [ext_resource type="TileSet" uid="uid://b8kh8dcg1waaw" path="res://assets/tilesets/interactive_tileset.tres" id="15_gg1wd"]
 [ext_resource type="Script" uid="uid://l3bn0k3x0a85" path="res://scripts/spawner/weapon_spawn_entry.gd" id="16_6jjd3"]
 [ext_resource type="Script" uid="uid://dix7wuxof1ilx" path="res://scripts/spawner/player_spawner.gd" id="16_uonyc"]
-[ext_resource type="PackedScene" uid="uid://cwag33x4rk4mh" path="res://scenes/actor/player/player.tscn" id="17_plr"]
-[ext_resource type="PackedScene" uid="uid://d1w57o3f5434k" path="res://scenes/weapon/pioner.tscn" id="17_pio"]
 [ext_resource type="TileSet" uid="uid://dwpoj0x8qxawp" path="res://assets/tilesets/obstacle_high_tileset.tres" id="16_yl14x"]
+[ext_resource type="PackedScene" uid="uid://d1w57o3f5434k" path="res://scenes/weapon/pioner.tscn" id="17_pio"]
+[ext_resource type="PackedScene" uid="uid://cwag33x4rk4mh" path="res://scenes/actor/player/player.tscn" id="17_plr"]
 [ext_resource type="Script" uid="uid://503lunkn0teg" path="res://scripts/audio/environment_music.gd" id="20_1a5x7"]
 [ext_resource type="PackedScene" uid="uid://c1t2t53ixcieh" path="res://scenes/actor/enemy/enemy_circle.tscn" id="20_yabhx"]
 [ext_resource type="PackedScene" uid="uid://coiy8uy76mu4x" path="res://scenes/weapon/uzi.tscn" id="21_gg1wd"]
 [ext_resource type="AudioStream" uid="uid://yn56ns5mwcy1" path="res://assets/audio/environment/environment.mp3" id="21_o34t1"]
 [ext_resource type="PackedScene" uid="uid://c77yu0hm3cfag" path="res://scenes/interactive/terminal.tscn" id="22_term"]
-[ext_resource type="Script" path="res://scripts/score/score_combo.gd" id="30_combo"]
-[ext_resource type="Curve" path="res://assets/score/score_multiplier_curve.tres" id="31_curve"]
 
 [sub_resource type="Resource" id="Resource_snurj"]
 script = ExtResource("9_t8485")
@@ -81,12 +79,6 @@ source_id = 1
 alternative_tile = 2
 metadata/_custom_type_script = "uid://bplavg053r1fa"
 
-[sub_resource type="Resource" id="Resource_yabhx"]
-script = ExtResource("9_t8485")
-source_id = 1
-alternative_tile = 1
-metadata/_custom_type_script = "uid://bplavg053r1fa"
-
 [sub_resource type="Curve" id="Curve_pcbbl"]
 _limits = [0.0, 1.0, 0.0, 50.0]
 _data = [Vector2(0, 0), 0.0, 0.030108197, 1, 1, Vector2(3.125, 0.094088115), 0.030108197, 0.03390511, 1, 1, Vector2(6.25, 0.20004159), 0.03390511, 0.03332668, 1, 1, Vector2(9.375, 0.30418748), 0.03332668, 0.03176568, 1, 1, Vector2(12.5, 0.40345523), 0.03176568, 0.029758634, 1, 1, Vector2(15.625, 0.49645096), 0.029758634, 0.027505437, 1, 1, Vector2(18.75, 0.58240545), 0.027505437, 0.02510191, 1, 1, Vector2(21.875, 0.6608489), 0.02510191, 0.02260088, 1, 1, Vector2(25, 0.73147666), 0.02260088, 0.020034218, 1, 1, Vector2(28.125, 0.7940836), 0.020034218, 0.01742237, 1, 1, Vector2(31.25, 0.8485285), 0.01742237, 0.014779149, 1, 1, Vector2(34.375, 0.89471334), 0.014779149, 0.012114162, 1, 1, Vector2(37.5, 0.9325701), 0.012114162, 0.00943426, 1, 1, Vector2(40.625, 0.96205217), 0.00943426, 0.006744556, 1, 1, Vector2(43.75, 0.9831289), 0.006744556, 0.0040488243, 1, 1, Vector2(46.875, 0.9957815), 0.0040488243, 0.0013499259, 1, 1, Vector2(50, 1), 0.0013499259, 0.0, 1, 1]
@@ -130,12 +122,12 @@ max_curve = SubResource("Curve_5bliq")
 metadata/_custom_type_script = "uid://dxbiqfhakmi5y"
 
 [sub_resource type="Curve" id="Curve_6jjd3"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
+_data = [Vector2(0, 0), 0.0, 3.8167856, 1, 1, Vector2(0.0625, 0.23854908), 3.8167856, 2.2774625, 1, 1, Vector2(0.125, 0.3808905), 2.2774625, 1.6287017, 1, 1, Vector2(0.1875, 0.48268434), 1.6287017, 1.2687602, 1, 1, Vector2(0.25, 0.56198186), 1.2687602, 1.0394688, 1, 1, Vector2(0.3125, 0.62694865), 1.0394688, 0.8805036, 1, 1, Vector2(0.375, 0.68198013), 0.8805036, 0.7637711, 1, 1, Vector2(0.4375, 0.7297158), 0.7637711, 0.6743985, 1, 1, Vector2(0.5, 0.7718657), 0.6743985, 0.60376734, 1, 1, Vector2(0.5625, 0.8096012), 0.60376734, 0.54653835, 1, 1, Vector2(0.625, 0.84375983), 0.54653835, 0.49922657, 1, 1, Vector2(0.6875, 0.8749615), 0.49922657, 0.4594555, 1, 1, Vector2(0.75, 0.90367746), 0.4594555, 0.42555714, 1, 1, Vector2(0.8125, 0.9302748), 0.42555714, 0.3963194, 1, 1, Vector2(0.875, 0.95504475), 0.3963194, 0.37084103, 1, 1, Vector2(0.9375, 0.9782223), 0.37084103, 0.34844303, 1, 1, Vector2(1, 1), 0.34844303, 0.0, 1, 1]
+point_count = 17
 
 [sub_resource type="Curve" id="Curve_3a53q"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
+_data = [Vector2(0, 0), 0.0, 0.08478663, 1, 1, Vector2(0.0625, 0.0052991644), 0.08478663, 0.1088682, 1, 1, Vector2(0.125, 0.012103426), 0.1088682, 0.13978954, 1, 1, Vector2(0.1875, 0.020840272), 0.13978954, 0.17949331, 1, 1, Vector2(0.25, 0.032058604), 0.17949331, 0.23047394, 1, 1, Vector2(0.3125, 0.046463225), 0.23047394, 0.2959345, 1, 1, Vector2(0.375, 0.06495913), 0.2959345, 0.37998727, 1, 1, Vector2(0.4375, 0.08870833), 0.37998727, 0.48791337, 1, 1, Vector2(0.5, 0.11920292), 0.48791337, 0.6264933, 1, 1, Vector2(0.5625, 0.15835875), 0.6264933, 0.8044331, 1, 1, Vector2(0.625, 0.20863582), 0.8044331, 1.0329125, 1, 1, Vector2(0.6875, 0.27319285), 1.0329125, 1.3262863, 1, 1, Vector2(0.75, 0.35608575), 1.3262863, 1.7029847, 1, 1, Vector2(0.8125, 0.4625223), 1.7029847, 2.1866765, 1, 1, Vector2(0.875, 0.5991896), 2.1866765, 2.807747, 1, 1, Vector2(0.9375, 0.77467376), 2.807747, 3.6052198, 1, 1, Vector2(1, 1), 3.6052198, 0.0, 1, 1]
+point_count = 17
 
 [sub_resource type="Resource" id="Resource_pcbbl"]
 script = ExtResource("13_5bliq")
@@ -272,7 +264,6 @@ obstacles_high = Array[ExtResource("9_t8485")]([SubResource("Resource_xg60w")])
 glitch_material = ExtResource("10_5gv6d")
 terminal_scene = ExtResource("22_term")
 trigger_tile = SubResource("Resource_3a53q")
-terminal_tile = SubResource("Resource_yabhx")
 body_width_range = Vector2i(16, 24)
 body_height_range = Vector2i(16, 24)
 alcove_count_range = Vector2i(1, 4)
@@ -317,7 +308,6 @@ auto_tile_params = true
 
 [node name="Inveractive" type="TileMapLayer" parent="TilemapGenerator" unique_id=1878834651]
 y_sort_enabled = true
-tile_map_data = PackedByteArray(0, 0, 254, 255, 253, 255, 1, 0, 0, 0, 0, 0, 1, 0)
 tile_set = ExtResource("15_gg1wd")
 script = ExtResource("9_6sbh7")
 rain_material = ExtResource("10_5gv6d")
@@ -343,10 +333,6 @@ metadata/_custom_type_script = "uid://dix7wuxof1ilx"
 process_mode = 3
 script = ExtResource("20_1a5x7")
 music_stream = ExtResource("21_o34t1")
-
-[node name="ScoreCombo" type="Node" parent="." unique_id=640218957]
-script = ExtResource("30_combo")
-multiplier_curve = ExtResource("31_curve")
 
 [connection signal="changed" from="TilemapGenerator/Floor" to="TilemapGenerator/Floor" method="_on_changed"]
 [connection signal="changed" from="TilemapGenerator/Wall" to="TilemapGenerator/Wall" method="_on_changed"]

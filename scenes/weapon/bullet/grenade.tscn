@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bm8bwrhwen2wq" path="res://assets/sprites/weapon/bullet/grenade.png" id="2_x2p08"]
 [ext_resource type="Script" uid="uid://cc75f16fcemgr" path="res://scripts/weapon/damage_source.gd" id="90_dmg"]
 [ext_resource type="AudioStream" uid="uid://dw4l6kbmj2fhq" path="res://assets/audio/sfx/explosion.sfxr" id="91_snd"]
+[ext_resource type="PackedScene" path="res://scenes/weapon/effect/explosion_effect.tscn" id="92_fx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hxwj"]
 size = Vector2(5, 3)
@@ -11,30 +12,32 @@ size = Vector2(5, 3)
 [sub_resource type="CircleShape2D" id="CircleShape2D_1wgcd"]
 radius = 25.0
 
-[node name="Sprite2D (Grenade)" type="Node2D"]
+[node name="Sprite2D (Grenade)" type="Node2D" unique_id=1775845355]
 y_sort_enabled = true
 script = ExtResource("1_x2p08")
 explosion_sound = ExtResource("91_snd")
+impact_effect = ExtResource("92_fx")
 speed_range = Vector2(450, 600)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1930046604]
 texture = ExtResource("2_x2p08")
 
-[node name="Area2D (Collider)" type="Area2D" parent="."]
+[node name="Area2D (Collider)" type="Area2D" parent="." unique_id=69483701]
 collision_layer = 16
 collision_mask = 6
 
-[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)"]
+[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)" unique_id=2013183432]
 y_sort_enabled = true
 shape = SubResource("RectangleShape2D_4hxwj")
 
-[node name="Area2D (Explosion)" type="Area2D" parent="."]
+[node name="Area2D (Explosion)" type="Area2D" parent="." unique_id=712654733]
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("90_dmg")
 auto_apply = false
+armor_pierce = 0.5
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D (Explosion)"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D (Explosion)" unique_id=1782627291]
 shape = SubResource("CircleShape2D_1wgcd")
 
 [connection signal="area_entered" from="Area2D (Collider)" to="." method="_on_area_2d_area_entered"]

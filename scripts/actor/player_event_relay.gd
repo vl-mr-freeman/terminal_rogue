@@ -115,4 +115,4 @@ func _on_weapon_reload_finished() -> void:
 
 
 func _sync_reload(_duration: float, _remaining: float) -> void:
-	PlayerEvents.emit_reload_timing_changed(_bound_weapon.reload_duration, _bound_weapon.reload_remaining)
+	PlayerEvents.emit_reload_timing_changed(_bound_weapon.get_reload_duration(), _bound_weapon.get_reload_remaining())

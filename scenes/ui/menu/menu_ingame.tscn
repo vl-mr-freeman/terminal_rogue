@@ -20,8 +20,129 @@
 [ext_resource type="Texture2D" uid="uid://hq14d2tb1ckm" path="res://assets/sprites/ui/buttons/skill_button_pressed.png" id="15_pvm57"]
 [ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="22_hm5t7"]
 [ext_resource type="Texture2D" uid="uid://8vrn3p0f8iur" path="res://assets/sprites/ui/abilities/active/ability_double_fire.png" id="23_ability"]
-[ext_resource type="Script" uid="uid://cw3i3filyxets" path="res://scripts/ui/other/score_hud.gd" id="24_scorehud"]
-[ext_resource type="Material" path="res://assets/materials/rain_glitch_ui_text.tres" id="25_scoretext"]
+[ext_resource type="Shader" uid="uid://pehbr6abldqg" path="res://assets/shaders/rain_glitch.gdshader" id="24_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_added"]
+resource_local_to_scene = true
+shader = ExtResource("24_shader")
+shader_parameter/flat_sprite = true
+shader_parameter/use_vertex_color = false
+shader_parameter/rain_enabled = true
+shader_parameter/tile_w = 48.0
+shader_parameter/tile_h = 24.0
+shader_parameter/cell_h = 54.0
+shader_parameter/edge_heights = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/pixel_size = 1.0
+shader_parameter/density = 0.1250000059375
+shader_parameter/speed_min = 16.0
+shader_parameter/speed_max = 32.0
+shader_parameter/trail_min = 16.0
+shader_parameter/trail_max = 32.0
+shader_parameter/sparkle = 0.6
+shader_parameter/flicker_speed = 6.0
+shader_parameter/rain_levels = 4.0
+shader_parameter/flat_rain_amount = 0.6
+shader_parameter/head_color = Color(1, 1, 1, 1)
+shader_parameter/trail_color = Color(0.4, 0.76862746, 0.4, 1)
+shader_parameter/dim_color = Color(0.19607843, 0.39215687, 0.19607843, 1)
+shader_parameter/line_threshold = 0.5
+shader_parameter/line_boost = 0.8
+shader_parameter/fill_rain = 0.45
+shader_parameter/mask_size = Vector2i(0, 0)
+shader_parameter/mask_origin = Vector2i(0, 0)
+shader_parameter/grid_origin = Vector2(0, 0)
+shader_parameter/cell_u = Vector2(24, 12)
+shader_parameter/cell_v = Vector2(-24, 12)
+shader_parameter/ground_shift = Vector2(0, 0)
+shader_parameter/glitch_fps = 14.0
+shader_parameter/glitch_block = 1.0
+shader_parameter/tear_height = 4.0
+shader_parameter/tear_max = 12.0
+shader_parameter/tear_amount = 0.7
+shader_parameter/glitch_noise = 0.150000007125
+shader_parameter/glitch_enabled = true
+shader_parameter/glitch_edge = 0.5
+shader_parameter/glitch_curve = 1.5
+shader_parameter/edge_intensity = 0.9
+shader_parameter/glitch_lower_neighbors = false
+shader_parameter/reveal_enabled = false
+shader_parameter/reveal_center = Vector2(0, 0)
+shader_parameter/reveal_radius = 0.0
+shader_parameter/reveal_width = 3.0
+shader_parameter/debug_mode = 0
+shader_parameter/time_override = -1.0
+shader_parameter/glitch_intensity = 0.12
+shader_parameter/hit_burst = 0.0
+shader_parameter/materialize = 1.0
+shader_parameter/fx_glitch = 1.0
+shader_parameter/fx_band = 0.15
+shader_parameter/burst_boost = 0.6
+shader_parameter/dropout_amount = 0.6
+shader_parameter/echo_amount = 0.5
+shader_parameter/echo_offset = 3.0
+shader_parameter/flash_amount = 0.6
+shader_parameter/idle_chance = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_multiplier"]
+resource_local_to_scene = true
+shader = ExtResource("24_shader")
+shader_parameter/flat_sprite = true
+shader_parameter/use_vertex_color = false
+shader_parameter/rain_enabled = true
+shader_parameter/tile_w = 48.0
+shader_parameter/tile_h = 24.0
+shader_parameter/cell_h = 54.0
+shader_parameter/edge_heights = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/pixel_size = 1.0
+shader_parameter/density = 0.1250000059375
+shader_parameter/speed_min = 16.0
+shader_parameter/speed_max = 32.0
+shader_parameter/trail_min = 16.0
+shader_parameter/trail_max = 32.0
+shader_parameter/sparkle = 0.6
+shader_parameter/flicker_speed = 6.0
+shader_parameter/rain_levels = 4.0
+shader_parameter/flat_rain_amount = 0.6
+shader_parameter/head_color = Color(1, 1, 1, 1)
+shader_parameter/trail_color = Color(0.4, 0.76862746, 0.4, 1)
+shader_parameter/dim_color = Color(0.19607843, 0.39215687, 0.19607843, 1)
+shader_parameter/line_threshold = 0.5
+shader_parameter/line_boost = 0.8
+shader_parameter/fill_rain = 0.45
+shader_parameter/mask_size = Vector2i(0, 0)
+shader_parameter/mask_origin = Vector2i(0, 0)
+shader_parameter/grid_origin = Vector2(0, 0)
+shader_parameter/cell_u = Vector2(24, 12)
+shader_parameter/cell_v = Vector2(-24, 12)
+shader_parameter/ground_shift = Vector2(0, 0)
+shader_parameter/glitch_fps = 14.0
+shader_parameter/glitch_block = 1.0
+shader_parameter/tear_height = 4.0
+shader_parameter/tear_max = 12.0
+shader_parameter/tear_amount = 0.7
+shader_parameter/glitch_noise = 0.150000007125
+shader_parameter/glitch_enabled = true
+shader_parameter/glitch_edge = 0.5
+shader_parameter/glitch_curve = 1.5
+shader_parameter/edge_intensity = 0.9
+shader_parameter/glitch_lower_neighbors = false
+shader_parameter/reveal_enabled = false
+shader_parameter/reveal_center = Vector2(0, 0)
+shader_parameter/reveal_radius = 0.0
+shader_parameter/reveal_width = 3.0
+shader_parameter/debug_mode = 0
+shader_parameter/time_override = -1.0
+shader_parameter/glitch_intensity = 0.12
+shader_parameter/hit_burst = 0.0
+shader_parameter/materialize = 1.0
+shader_parameter/fx_glitch = 1.0
+shader_parameter/fx_band = 0.15
+shader_parameter/burst_boost = 0.6
+shader_parameter/dropout_amount = 0.6
+shader_parameter/echo_amount = 0.5
+shader_parameter/echo_offset = 3.0
+shader_parameter/flash_amount = 0.6
+shader_parameter/idle_chance = 0.5
 
 [node name="Control (MenuInGame)" type="Control" unique_id=902423702]
 layout_mode = 3
@@ -95,23 +216,18 @@ material = ExtResource("5_knjun")
 texture_normal = ExtResource("11_idx1i")
 texture_pressed = ExtResource("9_to44m")
 
-[node name="Control (Score)" type="Control" parent="CanvasLayer" unique_id=632790297]
+[node name="Container (Score)" type="Control" parent="CanvasLayer" unique_id=579874925]
 layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -28.0
 offset_top = 24.0
-offset_right = 28.0
+offset_bottom = 24.0
+
+[node name="Label (Score)" type="Label" parent="CanvasLayer/Container (Score)" unique_id=1692040312]
+layout_mode = 0
 offset_bottom = 42.0
 grow_horizontal = 2
-script = ExtResource("24_scorehud")
-
-[node name="Label (Score)" type="Label" parent="CanvasLayer/Control (Score)" unique_id=730112451]
-material = ExtResource("25_scoretext")
-layout_mode = 0
-offset_right = 55.0
-offset_bottom = 18.0
 theme_override_colors/font_color = Color(0.5372549, 0.8, 0.5372549, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
@@ -119,31 +235,28 @@ theme_override_fonts/font = ExtResource("22_hm5t7")
 theme_override_font_sizes/font_size = 17
 text = "0000"
 
-[node name="Label (Added Score)" type="Label" parent="CanvasLayer/Control (Score)" unique_id=492711830]
-material = ExtResource("25_scoretext")
+[node name="Label (Added Score)" type="Label" parent="CanvasLayer/Container (Score)" unique_id=1127026385]
+visible = false
+material = SubResource("ShaderMaterial_added")
 layout_mode = 0
-offset_left = 61.0
-offset_right = 100.0
-offset_bottom = 18.0
+offset_bottom = 42.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("22_hm5t7")
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 14
 text = "+0"
 
-[node name="Label (Multiplier)" type="Label" parent="CanvasLayer/Control (Score)" unique_id=156482273]
-material = ExtResource("25_scoretext")
+[node name="Label (Multiplier)" type="Label" parent="CanvasLayer/Container (Score)" unique_id=72226127]
+visible = false
+material = SubResource("ShaderMaterial_multiplier")
 layout_mode = 0
-offset_left = 61.0
-offset_top = -7.0
-offset_right = 96.0
-offset_bottom = 5.0
+offset_bottom = 42.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
+theme_override_constants/outline_size = 1
 theme_override_fonts/font = ExtResource("22_hm5t7")
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 10
 text = "x1.0"
 
 [node name="Container (Buttons)" type="Container" parent="CanvasLayer" unique_id=1327190045]

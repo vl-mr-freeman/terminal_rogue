@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://d1w57o3f5434k"]
 
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_qdf1t"]
-[ext_resource type="PackedScene" uid="uid://86gukhbcc4xq" path="res://scenes/weapon/bullet/medium_bullet.tscn" id="2_qdf1t"]
+[ext_resource type="PackedScene" path="res://scenes/weapon/bullet/pioner_bullet.tscn" id="2_qdf1t"]
 [ext_resource type="Texture2D" uid="uid://woqiyd5wojda" path="res://assets/sprites/weapon/pioner.png" id="4_qdf1t"]
 [ext_resource type="AudioStream" uid="uid://ev14aoka3du8" path="res://assets/audio/weapon/shoot_pioner.sfxr" id="5_0pnvv"]
 [ext_resource type="AudioStream" uid="uid://eilwrhp1hpwu" path="res://assets/audio/weapon/reload_pioner.sfxr" id="reload_pioner"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/muzzle_flash.png" id="91_flash"]
 
-[node name="Weapon (Pioner)" type="Node2D" groups=["Weapon"]]
+[node name="Weapon (Pioner)" type="Node2D" unique_id=1425259002 groups=["Weapon"]]
 y_sort_enabled = true
 script = ExtResource("1_qdf1t")
 fire_rate = 0.15
-magazine_size = 20
+ammo = 20
 reload_time = 0.8
 spread = 3.0
 bullet_scene = ExtResource("2_qdf1t")
@@ -18,8 +19,13 @@ shoot_sound = ExtResource("5_0pnvv")
 reload_sound = ExtResource("reload_pioner")
 scene_path = "res://scenes/weapon/pioner.tscn"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1448867729]
 texture = ExtResource("4_qdf1t")
 
-[node name="Marker2D (Muzzle)" type="Marker2D" parent="."]
+[node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=791818704]
 position = Vector2(28, -1)
+
+[node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("91_flash")
+
