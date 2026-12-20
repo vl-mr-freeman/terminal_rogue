@@ -17,6 +17,11 @@ var _protection_max := 0.0
 var _weapon_paths: Array[String] = []
 var _room_index := 0
 var _has_player_state := false
+var _debug_session := false
+
+func begin_debug_session() -> void:
+		# Сохраняем прежний чекпоинт до перезагрузки сцены, включая смерть.
+		_debug_session = true
 
 func _enter_tree() -> void:
 		GameEvents.room_generated.connect(_on_room_generated)
@@ -63,6 +68,8 @@ func _on_player_died() -> void:
 		SaveEvents.delete_requested.emit()
 
 func _on_save_requested() -> void:
+		if _debug_session:
+				return
 		var save_data := SaveData.new()
 		save_data._room_count = _room_index
 		save_data._player_health = _health_current
@@ -77,5 +84,7 @@ func _on_save_requested() -> void:
 		SaveEvents.saved.emit()
 
 func _on_delete_requested() -> void:
+		if _debug_session:
+				return
 		SaveLoad.delete()
 		SaveEvents.deleted.emit()

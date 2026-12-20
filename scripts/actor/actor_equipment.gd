@@ -179,6 +179,31 @@ func pickup_weapon(weapon: Weapon) -> void:
                 _update_weapon_visibility()
                 weapons_changed.emit(get_current_weapons())
 
+## Выдача нового экземпляра без выброса. При двойной стрельбе
+## заменяем передний ствол, боезапас которого отображает HUD.
+func equip_new_weapon(weapon: Weapon) -> bool:
+                if max_weapons <= 0 or weapon == null or weapon.get_parent() != null:
+                                return false
+                if weapon_count() < max_weapons:
+                                add_child(weapon)
+                                weapon.set_pickable(true)
+                                pickup_weapon(weapon)
+                                return true
+                if _current_weapons.is_empty():
+                                return false
+
+                var slot := _current_weapons[0]
+                var previous := _weapons[slot]
+                pickup_marker_front.add_child(weapon)
+                weapon.set_pickable(false)
+                _weapons[slot] = weapon
+                previous.hide()
+                previous.queue_free()
+                _update_weapon_visibility()
+                weapons_changed.emit(get_current_weapons())
+                return true
+
+
 func switch_to_next_weapon() -> void:
                 if _weapons.is_empty():
                                 return
