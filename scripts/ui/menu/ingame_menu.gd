@@ -12,6 +12,7 @@ class_name InGameMenu extends MenuScreen
 
 var _reloading := false
 var _reload_tween: Tween
+var _dimmed_icons: Dictionary[Texture2D, Texture2D] = {}
 
 func _ready() -> void:
 		super._ready()
@@ -87,8 +88,23 @@ func _on_passive_changed(passive_id: String, active: bool) -> void:
 		if passive_id.is_empty():
 			_passive_icon.texture = null
 			return
-		_passive_icon.texture = load("res://assets/sprites/abilities/passive_%s.png" % passive_id)
-		_passive_icon.modulate = Color.WHITE if active else Color(1.0, 1.0, 1.0, 0.35)
+		var icon := load("res://assets/sprites/abilities/passive_%s.png" % passive_id) as Texture2D
+		_passive_icon.texture = icon if active else _dimmed_icon(icon)
+
+func _dimmed_icon(icon: Texture2D) -> Texture2D:
+		# rain_glitch читает альфу текстуры напрямую, игнорируя modulate.
+		if not _dimmed_icons.has(icon):
+				var image := icon.get_image()
+				if image.is_compressed():
+						image.decompress()
+				image.convert(Image.FORMAT_RGBA8)
+				for y in image.get_height():
+						for x in image.get_width():
+								var pixel := image.get_pixel(x, y)
+								pixel.a *= 0.35
+								image.set_pixel(x, y, pixel)
+				_dimmed_icons[icon] = ImageTexture.create_from_image(image)
+		return _dimmed_icons[icon]
 
 func _on_player_died() -> void:
 		MenuEvents.menu_requested.emit(MenuEvents.Type.GAMEOVER, false)

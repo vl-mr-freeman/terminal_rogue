@@ -201,4 +201,6 @@ caret_blink = true
 
 [connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Master)/MasterVolume" to="." method="_on_volume_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Music)/MusicVolume" to="." method="_on_music_volume_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Effects)/EffectsVolume" to="." method="_on_effects_volume_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)/VibrationVolume" to="." method="_on_vibration_value_changed"]
 [connection signal="text_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)/NicknameFrame/NicknameEdit" to="." method="_on_nickname_text_changed"]

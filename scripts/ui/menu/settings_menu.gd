@@ -16,15 +16,13 @@ const COLOR_NICK_WHITE := Color(1.0, 1.0, 1.0)
 func _ready() -> void:
                 super._ready()
                 AudioServer.set_bus_layout(self.bus_layout)
-                var load_data := SaveLoad.load_data()
-                if load_data:
-                                master_volume.value = SaveLoad.get_master_volume()
-                                AudioServer.set_bus_volume_db(0, linear_to_db(master_volume.value))
-                                music_volume.value = SaveLoad.get_music_volume()
-                                AudioServer.set_bus_volume_db(1, linear_to_db(music_volume.value))
-                                effects_volume.value = SaveLoad.get_vfx_volume()
-                                AudioServer.set_bus_volume_db(2, linear_to_db(effects_volume.value))
-                                vibration.value = SaveLoad.get_vibration_strength()
+                master_volume.set_value_no_signal(SaveLoad.get_master_volume())
+                music_volume.set_value_no_signal(SaveLoad.get_music_volume())
+                effects_volume.set_value_no_signal(SaveLoad.get_vfx_volume())
+                vibration.set_value_no_signal(SaveLoad.get_vibration_strength())
+                _apply_volume(0, master_volume.value)
+                _apply_volume(1, music_volume.value)
+                _apply_volume(2, effects_volume.value)
                 # Ник показываем СРАЗУ: если игрок его не менял — дефолтный
                 # сгенерированный (PlayerXXXX). device_id при смене ника не меняется:
                 # это просто удобное отображение для других игроков.
@@ -62,17 +60,25 @@ func _commit_nickname() -> void:
                 nickname_edit.text = LeaderboardClient.player_name
                 nickname_edit.add_theme_color_override("font_color", COLOR_NICK_GREEN)
 
+func _apply_volume(bus: int, value: float) -> void:
+                AudioServer.set_bus_volume_db(bus, linear_to_db(value) if value > 0.0 else -80.0)
+                AudioServer.set_bus_mute(bus, value == 0.0)
+
+
 func _on_volume_value_changed(value: float) -> void:
                 SaveLoad.update_settings(value)
-                AudioServer.set_bus_volume_db(0, linear_to_db(value))
+                master_volume.set_value_no_signal(SaveLoad.get_master_volume())
+                _apply_volume(0, master_volume.value)
 
 func _on_music_volume_value_changed(value: float) -> void:
                 SaveLoad.update_settings(-1.0, value)
-                AudioServer.set_bus_volume_db(1, linear_to_db(value))
+                music_volume.set_value_no_signal(SaveLoad.get_music_volume())
+                _apply_volume(1, music_volume.value)
 
 func _on_effects_volume_value_changed(value: float) -> void:
                 SaveLoad.update_settings(-1.0, -1.0, value)
-                AudioServer.set_bus_volume_db(2, linear_to_db(value))
+                effects_volume.set_value_no_signal(SaveLoad.get_vfx_volume())
+                _apply_volume(2, effects_volume.value)
 
 func _on_vibration_value_changed(value: float) -> void:
                 SaveLoad.update_settings(-1.0, -1.0, -1.0, value)

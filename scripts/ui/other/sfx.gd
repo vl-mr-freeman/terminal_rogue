@@ -59,7 +59,7 @@ func play_at(stream: AudioStream, at_global_position: Vector2,
 		return
 	var player := AudioStreamPlayer2D.new()
 	player.stream = stream
-	player.bus = &"Master"
+	player.bus = &"VFX"
 	player.volume_db = volume_db
 	player.pitch_scale = randf_range(pitch_range.x, pitch_range.y)
 	world.add_child(player)
@@ -76,7 +76,7 @@ func play_music(stream: AudioStream, volume_db := 0.0) -> void:
 		return
 	if _music == null:
 		_music = AudioStreamPlayer.new()
-		_music.bus = &"Master"
+		_music.bus = &"Music"
 		# Музыка живёт при любой паузе/time_scale (menu_main и т.п.).
 		_music.process_mode = Node.PROCESS_MODE_ALWAYS
 		add_child(_music)
