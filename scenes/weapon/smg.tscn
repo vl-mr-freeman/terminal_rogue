@@ -6,11 +6,11 @@
 [ext_resource type="AudioStream" uid="uid://rw24dbyxserx" path="res://assets/audio/weapon/shoot_smg.sfxr" id="5_kk7gt"]
 [ext_resource type="AudioStream" uid="uid://cnphbmnrdfw8y" path="res://assets/audio/weapon/reload_smg.sfxr" id="reload_smg"]
 
-[node name="Weapon (smg)" type="Node2D" unique_id=1869922932 groups=["Weapon"]]
+[node name="Weapon (smg)" type="Node2D" groups=["Weapon"]]
 y_sort_enabled = true
 script = ExtResource("1_cqjml")
 fire_rate = 0.12
-ammo = 25
+magazine_size = 25
 reload_time = 1.0
 spread = 2.0
 bullet_scene = ExtResource("2_u2r4n")
@@ -18,10 +18,10 @@ shoot_sound = ExtResource("5_kk7gt")
 reload_sound = ExtResource("reload_smg")
 scene_path = "res://scenes/weapon/smg.tscn"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1560476947]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("4_cqjml")
 
-[node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=714206041]
+[node name="Marker2D (Muzzle)" type="Marker2D" parent="."]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(28, -2)

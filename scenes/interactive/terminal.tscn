@@ -34,13 +34,20 @@
 [ext_resource type="PackedScene" uid="uid://d4g5y1mxufcyy" path="res://scenes/weapon/snipe.tscn" id="28_4mts6"]
 [ext_resource type="Texture2D" uid="uid://btvba6tu23aeg" path="res://assets/sprites/weapon/launcher.png" id="29_6ual0"]
 [ext_resource type="PackedScene" uid="uid://x7ebogyk3nuj" path="res://scenes/weapon/launcher.tscn" id="30_gmnsf"]
-[ext_resource type="Texture2D" uid="uid://caxdwe4pxeb3f" path="res://assets/sprites/abilities/passive/passive_01.png" id="PassiveIcon_01"]
-[ext_resource type="Texture2D" uid="uid://7axtcc55r5a2" path="res://assets/sprites/abilities/passive/passive_02.png" id="PassiveIcon_02"]
-[ext_resource type="Texture2D" uid="uid://ds1ott8wjk4rx" path="res://assets/sprites/abilities/passive/passive_03.png" id="PassiveIcon_03"]
-[ext_resource type="Texture2D" uid="uid://bd3j6jjlhsb0t" path="res://assets/sprites/abilities/passive/passive_04.png" id="PassiveIcon_04"]
-[ext_resource type="Texture2D" uid="uid://blpyj6itjbs04" path="res://assets/sprites/abilities/passive/passive_05.png" id="PassiveIcon_05"]
-[ext_resource type="Texture2D" uid="uid://c87kpugkbyuoi" path="res://assets/sprites/abilities/passive/passive_06.png" id="PassiveIcon_06"]
-[ext_resource type="Texture2D" uid="uid://dm1ymdtnugxnn" path="res://assets/sprites/abilities/passive/passive_07.png" id="PassiveIcon_07"]
+[ext_resource type="Texture2D" uid="uid://caxdwe4pxeb3f" path="res://assets/sprites/abilities/passive/passive_speed_boost.png" id="PassiveIcon_01"]
+[ext_resource type="Texture2D" uid="uid://7axtcc55r5a2" path="res://assets/sprites/abilities/passive/passive_vampirism.png" id="PassiveIcon_02"]
+[ext_resource type="Texture2D" uid="uid://ds1ott8wjk4rx" path="res://assets/sprites/abilities/passive/passive_shield_restore.png" id="PassiveIcon_03"]
+[ext_resource type="Texture2D" uid="uid://bd3j6jjlhsb0t" path="res://assets/sprites/abilities/passive/passive_death_explosion.png" id="PassiveIcon_04"]
+[ext_resource type="Texture2D" uid="uid://blpyj6itjbs04" path="res://assets/sprites/abilities/passive/passive_wounded_speed.png" id="PassiveIcon_05"]
+[ext_resource type="Texture2D" uid="uid://c87kpugkbyuoi" path="res://assets/sprites/abilities/passive/passive_berserk.png" id="PassiveIcon_06"]
+[ext_resource type="Texture2D" uid="uid://dm1ymdtnugxnn" path="res://assets/sprites/abilities/passive/passive_fast_cooldown.png" id="PassiveIcon_07"]
+[ext_resource type="PackedScene" uid="uid://8fqkbnn7tlit" path="res://scenes/actor/abilities/passives/passive_speed_boost.tscn" id="PassiveScene_01"]
+[ext_resource type="PackedScene" uid="uid://belc2305osqkn" path="res://scenes/actor/abilities/passives/passive_vampirism.tscn" id="PassiveScene_02"]
+[ext_resource type="PackedScene" uid="uid://2al0ggbka8x2" path="res://scenes/actor/abilities/passives/passive_shield_restore.tscn" id="PassiveScene_03"]
+[ext_resource type="PackedScene" uid="uid://8clsdsg8dmvl" path="res://scenes/actor/abilities/passives/passive_death_explosion.tscn" id="PassiveScene_04"]
+[ext_resource type="PackedScene" uid="uid://ca8jxiiv0ec27" path="res://scenes/actor/abilities/passives/passive_wounded_speed.tscn" id="PassiveScene_05"]
+[ext_resource type="PackedScene" uid="uid://cppsk1iudgxxe" path="res://scenes/actor/abilities/passives/passive_berserk.tscn" id="PassiveScene_06"]
+[ext_resource type="PackedScene" uid="uid://cnjgpyremex32" path="res://scenes/actor/abilities/passives/passive_fast_cooldown.tscn" id="PassiveScene_07"]
 
 [sub_resource type="Resource" id="Resource_wmnmg"]
 script = ExtResource("2_2y75x")
@@ -137,6 +144,7 @@ metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
 [sub_resource type="Resource" id="Passive_01"]
 resource_name = "Passive 01"
 script = ExtResource("2_2y75x")
+passive_scene = ExtResource("PassiveScene_01")
 icon = ExtResource("PassiveIcon_01")
 rarity = ExtResource("9_i23fb")
 category = 1
@@ -145,6 +153,7 @@ reward_id = "01"
 [sub_resource type="Resource" id="Passive_02"]
 resource_name = "Passive 02"
 script = ExtResource("2_2y75x")
+passive_scene = ExtResource("PassiveScene_02")
 icon = ExtResource("PassiveIcon_02")
 rarity = ExtResource("5_hwh0y")
 category = 1
@@ -153,6 +162,7 @@ reward_id = "02"
 [sub_resource type="Resource" id="Passive_03"]
 resource_name = "Passive 03"
 script = ExtResource("2_2y75x")
+passive_scene = ExtResource("PassiveScene_03")
 icon = ExtResource("PassiveIcon_03")
 rarity = ExtResource("9_i23fb")
 category = 1
@@ -161,6 +171,7 @@ reward_id = "03"
 [sub_resource type="Resource" id="Passive_04"]
 resource_name = "Passive 04"
 script = ExtResource("2_2y75x")
+passive_scene = ExtResource("PassiveScene_04")
 icon = ExtResource("PassiveIcon_04")
 rarity = ExtResource("27_8tald")
 category = 1
@@ -169,6 +180,7 @@ reward_id = "04"
 [sub_resource type="Resource" id="Passive_05"]
 resource_name = "Passive 05"
 script = ExtResource("2_2y75x")
+passive_scene = ExtResource("PassiveScene_05")
 icon = ExtResource("PassiveIcon_05")
 rarity = ExtResource("5_hwh0y")
 category = 1
@@ -177,6 +189,7 @@ reward_id = "05"
 [sub_resource type="Resource" id="Passive_06"]
 resource_name = "Passive 06"
 script = ExtResource("2_2y75x")
+passive_scene = ExtResource("PassiveScene_06")
 icon = ExtResource("PassiveIcon_06")
 rarity = ExtResource("22_1ejq1")
 category = 1
@@ -185,6 +198,7 @@ reward_id = "06"
 [sub_resource type="Resource" id="Passive_07"]
 resource_name = "Passive 07"
 script = ExtResource("2_2y75x")
+passive_scene = ExtResource("PassiveScene_07")
 icon = ExtResource("PassiveIcon_07")
 rarity = ExtResource("9_i23fb")
 category = 1
@@ -206,29 +220,29 @@ shader_parameter/blink_intensity = 0.0
 shader_parameter/outline_thickness = 1.0
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_5xjwb"]
-points = PackedVector2Array(-24, -1, 0, 12, 24, -1, 0, -12)
+points = PackedVector2Array(-23, 0, 0, 12, 23, 0, 0, -12)
 
-[node name="Terminal" type="Node2D" unique_id=1750126964 groups=["Interactive"]]
+[node name="Terminal" type="Node2D" unique_id=1836913480 groups=["Interactive"]]
 y_sort_enabled = true
 script = ExtResource("1_vs6ym")
 loot_table = Array[ExtResource("2_2y75x")]([SubResource("Resource_wmnmg"), SubResource("Resource_h4jlt"), SubResource("Resource_ljdt1"), SubResource("Resource_m6xkt"), SubResource("Resource_mej3f"), SubResource("Resource_ga4cl"), SubResource("Resource_hwh0y"), SubResource("Resource_w1dli"), SubResource("Resource_4x3dr"), SubResource("Resource_83iny"), SubResource("Resource_4mts6"), SubResource("Resource_6ual0"), SubResource("Passive_01"), SubResource("Passive_02"), SubResource("Passive_03"), SubResource("Passive_04"), SubResource("Passive_05"), SubResource("Passive_06"), SubResource("Passive_07"), SubResource("Active_makedonian")])
 
-[node name="Sprite2D (Terminal)" type="Sprite2D" parent="." unique_id=332748585]
+[node name="Sprite2D (Terminal)" type="Sprite2D" parent="." unique_id=1789107964]
 material = ExtResource("1_sy66w")
 position = Vector2(0, -8)
 texture = ExtResource("1_m430i")
 offset = Vector2(0, -8)
 
-[node name="Sprite2D (Outline)" type="Sprite2D" parent="Sprite2D (Terminal)" unique_id=288771001]
+[node name="Sprite2D (Outline)" type="Sprite2D" parent="Sprite2D (Terminal)" unique_id=606928799]
 visible = false
 show_behind_parent = true
 material = SubResource("ShaderMaterial_outline")
 texture = ExtResource("1_m430i")
 offset = Vector2(0, -8)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=814860820]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=347884552]
 collision_layer = 10
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=629435199]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1095348760]
 shape = SubResource("ConvexPolygonShape2D_5xjwb")

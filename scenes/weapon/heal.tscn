@@ -53,32 +53,32 @@ _data = {
 &"RESET": SubResource("Animation_c5jdn")
 }
 
-[node name="Heal" type="Node2D" unique_id=7338245]
+[node name="Heal" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_mcyp3")
 heal = 125
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2051154746]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = 1
 material = SubResource("ShaderMaterial_ly1a2")
 texture = ExtResource("2_mcyp3")
 
-[node name="Area2D (Collider)" type="Area2D" parent="." unique_id=731757503]
+[node name="Area2D (Collider)" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)" unique_id=1119974586]
+[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)"]
 position = Vector2(0, 0.5)
 shape = SubResource("CircleShape2D_gosym")
 
-[node name="Shadow" type="Sprite2D" parent="." unique_id=752905250]
+[node name="Shadow" type="Sprite2D" parent="."]
 z_as_relative = false
 y_sort_enabled = true
 position = Vector2(0, -4)
 texture = ExtResource("4_42hot")
 offset = Vector2(0, 8)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1275229691]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries/ = SubResource("AnimationLibrary_i4cfg")
 autoplay = &"Idle"
 

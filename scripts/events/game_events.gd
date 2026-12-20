@@ -1,52 +1,61 @@
 extends Node
-## Факты игрового цикла, пересекающие границы компонентов.
-## Каждый сигнал — свершившийся факт в прошедшем времени.
 
-## Комната проявилась из глитчей и готова (первая при старте или
-## очередная после перегенерации). Слушают TilemapEnemySpawner
-## (начать бой), SaveFlow (чекпоинт).
 signal room_generated(room_index: int, center_world: Vector2, spawn_points: Array[Vector2])
 
-## Игрок простоял на trigger hold_time секунд — генератор мира
-## создаёт/пересоздаёт комнату, после чего прилетит room_generated.
 signal battle_requested()
 
-## Все волны текущей комнаты зачищены — триггер возвращается из глитчей.
 signal room_cleared()
 
-signal terminal_consumed()
+signal terminal_requested(terminal: Node2D)
 
-## Враг уничтожен. Примитивная схема очков: источник урона не важен,
-## слушает PlayerScore (+10 за каждого). Смерть врага излучает EnemyLifecycle (жизненный цикл сцены врага).
+signal terminal_prize_granted(offer: TerminalLootEntry, bet: TerminalLootEntry)
+
 signal enemy_killed()
 
-## ── Блокировка геймплея (menu_main на старте игры) ────────────────────
-
-## Игра запущена БЕЗ паузы: время идёт, мир живёт, но инпут игрока и
-## игровые активности (спавн врагов и т.п.) заморожены, пока открыт
-## menu_main. Слушают PlayerInput (инпут) и TilemapEnemySpawner (бой).
 signal gameplay_locked()
 
-## Игрок нажал Play — геймплей разблокирован, бой в первой комнате
-## стартует (если она уже проявилась).
 signal gameplay_unlocked()
 
-## ── Плавный выход и перезапуск (через испарение мира) ─────────────────
-
-## Нажата кнопка выхода (quit_button в menu_pause). Menu растворяет ВСЕ
-## видимые меню (базовое и оверлей) в глитчах и просит мир испариться.
 signal quit_requested()
 
-## Нажата кнопка retry или истёк таймер автоперезапуска (menu_gameover).
-## Работает так же, как quit: меню и мир растворяются в глитчах, затем
-## сцена спокойно перезагружается (см. Menu._fade_menus_and_evaporate).
 signal restart_requested()
 
-## Мир должен испариться в глитчах (карта, игрок, враги, предметы).
-## Слушает TileMapGenerator: сжимает reveal-радиусы комнаты/площадки/
-## терминала и испаряет актёров, затем шлёт world_evaporated.
 signal world_evaporate_requested()
 
-## Весь мир испарился — можно спокойно перезагрузить сцену. На новой
-## сцене menu_main, игрок и окружение плавно проявятся из глитчей.
 signal world_evaporated()
+
+func emit_room_generated(room_index: int, center_world: Vector2, spawn_points: Array[Vector2]) -> void:
+        room_generated.emit(room_index, center_world, spawn_points)
+
+func emit_battle_requested() -> void:
+        battle_requested.emit()
+
+func emit_room_cleared() -> void:
+        room_cleared.emit()
+
+func emit_terminal_requested(terminal: Node2D) -> void:
+        terminal_requested.emit(terminal)
+
+func emit_terminal_prize_granted(offer: TerminalLootEntry, bet: TerminalLootEntry) -> void:
+        terminal_prize_granted.emit(offer, bet)
+
+func emit_enemy_killed() -> void:
+        enemy_killed.emit()
+
+func emit_gameplay_locked() -> void:
+        gameplay_locked.emit()
+
+func emit_gameplay_unlocked() -> void:
+        gameplay_unlocked.emit()
+
+func emit_quit_requested() -> void:
+        quit_requested.emit()
+
+func emit_restart_requested() -> void:
+        restart_requested.emit()
+
+func emit_world_evaporate_requested() -> void:
+        world_evaporate_requested.emit()
+
+func emit_world_evaporated() -> void:
+        world_evaporated.emit()

@@ -16,7 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://cnhutmiyh70pv" path="res://assets/audio/ui/tick.sfxr" id="13_ejn17"]
 [ext_resource type="Script" uid="uid://qgw7u2vj1c0c" path="res://scripts/ui/menu/terminal_inventory_row.gd" id="14_invwheel"]
 
-[node name="Control (MenuTerminal)" type="Control" unique_id=192548198 groups=["TerminalMenu"]]
+[node name="Control (MenuTerminal)" type="Control"]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 8
@@ -28,9 +28,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6p3nf")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482535323]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="TerminalBackground" type="TextureRect" parent="CanvasLayer" unique_id=1892557167]
+[node name="TerminalBackground" type="TextureRect" parent="CanvasLayer"]
 material = ExtResource("2_eoh5w")
 anchors_preset = 8
 anchor_left = 0.5
@@ -45,7 +45,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_6p3nf")
 
-[node name="InventoryRow" type="Control" parent="CanvasLayer" unique_id=254501001]
+[node name="InventoryRow" type="Control" parent="CanvasLayer"]
 material = ExtResource("10_1x1qi")
 layout_mode = 3
 anchors_preset = 8
@@ -64,7 +64,7 @@ script = ExtResource("14_invwheel")
 slot_frame_texture = ExtResource("12_ejn17")
 selected_frame_texture = ExtResource("9_bynhf")
 
-[node name="Wheel" type="Control" parent="CanvasLayer" unique_id=1019063344]
+[node name="Wheel" type="Control" parent="CanvasLayer"]
 material = ExtResource("10_1x1qi")
 layout_mode = 3
 anchors_preset = 8
@@ -83,7 +83,7 @@ slot_frame_texture = ExtResource("12_ejn17")
 spin_sound = ExtResource("12_51eq0")
 tick_sound = ExtResource("13_ejn17")
 
-[node name="TextureRect (Selected)" type="TextureRect" parent="CanvasLayer" unique_id=327107978]
+[node name="TextureRect (Selected)" type="TextureRect" parent="CanvasLayer"]
 custom_minimum_size = Vector2(46, 46)
 custom_maximum_size = Vector2(46, 46)
 anchors_preset = 8
@@ -100,7 +100,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("9_bynhf")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=963238892]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
 custom_minimum_size = Vector2(92, 42)
 custom_maximum_size = Vector2(92, 42)
 anchors_preset = 8
@@ -115,12 +115,12 @@ offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TouchScreenButton (Play)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=756544693]
+[node name="TouchScreenButton (Play)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
 material = ExtResource("4_ootia")
 texture_normal = ExtResource("5_pl3mh")
 texture_pressed = ExtResource("6_bynhf")
 
-[node name="TouchScreenButton (Cancel)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=1173040405]
+[node name="TouchScreenButton (Cancel)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
 material = ExtResource("4_ootia")
 position = Vector2(50, 0)
 texture_normal = ExtResource("7_cancel")

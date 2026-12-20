@@ -61,7 +61,6 @@ use_texture_padding = false
 1:4/0/y_sort_origin = -20
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_cnrs8"]
-resource_name = "Scenes"
 scenes/1/scene = ExtResource("3_spqi5")
 scenes/2/scene = ExtResource("4_ypet4")
 

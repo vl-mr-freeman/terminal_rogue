@@ -1,0 +1,10 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/other/sfx.gd" id="1_sfx"]
+[ext_resource type="AudioStream" uid="uid://cvansj1carqg4" path="res://assets/audio/ui/button_pressed.sfxr" id="2_press"]
+[ext_resource type="AudioStream" uid="uid://daf0m4ohktjol" path="res://assets/audio/ui/button_released.sfxr" id="3_release"]
+
+[node name="Sfx" type="Node"]
+script = ExtResource("1_sfx")
+press_sound = ExtResource("2_press")
+release_sound = ExtResource("3_release")

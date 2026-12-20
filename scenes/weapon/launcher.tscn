@@ -6,11 +6,11 @@
 [ext_resource type="AudioStream" uid="uid://bfiqc0x1udand" path="res://assets/audio/weapon/shoot_launcher.sfxr" id="5_lpp5c"]
 [ext_resource type="AudioStream" uid="uid://ea0kt3xm86bv" path="res://assets/audio/weapon/reload_launcher.sfxr" id="reload_launcher"]
 
-[node name="Weapon (Launcher)" type="Node2D" unique_id=736353347 groups=["Weapon"]]
+[node name="Weapon (Launcher)" type="Node2D" groups=["Weapon"]]
 y_sort_enabled = true
 script = ExtResource("1_jk5jc")
 fire_rate = 1.0
-ammo = 1
+magazine_size = 1
 reload_time = 1.0
 spread = 5.0
 bullet_scene = ExtResource("2_jk5jc")
@@ -18,10 +18,10 @@ shoot_sound = ExtResource("5_lpp5c")
 reload_sound = ExtResource("reload_launcher")
 scene_path = "res://scenes/weapon/launcher.tscn"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1007649859]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("4_jk5jc")
 
-[node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1586789652]
+[node name="Marker2D (Muzzle)" type="Marker2D" parent="."]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(28, -2)

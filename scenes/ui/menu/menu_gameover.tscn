@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dnsp6o85aip6o" path="res://assets/sprites/ui/buttons/ads_button.png" id="6_5by3u"]
 [ext_resource type="Texture2D" uid="uid://u8ojew4jpr2o" path="res://assets/sprites/ui/buttons/ads_button_pressed.png" id="7_q742b"]
 
-[node name="Control (MenuGameover)" type="Control" unique_id=192548198]
+[node name="Control (MenuGameover)" type="Control"]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 8
@@ -22,9 +22,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_re26l")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482535323]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="GameoverBackground" type="TextureRect" parent="CanvasLayer" unique_id=1892557167]
+[node name="GameoverBackground" type="TextureRect" parent="CanvasLayer"]
 material = ExtResource("2_dvidh")
 anchors_preset = 8
 anchor_left = 0.5
@@ -39,7 +39,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_th27l")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer" unique_id=1452609548]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer"]
 material = ExtResource("4_th27l")
 anchors_preset = 8
 anchor_left = 0.5
@@ -55,14 +55,14 @@ grow_vertical = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="Rows" type="VBoxContainer" parent="CanvasLayer/ScrollContainer" unique_id=1683961273]
+[node name="Rows" type="VBoxContainer" parent="CanvasLayer/ScrollContainer"]
 custom_minimum_size = Vector2(298, 166)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 theme_override_constants/separation = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=120403240]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
 custom_minimum_size = Vector2(92, 42)
 custom_maximum_size = Vector2(92, 42)
 anchors_preset = 8
@@ -77,12 +77,12 @@ offset_bottom = 96.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TouchScreenButton (Resume)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=1726236470]
+[node name="TouchScreenButton (Resume)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
 material = ExtResource("4_dvidh")
 texture_normal = ExtResource("4_eq1ft")
 texture_pressed = ExtResource("5_aoe7j")
 
-[node name="TextureProgressBar (Ads)" type="TextureProgressBar" parent="CanvasLayer/HBoxContainer" unique_id=1861951993]
+[node name="TextureProgressBar (Ads)" type="TextureProgressBar" parent="CanvasLayer/HBoxContainer"]
 custom_minimum_size = Vector2(42, 42)
 custom_maximum_size = Vector2(42, 42)
 layout_mode = 2
@@ -95,18 +95,15 @@ fill_mode = 3
 texture_under = ExtResource("6_5by3u")
 texture_progress = ExtResource("7_q742b")
 
-[node name="TouchScreenButton (Ads)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=953742543]
+[node name="TouchScreenButton (Ads)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
 material = ExtResource("4_dvidh")
 position = Vector2(50, 0)
 texture_normal = ExtResource("6_5by3u")
 texture_pressed = ExtResource("7_q742b")
 
-[node name="Timer" type="Timer" parent="." unique_id=727236886]
+[node name="Timer" type="Timer" parent="."]
 wait_time = 5.0
 one_shot = true
 
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Resume)" to="." method="_on_touch_screen_button_resume_pressed"]
 [connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Resume)" to="." method="_on_touch_screen_button_resume_released"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Ads)" to="." method="_on_touch_screen_button_ads_pressed"]
 [connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Ads)" to="." method="_on_touch_screen_button_ads_released"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

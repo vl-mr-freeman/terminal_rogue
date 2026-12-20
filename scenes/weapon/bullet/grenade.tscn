@@ -11,30 +11,30 @@ size = Vector2(5, 3)
 [sub_resource type="CircleShape2D" id="CircleShape2D_1wgcd"]
 radius = 25.0
 
-[node name="Sprite2D (Grenade)" type="Node2D" unique_id=1775845355]
+[node name="Sprite2D (Grenade)" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_x2p08")
 explosion_sound = ExtResource("91_snd")
 speed_range = Vector2(450, 600)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1930046604]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_x2p08")
 
-[node name="Area2D (Collider)" type="Area2D" parent="." unique_id=69483701]
+[node name="Area2D (Collider)" type="Area2D" parent="."]
 collision_layer = 16
 collision_mask = 6
 
-[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)" unique_id=2013183432]
+[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)"]
 y_sort_enabled = true
 shape = SubResource("RectangleShape2D_4hxwj")
 
-[node name="Area2D (Explosion)" type="Area2D" parent="." unique_id=712654733]
+[node name="Area2D (Explosion)" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("90_dmg")
 auto_apply = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D (Explosion)" unique_id=1782627291]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D (Explosion)"]
 shape = SubResource("CircleShape2D_1wgcd")
 
 [connection signal="area_entered" from="Area2D (Collider)" to="." method="_on_area_2d_area_entered"]

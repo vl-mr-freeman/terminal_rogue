@@ -6,11 +6,11 @@
 [ext_resource type="AudioStream" uid="uid://bv76fiu0j8hlk" path="res://assets/audio/weapon/shoot_uzi.sfxr" id="5_amcgn"]
 [ext_resource type="AudioStream" uid="uid://b8sv0b0ljxkxe" path="res://assets/audio/weapon/reload_uzi.sfxr" id="reload_uzi"]
 
-[node name="Weapon (uzi)" type="Node2D" unique_id=1937471287 groups=["Weapon"]]
+[node name="Weapon (uzi)" type="Node2D" groups=["Weapon"]]
 y_sort_enabled = true
 script = ExtResource("1_22hi3")
 fire_rate = 0.1
-ammo = 25
+magazine_size = 25
 reload_time = 1.0
 spread = 5.0
 bullet_scene = ExtResource("2_amcgn")
@@ -18,10 +18,10 @@ shoot_sound = ExtResource("5_amcgn")
 reload_sound = ExtResource("reload_uzi")
 scene_path = "res://scenes/weapon/uzi.tscn"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1713247731]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("4_22hi3")
 
-[node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1654379412]
+[node name="Marker2D (Muzzle)" type="Marker2D" parent="."]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(28, -2)

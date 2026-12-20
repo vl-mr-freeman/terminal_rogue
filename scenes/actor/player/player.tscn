@@ -12,14 +12,17 @@
 [ext_resource type="Texture2D" uid="uid://d1twxtsbaraly" path="res://assets/sprites/shadow/shadow_green.png" id="7_8heeg"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="7_itu6y"]
 [ext_resource type="Texture2D" uid="uid://bldu180ejturg" path="res://assets/sprites/shield/shield_green.png" id="7_vtuy4"]
-[ext_resource type="Script" uid="uid://dg0ual8lc7p1i" path="res://scripts/actor/abilities/ability_makedonian.gd" id="10_da3jf"]
+[ext_resource type="Script" uid="uid://dg0ual8lc7p1i" path="res://scripts/actor/abilities/actor_ability.gd" id="10_da3jf"]
 [ext_resource type="Script" uid="uid://dylxwbngibnom" path="res://scripts/actor/actor_aimer.gd" id="10_r3jy3"]
 [ext_resource type="Script" uid="uid://bwipf7a6q8esa" path="res://scripts/actor/player_event_relay.gd" id="20_relay"]
-[ext_resource type="Script" uid="uid://c361hoh1es013" path="res://scripts/actor/passive_ability.gd" id="21_passive"]
+[ext_resource type="Script" uid="uid://4uwhvgdhmaqk" path="res://scripts/actor/abilities/passive_slot.gd" id="21_passive"]
+[ext_resource type="Script" uid="uid://ci5o34yrlk1r" path="res://scripts/actor/abilities/passives/passive_speed_boost.gd" id="22_psb"]
 [ext_resource type="Script" uid="uid://bh2h2l5f8q87u" path="res://scripts/utils/shake.gd" id="22_shake"]
 [ext_resource type="Script" uid="uid://ls68ltkgfcqu" path="res://scripts/utils/glitch_effector.gd" id="23_geff"]
+[ext_resource type="Texture2D" uid="uid://caxdwe4pxeb3f" path="res://assets/sprites/abilities/passive/passive_speed_boost.png" id="23_psb"]
 [ext_resource type="Script" uid="uid://4ibjrb4yj4ny" path="res://scripts/actor/input/player_input.gd" id="24_input"]
 [ext_resource type="Script" uid="uid://bsv0gsaowf1mh" path="res://scripts/actor/weapon_control.gd" id="25_wctrl"]
+[ext_resource type="Script" uid="uid://k0dutebdke5" path="res://scripts/actor/player_loot_applier.gd" id="26_applier"]
 [ext_resource type="Script" uid="uid://c21pp5iduaxdv" path="res://scripts/actor/shield_view.gd" id="27_sview"]
 [ext_resource type="Script" uid="uid://d1384nm1vsrwo" path="res://scripts/actor/actor_sound.gd" id="28_asnd"]
 [ext_resource type="AudioStream" uid="uid://b3tc5r0gpsron" path="res://assets/audio/sfx/ability_start.sfxr" id="sfx_ability"]
@@ -501,15 +504,6 @@ position = Vector2(0, -15)
 texture = ExtResource("7_8heeg")
 offset = Vector2(0, 10)
 
-[node name="Marker2D (Pickup Weapon Front)" type="Marker2D" parent="." unique_id=1688585975]
-z_index = 1
-position = Vector2(0, -18)
-gizmo_extents = 8.0
-
-[node name="Marker2D (Pickup Weapon Back)" type="Marker2D" parent="." unique_id=1272375119]
-position = Vector2(0, -26)
-gizmo_extents = 8.0
-
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=834347694]
 current = true
 
@@ -518,7 +512,6 @@ visible = false
 position = Vector2(0, -24)
 collision_layer = 0
 collision_mask = 8
-monitorable = false
 script = ExtResource("6_interact")
 ray_cast_collision_mask = 2
 
@@ -544,35 +537,46 @@ shape = SubResource("CircleShape2D_385dm")
 collision_layer = 4
 collision_mask = 16
 script = ExtResource("6_egpl5")
+health_max = 250.0
+protection_max = 250.0
 metadata/_custom_type_script = "uid://ltvf8d8y81xv"
 
 [node name="CollisionShape2D (Hit Box)" type="CollisionShape2D" parent="ActorHealth" unique_id=1099616497]
 position = Vector2(0, -24)
 shape = SubResource("CapsuleShape2D_insbl")
 
-[node name="ActorEquipment" type="Node2D" parent="." unique_id=975585598 node_paths=PackedStringArray("pickup_marker_front", "pickup_marker_back")]
+[node name="ActorEquipment" type="Node" parent="." unique_id=975585598 node_paths=PackedStringArray("pickup_points")]
 script = ExtResource("7_itu6y")
-pickup_marker_front = NodePath("../Marker2D (Pickup Weapon Front)")
-pickup_marker_back = NodePath("../Marker2D (Pickup Weapon Back)")
+pickup_points = [NodePath("../ActorAimer (Front)"), NodePath("../ActorAimer (Back)")]
 metadata/_custom_type_script = "uid://dgji7k80x8k3b"
 
-[node name="ActorAimer" type="Node2D" parent="." unique_id=1530831021 node_paths=PackedStringArray("rotatables")]
+[node name="ActorAimer (Front)" type="Node2D" parent="." unique_id=1530831021]
+z_index = 1
+position = Vector2(0, -18)
 script = ExtResource("10_r3jy3")
-rotatables = [NodePath("../Marker2D (Pickup Weapon Front)"), NodePath("../Marker2D (Pickup Weapon Back)")]
 rotation_speed = 15.0
 metadata/_custom_type_script = "uid://dylxwbngibnom"
 
-[node name="ActorAbility" type="Node2D" parent="." unique_id=2032078872]
+[node name="ActorAimer (Back)" type="Node2D" parent="." unique_id=1735840520]
+position = Vector2(0, -20)
+script = ExtResource("10_r3jy3")
+rotation_speed = 15.0
+
+[node name="ActorAbility" type="Node" parent="." unique_id=2032078872]
 script = ExtResource("10_da3jf")
 metadata/_custom_type_script = "uid://dg0ual8lc7p1i"
 
-[node name="PassiveAbility" type="Node" parent="." unique_id=1386286849]
+[node name="PassiveSlot" type="Node" parent="." unique_id=1386286849]
 script = ExtResource("21_passive")
+
+[node name="SpeedBoost" type="Node" parent="PassiveSlot" unique_id=1252369020]
+script = ExtResource("22_psb")
+icon = ExtResource("23_psb")
 
 [node name="PlayerInput" type="Node" parent="." unique_id=1950683342]
 script = ExtResource("24_input")
 
-[node name="WeaponControl" type="Node2D" parent="." unique_id=69950868]
+[node name="WeaponControl" type="Node" parent="." unique_id=69950868]
 script = ExtResource("25_wctrl")
 haptic_feedback = true
 
@@ -587,35 +591,13 @@ vibrate_on_damage = true
 [node name="PlayerEventRelay" type="Node" parent="." unique_id=451613818]
 script = ExtResource("20_relay")
 
-[connection signal="direction_changed" from="." to="AnimationTree" method="set_movement_direction"]
-[connection signal="direction_changed" from="." to="WeaponControl" method="set_fallback_direction"]
-[connection signal="area_entered" from="Interactive Detector" to="Interactive Detector" method="_on_area_entered"]
-[connection signal="area_exited" from="Interactive Detector" to="Interactive Detector" method="_on_area_exited"]
-[connection signal="body_entered" from="Interactive Detector" to="Interactive Detector" method="_on_body_entered"]
-[connection signal="body_exited" from="Interactive Detector" to="Interactive Detector" method="_on_body_exited"]
-[connection signal="area_entered" from="Aim Detector" to="Aim Detector" method="_on_area_entered"]
-[connection signal="area_exited" from="Aim Detector" to="Aim Detector" method="_on_area_exited"]
-[connection signal="body_entered" from="Aim Detector" to="Aim Detector" method="_on_body_entered"]
-[connection signal="body_exited" from="Aim Detector" to="Aim Detector" method="_on_body_exited"]
-[connection signal="nearest_target_changed" from="Aim Detector" to="WeaponControl" method="set_aim_target"]
+[node name="PlayerLootApplier" type="Node" parent="." unique_id=1189763483]
+script = ExtResource("26_applier")
+
+[connection signal="interaction_failed" from="Interactive Detector" to="ActorEquipment" method="cycle_weapon"]
 [connection signal="damaged" from="ActorHealth" to="Camera2D" method="on_damaged"]
-[connection signal="damaged" from="ActorHealth" to="AnimatedSprite2D" method="spike_from_damage"]
-[connection signal="damaged" from="ActorHealth" to="Shield" method="spike_from_damage"]
 [connection signal="damaged" from="ActorHealth" to="Sound" method="on_damaged"]
-[connection signal="healed" from="ActorHealth" to="AnimatedSprite2D" method="spike_from_heal"]
-[connection signal="healed" from="ActorHealth" to="Shield" method="spike_from_heal"]
 [connection signal="healed" from="ActorHealth" to="Sound" method="on_healed"]
-[connection signal="health_changed" from="ActorHealth" to="AnimatedSprite2D" method="set_health_baseline"]
-[connection signal="protection_changed" from="ActorHealth" to="Shield" method="on_protection_changed"]
-[connection signal="weapons_changed" from="ActorEquipment" to="WeaponControl" method="set_weapons"]
 [connection signal="activated" from="ActorAbility" to="Sound" method="on_ability_activated"]
-[connection signal="heal_requested" from="PassiveAbility" to="ActorHealth" method="heal"]
-[connection signal="incoming_multiplier_changed" from="PassiveAbility" to="ActorHealth" method="set_incoming_multiplier"]
-[connection signal="outgoing_multiplier_changed" from="PassiveAbility" to="ActorHealth" method="set_outgoing_multiplier"]
-[connection signal="shield_restored" from="PassiveAbility" to="Shield" method="on_shield_restored"]
-[connection signal="speed_multiplier_changed" from="PassiveAbility" to="." method="set_speed_multiplier"]
 [connection signal="ability_pressed" from="PlayerInput" to="ActorAbility" method="activate"]
-[connection signal="interact_pressed" from="PlayerInput" to="ActorEquipment" method="handle_interact_pressed"]
-[connection signal="move_direction_changed" from="PlayerInput" to="." method="set_direction"]
-[connection signal="shoot_active_changed" from="PlayerInput" to="WeaponControl" method="set_firing"]
-[connection signal="aim_target_changed" from="WeaponControl" to="ActorAimer" method="set_target_position"]
+[connection signal="interact_pressed" from="PlayerInput" to="Interactive Detector" method="on_interact_pressed"]

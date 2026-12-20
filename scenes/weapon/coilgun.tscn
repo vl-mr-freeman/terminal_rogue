@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://6j36t0ul4bby" path="res://assets/audio/weapon/shoot_coilgun.sfxr" id="5_hxu38"]
 [ext_resource type="AudioStream" uid="uid://dvvbllh340nb5" path="res://assets/audio/weapon/reload_coilgun.sfxr" id="reload_coilgun"]
 
-[node name="Weapon (Coilgun)" type="Node2D" unique_id=328437589 groups=["Weapon"]]
+[node name="Weapon (Coilgun)" type="Node2D" groups=["Weapon"]]
 y_sort_enabled = true
 script = ExtResource("1_7adle")
 reload_time = 1.25
@@ -15,10 +15,10 @@ shoot_sound = ExtResource("5_hxu38")
 reload_sound = ExtResource("reload_coilgun")
 scene_path = "res://scenes/weapon/coilgun.tscn"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=574973777]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("4_7adle")
 
-[node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1464860622]
+[node name="Marker2D (Muzzle)" type="Marker2D" parent="."]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(28, -2)

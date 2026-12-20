@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cvsmtd3r2jtje" path="res://assets/sprites/ui/logo/logo.png" id="8_q85j6"]
 [ext_resource type="Texture2D" uid="uid://cqsfeqxq0uu6c" path="res://assets/sprites/ui/buttons/quit_button_pressed.png" id="9_8g5eo"]
 
-[node name="Control (MenuMain)" type="Control" unique_id=952207070]
+[node name="Control (MenuMain)" type="Control"]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 8
@@ -25,9 +25,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ekxnf")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=683011558]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="TextureRect (Logo)" type="TextureRect" parent="CanvasLayer" unique_id=1392392052]
+[node name="TextureRect (Logo)" type="TextureRect" parent="CanvasLayer"]
 material = ExtResource("2_otr3d")
 anchors_preset = 5
 anchor_left = 0.5
@@ -39,7 +39,7 @@ offset_bottom = 90.00007
 grow_horizontal = 2
 texture = ExtResource("8_q85j6")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1000138098]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -52,34 +52,30 @@ offset_bottom = -43.99991
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="TouchScreenButton (Play)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=885788286]
+[node name="TouchScreenButton (Play)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
 material = ExtResource("4_otr3d")
 texture_normal = ExtResource("2_wb0q5")
 texture_pressed = ExtResource("3_q85j6")
 
-[node name="TouchScreenButton (Statistics)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=639288540]
+[node name="TouchScreenButton (Statistics)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
 material = ExtResource("4_otr3d")
 position = Vector2(50, 0)
 texture_normal = ExtResource("4_q85j6")
 texture_pressed = ExtResource("5_8g5eo")
 
-[node name="TouchScreenButton (Settings)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=562679231]
+[node name="TouchScreenButton (Settings)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
 material = ExtResource("4_otr3d")
 position = Vector2(99, 0)
 texture_normal = ExtResource("4_8g5eo")
 texture_pressed = ExtResource("5_7suek")
 
-[node name="TouchScreenButton (Quit)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=301611871]
+[node name="TouchScreenButton (Quit)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
 material = ExtResource("4_otr3d")
 position = Vector2(148, 0)
 texture_normal = ExtResource("6_btxxm")
 texture_pressed = ExtResource("9_8g5eo")
 
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Play)" to="." method="_on_touch_screen_button_play_pressed"]
 [connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Play)" to="." method="_on_touch_screen_button_play_released"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Statistics)" to="." method="_on_touch_screen_button_statistics_pressed"]
 [connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Statistics)" to="." method="_on_touch_screen_button_statistics_released"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Settings)" to="." method="_on_touch_screen_button_settings_pressed"]
 [connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Settings)" to="." method="_on_touch_screen_button_settings_released"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Quit)" to="." method="_on_touch_screen_button_quit_pressed"]
 [connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Quit)" to="." method="_on_touch_screen_button_quit_released"]

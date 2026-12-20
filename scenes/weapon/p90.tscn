@@ -6,21 +6,21 @@
 [ext_resource type="AudioStream" uid="uid://jj7w6nl840co" path="res://assets/audio/weapon/shoot_p90.sfxr" id="5_nf6vk"]
 [ext_resource type="AudioStream" uid="uid://2s15pu5yn3yf" path="res://assets/audio/weapon/reload_p90.sfxr" id="reload_p90"]
 
-[node name="Weapon (p90)" type="Node2D" unique_id=816659953 groups=["Weapon"]]
+[node name="Weapon (p90)" type="Node2D" groups=["Weapon"]]
 y_sort_enabled = true
 script = ExtResource("1_r7rrl")
 fire_rate = 0.1
-ammo = 25
+magazine_size = 25
 spread = 5.0
 bullet_scene = ExtResource("2_r7rrl")
 shoot_sound = ExtResource("5_nf6vk")
 reload_sound = ExtResource("reload_p90")
 scene_path = "res://scenes/weapon/p90.tscn"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=373068450]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("4_r7rrl")
 
-[node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1518114602]
+[node name="Marker2D (Muzzle)" type="Marker2D" parent="."]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(28, -2)

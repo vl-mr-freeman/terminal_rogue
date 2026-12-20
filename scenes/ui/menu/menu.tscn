@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://nsbwbjg7ilet" path="res://scenes/ui/menu/menu_terminal.tscn" id="7_5j7hh"]
 [ext_resource type="Script" uid="uid://bkgckqj2hgcir" path="res://scripts/ui/other/ui_sfx.gd" id="9_2nsh4"]
 
-[node name="Control (Menu)" type="Control" unique_id=1096542956]
+[node name="Control (Menu)" type="Control"]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -20,27 +20,27 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1pxh0")
 
-[node name="MainMenu" parent="." unique_id=952207070 instance=ExtResource("1_cghgw")]
+[node name="MainMenu" parent="." instance=ExtResource("1_cghgw")]
 layout_mode = 1
 
-[node name="PauseMenu" parent="." unique_id=792756114 instance=ExtResource("2_1pxh0")]
+[node name="PauseMenu" parent="." instance=ExtResource("2_1pxh0")]
 layout_mode = 1
 
-[node name="SettingsMenu" parent="." unique_id=192548198 instance=ExtResource("3_e11en")]
+[node name="SettingsMenu" parent="." instance=ExtResource("3_e11en")]
 layout_mode = 1
 
-[node name="StatisticsMenu" parent="." unique_id=1821953221 instance=ExtResource("4_288ov")]
+[node name="StatisticsMenu" parent="." instance=ExtResource("4_288ov")]
 layout_mode = 1
 
-[node name="InGameMenu" parent="." unique_id=902423702 instance=ExtResource("5_tub5d")]
+[node name="InGameMenu" parent="." instance=ExtResource("5_tub5d")]
 layout_mode = 1
 
-[node name="GameoverMenu" parent="." unique_id=935738173 instance=ExtResource("6_dnmb1")]
+[node name="GameoverMenu" parent="." instance=ExtResource("6_dnmb1")]
 layout_mode = 1
 
-[node name="TerminalMenu" parent="." unique_id=461858391 instance=ExtResource("7_5j7hh")]
+[node name="TerminalMenu" parent="." instance=ExtResource("7_5j7hh")]
 layout_mode = 1
 
-[node name="UISfx" type="Node2D" parent="." unique_id=213416784]
+[node name="UISfx" type="Node2D" parent="."]
 script = ExtResource("9_2nsh4")
 metadata/_custom_type_script = "uid://bkgckqj2hgcir"

@@ -7,21 +7,21 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hxwj"]
 size = Vector2(6, 5)
 
-[node name="Bullet" type="Node2D" unique_id=801324660]
+[node name="Bullet" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_d0dyf")
 speed_range = Vector2(600, 800)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=663731971]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_1y1br")
 
-[node name="Area2D (Collider)" type="Area2D" parent="." unique_id=1933163741]
+[node name="Area2D (Collider)" type="Area2D" parent="."]
 collision_layer = 16
 collision_mask = 6
 script = ExtResource("90_dmg")
 damage = 25
 
-[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)" unique_id=1784602203]
+[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)"]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_4hxwj")
 

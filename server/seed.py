@@ -1,14 +1,14 @@
-"""Одноразовое наполнение таблицы фиктивными игроками (посмотреть UI).
+"""One-time fill of the table with fake players (to preview the UI).
 
-Запуск из папки server/ (сервер может быть запущен или нет — без разницы):
+Run from the server/ folder (the server may or may not be running):
 
-    python seed_demo.py           # добавить демо-игроков (идемпотентно)
-    python seed_demo.py --clear   # удалить всех демо-игроков
+    python seed.py           # add demo players (idempotent)
+    python seed.py --clear   # remove all demo players
 
-Демо-игроки помечены префиксом "demo-" в player_id, поэтому не смешиваются
-с настоящими. Клиент подхватит их автоматически: статистика покажет полный
-топ, а твой игрок (если ещё не играл со счётом 0) встанет в самый низ
-списка со своим реальным местом.
+Demo players carry the "demo-" prefix in player_id, so they never mix
+with real ones. The client picks them up automatically: the statistics
+menu shows the full top, and your player (if it has not played yet and
+has score 0) lands at the bottom with its real rank.
 """
 
 import sqlite3
@@ -18,8 +18,8 @@ import time
 DB_PATH = "scores.db"
 MARKER = "demo-"
 
-# (ник, текущий счёт). best = current + небольшой «старый рекорд»,
-# у пары игроков best выше current — виден эффект «current/best».
+# (nickname, current score). best = current + a small "old record",
+# for a few players best is higher than current to show current/best.
 DEMO_PLAYERS = [
     ("NightOwl", 15400), ("GLITCH_FOX", 14250), ("PixelReaper", 13100),
     ("Vector", 12750), ("NoScope42", 11200), ("CrtKing", 10850),
@@ -55,7 +55,7 @@ def main() -> None:
             "DELETE FROM players WHERE player_id LIKE ?", (MARKER + "%",)
         ).rowcount
         conn.commit()
-        print(f"Удалено демо-игроков: {deleted}")
+        print(f"Demo players removed: {deleted}")
         conn.close()
         return
 
@@ -63,14 +63,14 @@ def main() -> None:
         "SELECT COUNT(*) FROM players WHERE player_id LIKE ?", (MARKER + "%",)
     ).fetchone()[0]
     if existing:
-        print(f"Демо-игроки уже есть ({existing} шт.) — ничего не делаю.")
+        print(f"Demo players already present ({existing}), nothing to do.")
         conn.close()
         return
 
     now = int(time.time())
     rows = []
     for i, (name, current) in enumerate(DEMO_PLAYERS):
-        # У большинства best чуть выше current (старый рекорд), у топ-1 равны.
+        # Most players have best slightly above current (old record), top-1 equal.
         best = current if i == 0 else current + (137 * (len(DEMO_PLAYERS) - i)) % 900
         rows.append((f"{MARKER}{i:03d}", name, current, best, now - i * 60))
 
@@ -80,7 +80,7 @@ def main() -> None:
         rows,
     )
     conn.commit()
-    print(f"Добавлено демо-игроков: {conn.total_changes}")
+    print(f"Demo players added: {conn.total_changes}")
     conn.close()
 
 
