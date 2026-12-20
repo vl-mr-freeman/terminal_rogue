@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://q8kdlvcpfxun" path="res://scripts/weapon/heal.gd" id="1_mcyp3"]
 [ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="2_gosym"]
 [ext_resource type="Texture2D" uid="uid://dh8pdj5h0wiu" path="res://assets/sprites/weapon/heal.png" id="2_mcyp3"]
-[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/other/shadow_white.png" id="4_42hot"]
+[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/shadow/shadow_white.png" id="4_42hot"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
 resource_local_to_scene = true

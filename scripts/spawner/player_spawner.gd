@@ -80,6 +80,13 @@ func _apply_save() -> void:
 		get_tree().current_scene.add_child(weapon_scene)
 		_player_equipment().pickup_weapon(weapon_scene)
 
+		var weapon_scene2: Weapon = DEFAULT_WEAPON_SCENE.instantiate()
+		get_tree().current_scene.add_child(weapon_scene2)
+		_player_equipment().pickup_weapon(weapon_scene2)
+		
+		var passive : PassiveAbility = _player.get_node_or_null("PassiveAbility")
+		passive.apply_passive("01")
+
 
 ## Компоненты сцены игрока (состав сцены знает только спавнер игрока).
 func _player_health() -> ActorHealth:

@@ -1,6 +1,4 @@
-extends Node2D
-## Хил-пикап. Компонент здоровья актёра инкапсулирован: ищем ActorHealth
-## в цели и вызываем его публичный API — никаких heal() на контроллерах.
+class_name Heal extends Node2D
 
 @export var heal := 20
 

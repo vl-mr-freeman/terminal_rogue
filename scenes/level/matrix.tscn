@@ -314,6 +314,7 @@ auto_tile_params = true
 
 [node name="Inveractive" type="TileMapLayer" parent="TilemapGenerator" unique_id=1878834651]
 y_sort_enabled = true
+tile_map_data = PackedByteArray(0, 0, 254, 255, 253, 255, 1, 0, 0, 0, 0, 0, 1, 0)
 tile_set = ExtResource("15_gg1wd")
 script = ExtResource("9_6sbh7")
 rain_material = ExtResource("10_5gv6d")

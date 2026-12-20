@@ -293,9 +293,9 @@ pointing/emulate_touch_from_mouse=true
 2d_physics/layer_1="obstacle_low"
 2d_physics/layer_2="obstacle_high"
 2d_physics/layer_3="actor"
-2d_physics/layer_4="weapon"
+2d_physics/layer_4="interact"
 2d_physics/layer_5="bullet"
-2d_physics/layer_6="terminal"
+2d_physics/layer_6="Layer6"
 
 [rendering]
 

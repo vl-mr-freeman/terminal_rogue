@@ -2,59 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_cqjml"]
 [ext_resource type="PackedScene" uid="uid://86gukhbcc4xq" path="res://scenes/weapon/bullet/medium_bullet.tscn" id="2_u2r4n"]
-[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="3_kk7gt"]
 [ext_resource type="Texture2D" uid="uid://dokyvysktcuh0" path="res://assets/sprites/weapon/smg.png" id="4_cqjml"]
 [ext_resource type="AudioStream" uid="uid://rw24dbyxserx" path="res://assets/audio/weapon/shoot_smg.sfxr" id="5_kk7gt"]
-[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/other/shadow_white.png" id="6_u2r4n"]
 [ext_resource type="AudioStream" uid="uid://cnphbmnrdfw8y" path="res://assets/audio/weapon/reload_smg.sfxr" id="reload_smg"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
-resource_local_to_scene = true
-shader = ExtResource("3_kk7gt")
-shader_parameter/outline_color = Color(1, 1, 1, 1)
-shader_parameter/blink_color = Color(0, 0, 0, 1)
-shader_parameter/blink_intensity = 0.0
-shader_parameter/outline_thickness = 1.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lanok"]
-size = Vector2(32, 11.5)
-
-[sub_resource type="Animation" id="Animation_pxitr"]
-resource_name = "Idle"
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:position:y")
-tracks/0/interp = 2
-tracks/0/loop_wrap = false
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, -4.0, 0.0]
-}
-
-[sub_resource type="Animation" id="Animation_c5jdn"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:position:y")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_xe4sd"]
-_data = {
-&"Idle": SubResource("Animation_pxitr"),
-&"RESET": SubResource("Animation_c5jdn")
-}
 
 [node name="Weapon (smg)" type="Node2D" unique_id=1869922932 groups=["Weapon"]]
 y_sort_enabled = true
@@ -69,30 +19,9 @@ reload_sound = ExtResource("reload_smg")
 scene_path = "res://scenes/weapon/smg.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1560476947]
-material = SubResource("ShaderMaterial_ly1a2")
 texture = ExtResource("4_cqjml")
-
-[node name="Area2D (Pickup)" type="Area2D" parent="." unique_id=1923709174]
-visible = false
-collision_layer = 8
-collision_mask = 0
-monitoring = false
-
-[node name="CollisionShape2D (Pickup)" type="CollisionShape2D" parent="Area2D (Pickup)" unique_id=303018]
-shape = SubResource("RectangleShape2D_lanok")
 
 [node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=714206041]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(28, -2)
-
-[node name="Shadow" type="Sprite2D" parent="." unique_id=897120060]
-z_as_relative = false
-y_sort_enabled = true
-position = Vector2(0, -4)
-texture = ExtResource("6_u2r4n")
-offset = Vector2(0, 8)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1968101032]
-libraries/ = SubResource("AnimationLibrary_xe4sd")
-autoplay = &"Idle"

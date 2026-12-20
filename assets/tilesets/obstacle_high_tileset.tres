@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://dwpoj0x8qxawp"]
 
 [ext_resource type="Material" uid="uid://34p15uib3gbx" path="res://assets/materials/rain_glitch_tileset.tres" id="1_np01o"]
-[ext_resource type="Texture2D" uid="uid://dx4usapl412ki" path="res://assets/sprites/obstacles/floor_gb.png" id="2_wnudi"]
+[ext_resource type="Texture2D" uid="uid://dx4usapl412ki" path="res://assets/sprites/tileset/tileset.png" id="2_wnudi"]
 [ext_resource type="PackedScene" uid="uid://c77yu0hm3cfag" path="res://scenes/interactive/terminal.tscn" id="3_xgclc"]
 [ext_resource type="PackedScene" uid="uid://bvj5k5h1jy5du" path="res://scenes/interactive/trigger.tscn" id="4_8yevn"]
 

@@ -15,8 +15,8 @@ class_name PlayerRow extends NinePatchRect
 ## MenuScreen собирает глитч-цели в _ready, поэтому строки не участвуют в
 ## glitch-переходах меню — они просто рисуются/стираются вместе со списком.
 
-const FRAME_DEFAULT := preload("res://assets/sprites/ui/player_frame.png")
-const FRAME_CURRENT := preload("res://assets/sprites/ui/current_player_frame.png")
+const FRAME_DEFAULT := preload("res://assets/sprites/ui/frame/player_frame.png")
+const FRAME_CURRENT := preload("res://assets/sprites/ui/frame/current_player_frame.png")
 
 ## Цвета текста по контексту строки.
 const COLOR_DEFAULT := Color(0.537255, 0.8, 0.537255)  # 89cc89
@@ -30,13 +30,13 @@ const COLOR_CURRENT := Color(1.0, 1.0, 1.0)            # ffffff
 ## rank_text — готовый текст места (например «-» для офлайн-строки);
 ## если пусто, место форматируется из rank как «N:».
 func setup(rank: int, nickname: String, score_current: int,
-                score_best: int, is_current: bool, rank_text := "") -> void:
-        texture = FRAME_CURRENT if is_current else FRAME_DEFAULT
-        var font_color := COLOR_CURRENT if is_current else COLOR_DEFAULT
+				score_best: int, is_current: bool, rank_text := "") -> void:
+		texture = FRAME_CURRENT if is_current else FRAME_DEFAULT
+		var font_color := COLOR_CURRENT if is_current else COLOR_DEFAULT
 
-        _rank.text = rank_text if not rank_text.is_empty() else "%d:" % rank
-        _name.set_nickname(nickname)
-        _score.text = "%d/%d" % [score_current, score_best]
+		_rank.text = rank_text if not rank_text.is_empty() else "%d:" % rank
+		_name.set_nickname(nickname)
+		_score.text = "%d/%d" % [score_current, score_best]
 
-        for label in [_rank, _name, _score]:
-                label.add_theme_color_override("font_color", font_color)
+		for label in [_rank, _name, _score]:
+				label.add_theme_color_override("font_color", font_color)

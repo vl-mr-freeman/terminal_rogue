@@ -29,29 +29,29 @@ var _dying := false
 
 
 func _ready() -> void:
-        # Проявление при спавне: враг стоит выключенным, пока эффект не доиграл.
-        var tween: Tween = _sprite.appear() if _sprite else null
-        if tween:
-                await tween.finished
-        materialized.emit()
+		# Проявление при спавне: враг стоит выключенным, пока эффект не доиграл.
+		var tween: Tween = _sprite.appear() if _sprite else null
+		if tween:
+				await tween.finished
+		materialized.emit()
 
 
 func on_died(_source: ActorHealth, _allow_chain: bool) -> void:
-        if _dying:
-                return
-        _dying = true
+		if _dying:
+				return
+		_dying = true
 
-        # Факт «враг уничтожен» — для глобального счёта очков.
-        GameEvents.enemy_killed.emit()
-        # Сначала выключаем соседей (движение, огонь), потом испаряем тело.
-        vanishing.emit()
+		# Факт «враг уничтожен» — для глобального счёта очков.
+		GameEvents.enemy_killed.emit()
+		# Сначала выключаем соседей (движение, огонь), потом испаряем тело.
+		vanishing.emit()
 
-        if heal_scene and randf() < heal_drop_chance:
-                var heal := heal_scene.instantiate()
-                get_tree().current_scene.add_child.call_deferred(heal)
-                heal.global_position = get_parent().global_position
+		if heal_scene and randf() < heal_drop_chance:
+				var heal := heal_scene.instantiate()
+				get_tree().current_scene.add_child.call_deferred(heal)
+				heal.global_position = get_parent().global_position
 
-        var tween: Tween = _sprite.disappear() if _sprite else null
-        if tween:
-                await tween.finished
-        get_parent().queue_free()
+		var tween: Tween = _sprite.disappear() if _sprite else null
+		if tween:
+				await tween.finished
+		get_parent().queue_free()

@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://c588e2espwp34" path="res://scripts/ui/menu/gameover_menu.gd" id="1_re26l"]
 [ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/rain_glitch_ui_background.tres" id="2_dvidh"]
-[ext_resource type="Texture2D" uid="uid://bdvjh8owbmfq6" path="res://assets/sprites/ui/gameover_background.png" id="3_th27l"]
+[ext_resource type="Texture2D" uid="uid://bdvjh8owbmfq6" path="res://assets/sprites/ui/background/gameover_background.png" id="3_th27l"]
 [ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/rain_glitch_ui_button.tres" id="4_dvidh"]
-[ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/resume.png" id="4_eq1ft"]
-[ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/resume_pressed.png" id="5_aoe7j"]
-[ext_resource type="Texture2D" uid="uid://dnsp6o85aip6o" path="res://assets/sprites/ui/ads.png" id="6_5by3u"]
-[ext_resource type="Texture2D" uid="uid://u8ojew4jpr2o" path="res://assets/sprites/ui/ads_pressed.png" id="7_q742b"]
+[ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/buttons/resume_button.png" id="4_eq1ft"]
+[ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://assets/materials/rain_glitch_ui_texture.tres" id="4_th27l"]
+[ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/buttons/resume_button_pressed.png" id="5_aoe7j"]
+[ext_resource type="Texture2D" uid="uid://dnsp6o85aip6o" path="res://assets/sprites/ui/buttons/ads_button.png" id="6_5by3u"]
+[ext_resource type="Texture2D" uid="uid://u8ojew4jpr2o" path="res://assets/sprites/ui/buttons/ads_button_pressed.png" id="7_q742b"]
 
 [node name="Control (MenuGameover)" type="Control" unique_id=192548198]
 process_mode = 3
@@ -30,13 +31,36 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
-offset_top = -88.0
-offset_right = 95.0
-offset_bottom = 56.0
+offset_left = -164.0
+offset_top = -105.0
+offset_right = 164.0
+offset_bottom = 105.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_th27l")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer" unique_id=1452609548]
+material = ExtResource("4_th27l")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -156.0
+offset_top = -68.0
+offset_right = 156.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="CanvasLayer/ScrollContainer" unique_id=1683961273]
+custom_minimum_size = Vector2(298, 166)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme_override_constants/separation = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=120403240]
 custom_minimum_size = Vector2(92, 42)
@@ -47,9 +71,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -46.0
-offset_top = 6.0
+offset_top = 54.0
 offset_right = 46.0
-offset_bottom = 48.0
+offset_bottom = 96.0
 grow_horizontal = 2
 grow_vertical = 2
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cfim4gbr85jlr" path="res://scripts/interactive/trigger.gd" id="1_uga7w"]
 [ext_resource type="Material" uid="uid://34p15uib3gbx" path="res://assets/materials/rain_glitch_tileset.tres" id="2_egs82"]
-[ext_resource type="Texture2D" uid="uid://c750ipxdv640d" path="res://assets/sprites/obstacles/trigger.png" id="3_g0fti"]
+[ext_resource type="Texture2D" uid="uid://c750ipxdv640d" path="res://assets/sprites/interactive/trigger.png" id="3_g0fti"]
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_7fap0"]
 points = PackedVector2Array(-24, -1, 0, 12, 24, -1, 0, -12)

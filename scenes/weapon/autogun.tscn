@@ -5,56 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://ducolv6rwbs4w" path="res://assets/sprites/weapon/autogun.png" id="3_ly1a2"]
 [ext_resource type="AudioStream" uid="uid://cjgiu1ljlecnd" path="res://assets/audio/weapon/shoot_autogun.sfxr" id="3_pxitr"]
 [ext_resource type="AudioStream" uid="uid://bs3prrlsbsv8" path="res://assets/audio/weapon/reload_autogun.sfxr" id="reload_autogun"]
-[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="3_wmbu3"]
-[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/other/shadow_white.png" id="5_pxitr"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
-resource_local_to_scene = true
-shader = ExtResource("3_wmbu3")
-shader_parameter/outline_color = Color(1, 1, 1, 1)
-shader_parameter/blink_color = Color(0, 0, 0, 1)
-shader_parameter/blink_intensity = 0.0
-shader_parameter/outline_thickness = 1.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lanok"]
-size = Vector2(32, 11.5)
-
-[sub_resource type="Animation" id="Animation_pxitr"]
-resource_name = "Idle"
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:position:y")
-tracks/0/interp = 2
-tracks/0/loop_wrap = false
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, -4.0, 0.0]
-}
-
-[sub_resource type="Animation" id="Animation_c5jdn"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:position:y")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_1tfg1"]
-_data = {
-&"Idle": SubResource("Animation_pxitr"),
-&"RESET": SubResource("Animation_c5jdn")
-}
 
 [node name="Weapon (Autogun)" type="Node2D" unique_id=44557145 groups=["Weapon"]]
 y_sort_enabled = true
@@ -70,29 +20,9 @@ reload_sound = ExtResource("reload_autogun")
 scene_path = "res://scenes/weapon/autogun.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1919379832]
-material = SubResource("ShaderMaterial_ly1a2")
 texture = ExtResource("3_ly1a2")
-
-[node name="Shadow" type="Sprite2D" parent="." unique_id=408289977]
-z_as_relative = false
-y_sort_enabled = true
-position = Vector2(0, -4)
-texture = ExtResource("5_pxitr")
-offset = Vector2(0, 8)
-
-[node name="Area2D (Pickup)" type="Area2D" parent="." unique_id=948882593]
-collision_layer = 8
-collision_mask = 0
-monitoring = false
-
-[node name="CollisionShape2D (Pickup)" type="CollisionShape2D" parent="Area2D (Pickup)" unique_id=1098104275]
-shape = SubResource("RectangleShape2D_lanok")
 
 [node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1700915657]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(28, -2)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=372682340]
-libraries/ = SubResource("AnimationLibrary_1tfg1")
-autoplay = &"Idle"

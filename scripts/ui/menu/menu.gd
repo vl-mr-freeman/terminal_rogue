@@ -14,10 +14,10 @@ class_name Menu extends Control
 ## menu_requested(type, overlay): overlay = true — экран открывается
 ## ПОВЕРХ текущего базового (настройки/статистика), false — смена базового.
 
-const FREEZE_DURATION := 0.35   # реальных секунд на плавную остановку
-const THAW_DURATION := 0.45     # реальных секунд на разгон времени
+const FREEZE_DURATION := 0.35 # реальных секунд на плавную остановку
+const THAW_DURATION := 0.45 # реальных секунд на разгон времени
 
-@onready var _menus : Dictionary[MenuEvents.Type, MenuScreen] = {
+@onready var _menus: Dictionary[MenuEvents.Type, MenuScreen] = {
 				MenuEvents.Type.MAIN: $MainMenu,
 				MenuEvents.Type.INGAME: $InGameMenu,
 				MenuEvents.Type.PAUSE: $PauseMenu,
@@ -95,13 +95,13 @@ func _apply_time_state() -> void:
 		var should_freeze := _base in _paused_menus
 		if should_freeze:
 				if get_tree().paused:
-										return  # время уже остановлено полностью
+										return # время уже остановлено полностью
 				# Плавно замедляемся к нулю; get_tree().paused включится
 				# по сигналу froze (см. _on_time_scale_froze).
-				TimeScale.change_scale(0.0, FREEZE_DURATION)
+				TimeScale.pause(FREEZE_DURATION)
 		else:
 				get_tree().paused = false
-				TimeScale.change_scale(1.0, THAW_DURATION)
+				TimeScale.resume(THAW_DURATION)
 
 func _on_time_scale_froze() -> void:
 		# Время только что плавно остановилось — если меню всё ещё

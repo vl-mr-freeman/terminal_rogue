@@ -1,7 +1,4 @@
 class_name GameoverMenu extends MenuScreen
-## Экран Game Over. Автоперезапуск и полоска «рекламы» тикают по РЕАЛЬНОМУ
-## времени: экран открывается при остановленном Engine.time_scale, поэтому
-## Timer/Tween движка здесь не работают — считаем через RealTime.
 
 const AUTO_RESTART_DELAY := 5.0
 
@@ -43,14 +40,8 @@ func _on_touch_screen_button_ads_released() -> void:
         # TODO: Play ad and restore game
 
 func _on_timer_timeout() -> void:
-        # Timer в сцене больше не используется (отсчёт идёт по реальному
-        # времени в _process); метод оставлен под старое соединение сцены.
         pass
 
 func _restart_game() -> void:
         _countdown = 0.0
-        # НЕ мгновенная перезагрузка: menu_gameover и весь мир растворяются
-        # в глитчах (тот же финал, что и при выходе из menu_pause), и только
-        # после этого сцена спокойно перезагружается. Общая логика живёт в
-        # Menu._fade_menus_and_evaporate.
         GameEvents.restart_requested.emit()

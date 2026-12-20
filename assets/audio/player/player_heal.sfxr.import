@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://eqc62wd8mqjp"
+path="res://.godot/imported/player_heal.sfxr-43747471ada8b2c3898d50ed652410ad.sample"
+
+[deps]
+
+source_file="res://assets/audio/player/player_heal.sfxr"
+dest_files=["res://.godot/imported/player_heal.sfxr-43747471ada8b2c3898d50ed652410ad.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

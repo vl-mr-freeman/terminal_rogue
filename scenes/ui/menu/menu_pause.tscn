@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bxw81xi1txuag" path="res://scripts/ui/menu/pause_menu.gd" id="1_mnjdh"]
 [ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/rain_glitch_ui_button.tres" id="2_2rlsb"]
-[ext_resource type="Texture2D" uid="uid://cvc7de348u84a" path="res://assets/sprites/ui/home.png" id="2_8fwbo"]
-[ext_resource type="Texture2D" uid="uid://n7dyyh0vakud" path="res://assets/sprites/ui/settings.png" id="3_0bnpd"]
-[ext_resource type="Texture2D" uid="uid://bywaqa0kikyeo" path="res://assets/sprites/ui/home_pressed.png" id="3_2rlsb"]
-[ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/resume.png" id="4_0bnpd"]
-[ext_resource type="Texture2D" uid="uid://niy1k7hotk8l" path="res://assets/sprites/ui/settings_pressed.png" id="5_4inpj"]
-[ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/resume_pressed.png" id="7_8fwbo"]
+[ext_resource type="Texture2D" uid="uid://cvc7de348u84a" path="res://assets/sprites/ui/buttons/home_button.png" id="2_8fwbo"]
+[ext_resource type="Texture2D" uid="uid://n7dyyh0vakud" path="res://assets/sprites/ui/buttons/settings_button.png" id="3_0bnpd"]
+[ext_resource type="Texture2D" uid="uid://bywaqa0kikyeo" path="res://assets/sprites/ui/buttons/home_button_pressed.png" id="3_2rlsb"]
+[ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/buttons/resume_button.png" id="4_0bnpd"]
+[ext_resource type="Texture2D" uid="uid://niy1k7hotk8l" path="res://assets/sprites/ui/buttons/settings_button_pressed.png" id="5_4inpj"]
+[ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/buttons/resume_button_pressed.png" id="7_8fwbo"]
 
 [node name="Control (MenuPause)" type="Control" unique_id=792756114]
 process_mode = 3

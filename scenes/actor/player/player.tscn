@@ -7,10 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://vigl3dpj8e55" path="res://assets/sprites/actor/player/player.png" id="5_3d01t"]
 [ext_resource type="Script" uid="uid://b43vtels5n8e2" path="res://scripts/actor/actor_detector.gd" id="6_45651"]
 [ext_resource type="Script" uid="uid://ltvf8d8y81xv" path="res://scripts/actor/actor_health.gd" id="6_egpl5"]
+[ext_resource type="Script" uid="uid://ds2hbq6g75asl" path="res://scripts/actor/interact_detector.gd" id="6_interact"]
 [ext_resource type="Material" uid="uid://b76v3ap3l0t44" path="res://assets/materials/rain_glitch_shield.tres" id="6_r5x7r"]
-[ext_resource type="Texture2D" uid="uid://d1twxtsbaraly" path="res://assets/sprites/other/shadow_green.png" id="7_8heeg"]
+[ext_resource type="Texture2D" uid="uid://d1twxtsbaraly" path="res://assets/sprites/shadow/shadow_green.png" id="7_8heeg"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="7_itu6y"]
-[ext_resource type="Texture2D" uid="uid://bldu180ejturg" path="res://assets/sprites/weapon/shield_green.png" id="7_vtuy4"]
+[ext_resource type="Texture2D" uid="uid://bldu180ejturg" path="res://assets/sprites/shield/shield_green.png" id="7_vtuy4"]
 [ext_resource type="Script" uid="uid://dg0ual8lc7p1i" path="res://scripts/actor/abilities/ability_makedonian.gd" id="10_da3jf"]
 [ext_resource type="Script" uid="uid://dylxwbngibnom" path="res://scripts/actor/actor_aimer.gd" id="10_r3jy3"]
 [ext_resource type="Script" uid="uid://bwipf7a6q8esa" path="res://scripts/actor/player_event_relay.gd" id="20_relay"]
@@ -19,12 +20,12 @@
 [ext_resource type="Script" uid="uid://ls68ltkgfcqu" path="res://scripts/utils/glitch_effector.gd" id="23_geff"]
 [ext_resource type="Script" uid="uid://4ibjrb4yj4ny" path="res://scripts/actor/input/player_input.gd" id="24_input"]
 [ext_resource type="Script" uid="uid://bsv0gsaowf1mh" path="res://scripts/actor/weapon_control.gd" id="25_wctrl"]
-[ext_resource type="Script" path="res://scripts/actor/shield_view.gd" id="27_sview"]
-[ext_resource type="Script" path="res://scripts/actor/actor_sound.gd" id="28_asnd"]
-[ext_resource type="AudioStream" uid="uid://b3tc5r0gpsron" path="res://assets/audio/player/ability_start.sfxr" id="sfx_ability"]
-[ext_resource type="AudioStream" uid="uid://eqc62wd8mqjp" path="res://assets/audio/player/heal.sfxr" id="sfx_heal"]
-[ext_resource type="AudioStream" uid="uid://4ye531u2qp81" path="res://assets/audio/player/player_hurt_health.sfxr" id="sfx_hurt_health"]
-[ext_resource type="AudioStream" uid="uid://dw18p2sq8ioku" path="res://assets/audio/player/player_hurt_shield.sfxr" id="sfx_hurt_shield"]
+[ext_resource type="Script" uid="uid://c21pp5iduaxdv" path="res://scripts/actor/shield_view.gd" id="27_sview"]
+[ext_resource type="Script" uid="uid://d1384nm1vsrwo" path="res://scripts/actor/actor_sound.gd" id="28_asnd"]
+[ext_resource type="AudioStream" uid="uid://b3tc5r0gpsron" path="res://assets/audio/sfx/ability_start.sfxr" id="sfx_ability"]
+[ext_resource type="AudioStream" uid="uid://eqc62wd8mqjp" path="res://assets/audio/player/player_heal.sfxr" id="sfx_heal"]
+[ext_resource type="AudioStream" uid="uid://4ye531u2qp81" path="res://assets/audio/player/player_hit_health.sfxr" id="sfx_hurt_health"]
+[ext_resource type="AudioStream" uid="uid://dw18p2sq8ioku" path="res://assets/audio/player/player_hit_shield.sfxr" id="sfx_hurt_shield"]
 [ext_resource type="AudioStream" uid="uid://7fxl5dy3mrxy" path="res://assets/audio/player/player_shield_break.sfxr" id="sfx_shield_break"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4mfkd"]
@@ -429,7 +430,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gw8h6"]
-radius = 50.0
+radius = 64.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_385dm"]
 radius = 325.0
@@ -509,22 +510,19 @@ gizmo_extents = 8.0
 position = Vector2(0, -26)
 gizmo_extents = 8.0
 
-[node name="Marker2D (Drop Weapon)" type="Marker2D" parent="." unique_id=1311087004]
-gizmo_extents = 8.0
-
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=834347694]
 current = true
 
-[node name="Weapon Detector" type="Area2D" parent="." unique_id=567021462]
+[node name="Interactive Detector" type="Area2D" parent="." unique_id=567021462]
 visible = false
 position = Vector2(0, -24)
 collision_layer = 0
-collision_mask = 40
+collision_mask = 8
 monitorable = false
-script = ExtResource("6_45651")
+script = ExtResource("6_interact")
 ray_cast_collision_mask = 2
 
-[node name="CollisionShape2D (Weapon Detector)" type="CollisionShape2D" parent="Weapon Detector" unique_id=1296261915]
+[node name="CollisionShape2D (Weapon Detector)" type="CollisionShape2D" parent="Interactive Detector" unique_id=1296261915]
 shape = SubResource("CircleShape2D_gw8h6")
 
 [node name="Aim Detector" type="Area2D" parent="." unique_id=1767312736 node_paths=PackedStringArray("area_exceptions", "body_exceptions")]
@@ -552,11 +550,10 @@ metadata/_custom_type_script = "uid://ltvf8d8y81xv"
 position = Vector2(0, -24)
 shape = SubResource("CapsuleShape2D_insbl")
 
-[node name="ActorEquipment" type="Node2D" parent="." unique_id=975585598 node_paths=PackedStringArray("pickup_marker_front", "pickup_marker_back", "drop_marker")]
+[node name="ActorEquipment" type="Node2D" parent="." unique_id=975585598 node_paths=PackedStringArray("pickup_marker_front", "pickup_marker_back")]
 script = ExtResource("7_itu6y")
 pickup_marker_front = NodePath("../Marker2D (Pickup Weapon Front)")
 pickup_marker_back = NodePath("../Marker2D (Pickup Weapon Back)")
-drop_marker = NodePath("../Marker2D (Drop Weapon)")
 metadata/_custom_type_script = "uid://dgji7k80x8k3b"
 
 [node name="ActorAimer" type="Node2D" parent="." unique_id=1530831021 node_paths=PackedStringArray("rotatables")]
@@ -592,10 +589,10 @@ script = ExtResource("20_relay")
 
 [connection signal="direction_changed" from="." to="AnimationTree" method="set_movement_direction"]
 [connection signal="direction_changed" from="." to="WeaponControl" method="set_fallback_direction"]
-[connection signal="area_entered" from="Weapon Detector" to="Weapon Detector" method="_on_area_entered"]
-[connection signal="area_exited" from="Weapon Detector" to="Weapon Detector" method="_on_area_exited"]
-[connection signal="body_entered" from="Weapon Detector" to="Weapon Detector" method="_on_body_entered"]
-[connection signal="body_exited" from="Weapon Detector" to="Weapon Detector" method="_on_body_exited"]
+[connection signal="area_entered" from="Interactive Detector" to="Interactive Detector" method="_on_area_entered"]
+[connection signal="area_exited" from="Interactive Detector" to="Interactive Detector" method="_on_area_exited"]
+[connection signal="body_entered" from="Interactive Detector" to="Interactive Detector" method="_on_body_entered"]
+[connection signal="body_exited" from="Interactive Detector" to="Interactive Detector" method="_on_body_exited"]
 [connection signal="area_entered" from="Aim Detector" to="Aim Detector" method="_on_area_entered"]
 [connection signal="area_exited" from="Aim Detector" to="Aim Detector" method="_on_area_exited"]
 [connection signal="body_entered" from="Aim Detector" to="Aim Detector" method="_on_body_entered"]

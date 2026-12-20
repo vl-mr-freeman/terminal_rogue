@@ -5,25 +5,25 @@
 [ext_resource type="Texture2D" uid="uid://iwv7wqvwdwfq" path="res://assets/sprites/actor/enemy/enemy_square2.png" id="4_vpr8r"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://bd2d2emvvqapf" path="res://assets/animations/actor/actor.tres" id="6_sgmpv"]
 [ext_resource type="Script" uid="uid://cmmcqs0eropda" path="res://scripts/actor/actor_animator.gd" id="7_5n8at"]
-[ext_resource type="Texture2D" uid="uid://wldsh1pmjgg1" path="res://assets/sprites/weapon/shield_red_small.png" id="8_5x5w8"]
+[ext_resource type="Texture2D" uid="uid://wldsh1pmjgg1" path="res://assets/sprites/shield/shield_red_small.png" id="8_5x5w8"]
 [ext_resource type="Script" uid="uid://b43vtels5n8e2" path="res://scripts/actor/actor_detector.gd" id="8_a0827"]
 [ext_resource type="Material" uid="uid://b76v3ap3l0t44" path="res://assets/materials/rain_glitch_shield.tres" id="8_pg628"]
 [ext_resource type="Script" uid="uid://pgm1sd3syd54" path="res://scripts/actor/actor_movement.gd" id="9_bmvmx"]
 [ext_resource type="Script" uid="uid://ltvf8d8y81xv" path="res://scripts/actor/actor_health.gd" id="10_p056n"]
-[ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/sprites/other/shadow_red.png" id="10_vpr8r"]
+[ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/sprites/shadow/shadow_red.png" id="10_vpr8r"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="11_q70rn"]
 [ext_resource type="Script" uid="uid://dylxwbngibnom" path="res://scripts/actor/actor_aimer.gd" id="12_en1dp"]
-[ext_resource type="Script" path="res://scripts/utils/glitch_effector.gd" id="90_geff"]
-[ext_resource type="Script" path="res://scripts/actor/weapon_control.gd" id="91_wctrl"]
-[ext_resource type="Script" path="res://scripts/actor/shield_view.gd" id="93_sview"]
-[ext_resource type="Script" path="res://scripts/actor/actor_sound.gd" id="94_asnd"]
-[ext_resource type="Script" path="res://scripts/actor/enemy_lifecycle.gd" id="95_lc"]
-[ext_resource type="PackedScene" path="res://scenes/weapon/heal.tscn" id="96_heal"]
-[ext_resource type="AudioStream" path="res://assets/audio/enemy/enemy_spawn.sfxr" id="sfx_spawn"]
-[ext_resource type="AudioStream" path="res://assets/audio/enemy/enemy_die.sfxr" id="sfx_die"]
-[ext_resource type="AudioStream" path="res://assets/audio/enemy/enemy_hit_shield.sfxr" id="sfx_hit_shield"]
-[ext_resource type="AudioStream" path="res://assets/audio/enemy/enemy_hit_health.sfxr" id="sfx_hit_health"]
-[ext_resource type="AudioStream" path="res://assets/audio/enemy/enemy_shield_break.sfxr" id="sfx_shield_break"]
+[ext_resource type="Script" uid="uid://ls68ltkgfcqu" path="res://scripts/utils/glitch_effector.gd" id="90_geff"]
+[ext_resource type="Script" uid="uid://bsv0gsaowf1mh" path="res://scripts/actor/weapon_control.gd" id="91_wctrl"]
+[ext_resource type="Script" uid="uid://c21pp5iduaxdv" path="res://scripts/actor/shield_view.gd" id="93_sview"]
+[ext_resource type="Script" uid="uid://d1384nm1vsrwo" path="res://scripts/actor/actor_sound.gd" id="94_asnd"]
+[ext_resource type="Script" uid="uid://b61wj2ohqmmbm" path="res://scripts/actor/enemy_lifecycle.gd" id="95_lc"]
+[ext_resource type="PackedScene" uid="uid://d0nd53swmei6m" path="res://scenes/weapon/heal.tscn" id="96_heal"]
+[ext_resource type="AudioStream" uid="uid://c73hh3nxfe5x3" path="res://assets/audio/enemy/enemy_spawn.sfxr" id="sfx_spawn"]
+[ext_resource type="AudioStream" uid="uid://bfuf4skpc3n8r" path="res://assets/audio/enemy/enemy_die.sfxr" id="sfx_die"]
+[ext_resource type="AudioStream" uid="uid://bdyqopap6f6hy" path="res://assets/audio/enemy/enemy_hit_shield.sfxr" id="sfx_hit_shield"]
+[ext_resource type="AudioStream" uid="uid://bfbwpiqyf1yx3" path="res://assets/audio/enemy/enemy_hit_health.sfxr" id="sfx_hit_health"]
+[ext_resource type="AudioStream" uid="uid://do8g2yj0iq85n" path="res://assets/audio/enemy/enemy_shield_break.sfxr" id="sfx_shield_break"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4mfkd"]
 radius = 6.0
@@ -405,9 +405,6 @@ _data = {
 &"walk_top_right": SubResource("Animation_1bv4h")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_khmag"]
-radius = 50.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_eathr"]
 radius = 200.0
 
@@ -477,20 +474,6 @@ texture = ExtResource("10_vpr8r")
 z_index = 1
 position = Vector2(0, -24)
 
-[node name="Marker2D (Drop Weapon)" type="Marker2D" parent="." unique_id=1021775741]
-
-[node name="Weapon Detector" type="Area2D" parent="." unique_id=1102493346]
-visible = false
-collision_layer = 0
-collision_mask = 8
-monitorable = false
-script = ExtResource("8_a0827")
-ray_cast_collision_mask = 3
-
-[node name="CollisionShape2D (Weapon Detector)" type="CollisionShape2D" parent="Weapon Detector" unique_id=996531668]
-position = Vector2(0, -24)
-shape = SubResource("CircleShape2D_khmag")
-
 [node name="Aim Detector" type="Area2D" parent="." unique_id=47783324 node_paths=PackedStringArray("area_exceptions", "body_exceptions")]
 visible = false
 position = Vector2(0, -24)
@@ -519,12 +502,11 @@ metadata/_custom_type_script = "uid://ltvf8d8y81xv"
 position = Vector2(0, -24)
 shape = SubResource("CapsuleShape2D_qtsib")
 
-[node name="ActorEquipment" type="Node2D" parent="." unique_id=1316512876 node_paths=PackedStringArray("pickup_marker_front", "pickup_marker_back", "drop_marker")]
+[node name="ActorEquipment" type="Node2D" parent="." unique_id=1316512876 node_paths=PackedStringArray("pickup_marker_front", "pickup_marker_back")]
 script = ExtResource("11_q70rn")
 max_weapons = 1
 pickup_marker_front = NodePath("../Marker2D (Pickup Weapon)")
 pickup_marker_back = NodePath("../Marker2D (Pickup Weapon)")
-drop_marker = NodePath("../Marker2D (Drop Weapon)")
 metadata/_custom_type_script = "uid://dgji7k80x8k3b"
 
 [node name="ActorAimer" type="Node2D" parent="." unique_id=526545744 node_paths=PackedStringArray("rotatables")]
@@ -549,10 +531,6 @@ hurt_health_sound = ExtResource("sfx_hit_health")
 script = ExtResource("95_lc")
 heal_scene = ExtResource("96_heal")
 heal_drop_chance = 0.1
-[connection signal="area_entered" from="Weapon Detector" to="Weapon Detector" method="_on_area_entered"]
-[connection signal="area_exited" from="Weapon Detector" to="Weapon Detector" method="_on_area_exited"]
-[connection signal="body_entered" from="Weapon Detector" to="Weapon Detector" method="_on_body_entered"]
-[connection signal="body_exited" from="Weapon Detector" to="Weapon Detector" method="_on_body_exited"]
 [connection signal="area_entered" from="Aim Detector" to="Aim Detector" method="_on_area_entered"]
 [connection signal="area_exited" from="Aim Detector" to="Aim Detector" method="_on_area_exited"]
 [connection signal="body_entered" from="Aim Detector" to="Aim Detector" method="_on_body_entered"]
@@ -563,7 +541,6 @@ heal_drop_chance = 0.1
 [connection signal="direction_changed" from="." to="AnimationTree" method="set_movement_direction"]
 [connection signal="nearest_target_changed" from="Aim Detector" to="NavigationAgent2D" method="set_target_node"]
 [connection signal="nearest_target_changed" from="Aim Detector" to="WeaponControl" method="on_aim_target_changed"]
-[connection signal="nearest_target_changed" from="Weapon Detector" to="ActorEquipment" method="pickup_nearby_weapon"]
 [connection signal="weapons_changed" from="ActorEquipment" to="WeaponControl" method="set_weapons"]
 [connection signal="aim_target_changed" from="WeaponControl" to="ActorAimer" method="set_target_position"]
 [connection signal="health_changed" from="ActorHealth" to="AnimatedSprite2D" method="set_health_baseline"]
@@ -575,6 +552,5 @@ heal_drop_chance = 0.1
 [connection signal="died" from="ActorHealth" to="Lifecycle" method="on_died"]
 [connection signal="materialized" from="Lifecycle" to="." method="enable"]
 [connection signal="materialized" from="Lifecycle" to="WeaponControl" method="enable_fire"]
-[connection signal="materialized" from="Lifecycle" to="ActorEquipment" method="recheck_nearby_weapon"]
 [connection signal="vanishing" from="Lifecycle" to="." method="disable"]
 [connection signal="vanishing" from="Lifecycle" to="WeaponControl" method="disable_fire"]
