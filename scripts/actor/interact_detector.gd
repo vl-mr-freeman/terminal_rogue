@@ -11,7 +11,8 @@ func _ready() -> void:
 
 
 func _on_nearest_changed(target: Node2D) -> void:
-	_apply_highlight(_highlighted, false)
+	if is_instance_valid(_highlighted):
+		_apply_highlight(_highlighted, false)
 	_highlighted = _interactable_for(target)
 	_apply_highlight(_highlighted, true)
 

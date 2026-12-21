@@ -15,3 +15,6 @@ func try_start(_actor: ActorMovement) -> bool:
 
 func finish() -> void:
 	pass
+
+func cancel() -> void:
+	finish()

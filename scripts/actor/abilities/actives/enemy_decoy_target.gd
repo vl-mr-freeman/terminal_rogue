@@ -1,0 +1,1 @@
+class_name EnemyDecoyTarget extends Area2D

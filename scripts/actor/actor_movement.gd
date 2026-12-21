@@ -28,11 +28,14 @@ var stunned := false:
 			velocity = Vector2.ZERO
 
 var _last_heading := Vector2.ZERO
+var last_heading: Vector2:
+	get: return _last_heading
 var _dash_velocity := Vector2.ZERO
 var _dash_remaining := 0.0
 var speed_multiplier := 1.0
 var _direction := Vector2.ZERO
 var _last_reported := Vector2.ZERO
+var _movement_time_rate := 1.0
 
 
 func _ready() -> void:
@@ -81,5 +84,9 @@ func _physics_process(delta: float) -> void:
 			cancel_dash()
 		return
 	var rate := acceleration if _direction != Vector2.ZERO else deceleration
-	velocity = velocity.lerp(_direction * speed * speed_multiplier, rate * delta)
+	var time_rate := ActiveSlowTime.actor_rate(self)
+	if time_rate != _movement_time_rate:
+		velocity *= time_rate / _movement_time_rate
+		_movement_time_rate = time_rate
+	velocity = velocity.lerp(_direction * speed * speed_multiplier * time_rate, rate * delta * time_rate)
 	move_and_slide()

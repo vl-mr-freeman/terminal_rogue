@@ -81,6 +81,10 @@ func _on_healed(health_amount: float, _protection_amount: float) -> void:
 
 
 func _process(delta: float) -> void:
+	var rate := ActiveSlowTime.actor_rate(get_parent())
+	delta *= rate
+	if _materialize_tween and _materialize_tween.is_valid():
+		_materialize_tween.set_speed_scale(rate)
 	if _spike > 0.0:
 		_spike = maxf(0.0, _spike - spike_decay_speed * delta)
 	var target := minf(_baseline + _spike, 1.0)

@@ -107,7 +107,7 @@ func _finish_action() -> void:
 func _cancel() -> void:
 	if is_active:
 		is_active = false
-		_effect.finish()
+		_effect.cancel()
 	_remaining = 0.0
 
 

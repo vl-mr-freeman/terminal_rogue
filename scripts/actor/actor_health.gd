@@ -166,6 +166,9 @@ func set_outgoing_multiplier(value: float) -> void:
 func set_incoming_multiplier(value: float) -> void:
 		_incoming_multiplier = value
 
+func get_incoming_multiplier() -> float:
+		return _incoming_multiplier
+
 func _set_health_max(value: float) -> void:
 		_health_max = maxf(value, 0.0)
 		if is_inside_tree():

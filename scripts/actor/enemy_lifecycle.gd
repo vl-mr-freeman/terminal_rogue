@@ -9,6 +9,7 @@ signal vanishing
 @export var heal_scene: PackedScene
 @export_range(0.0, 1.0, 0.01) var heal_drop_chance := 0.1
 var _dying := false
+var _weapon_fades: Array[Tween] = []
 @onready var _sprite: GlitchEffector = $"../AnimatedSprite2D"
 
 
@@ -69,6 +70,8 @@ func _vanish_weapon(weapon: Node2D, body_material: ShaderMaterial) -> void:
 	var canvas_items: Array[CanvasItem] = []
 	_collect_canvas_items(weapon, canvas_items)
 	var tween := create_tween()
+	tween.set_speed_scale(ActiveSlowTime.actor_rate(get_parent()))
+	_weapon_fades.append(tween)
 	if material:
 		material.set_shader_parameter(&"materialize", 1.0)
 		for item in canvas_items:
@@ -77,6 +80,14 @@ func _vanish_weapon(weapon: Node2D, body_material: ShaderMaterial) -> void:
 	else:
 		tween.tween_property(weapon, "modulate:a", 0.0, WEAPON_VANISH_DURATION)
 	tween.tween_callback(weapon.hide)
+
+
+func _process(_delta: float) -> void:
+	if not _dying:
+		return
+	for tween in _weapon_fades:
+		if tween.is_valid():
+			tween.set_speed_scale(ActiveSlowTime.actor_rate(get_parent()))
 
 
 func _set_weapon_materialize(value: float, material: ShaderMaterial) -> void:

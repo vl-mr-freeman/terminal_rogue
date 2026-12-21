@@ -24,6 +24,12 @@ var nearest_target: Node2D:
 		var nearest: Node2D = null
 		var min_distance: float = INF
 		for target in targets:
+			if target is EnemyDecoyTarget and not nearest is EnemyDecoyTarget:
+				nearest = target
+				min_distance = global_position.distance_to(target.global_position)
+				continue
+			if nearest is EnemyDecoyTarget and not target is EnemyDecoyTarget:
+				continue
 			var distance := global_position.distance_to(target.global_position)
 			if distance < min_distance:
 				min_distance = distance
@@ -88,12 +94,13 @@ func _is_target_acceptable(target: Node2D) -> bool:
 	if not is_instance_valid(target) or not target.is_inside_tree():
 		return false
 	if mode != Mode.INTERACTION:
-		if not target is ActorHealth:
-			return false
 		if mode == Mode.OWNER_SIDE and not is_instance_valid(_observer):
 			return false
 		var side := ActorHealth.CombatSide.ALLY if mode == Mode.ALLY else _observer.side
-		if target.is_dead() or not target.is_opponent_of(side):
+		if target is EnemyDecoyTarget:
+			if side != ActorHealth.CombatSide.ENEMY or target.is_queued_for_deletion() or target.get_parent().is_queued_for_deletion():
+				return false
+		elif not target is ActorHealth or target.is_dead() or not target.is_opponent_of(side):
 			return false
 	_ray_cast.target_position = _ray_cast.to_local(target.global_position)
 	_ray_cast.force_raycast_update()
@@ -124,6 +131,9 @@ func _on_area_entered(area: Area2D) -> void:
 	if _is_area_excepted(area) or area in _targets:
 		return
 	if mode != Mode.INTERACTION:
+		if area is EnemyDecoyTarget and mode == Mode.OWNER_SIDE and is_instance_valid(_observer) and _observer.is_in_group("Enemy"):
+			_targets.append(area)
+			return
 		if not area is ActorHealth or area == _observer:
 			return
 		# Союзник может стать противником без повторного входа в зону.

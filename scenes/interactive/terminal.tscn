@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://c77yu0hm3cfag"]
 
+[ext_resource type="PackedScene" path="res://scenes/actor/abilities/actives/active_decoy.tscn" id="scene_decoy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_decoy.png" id="icon_decoy"]
+
+[ext_resource type="PackedScene" path="res://scenes/actor/abilities/actives/active_slow_time.tscn" id="scene_slow_time"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_slow_time.png" id="icon_slow_time"]
+
 [ext_resource type="PackedScene" path="res://scenes/actor/abilities/active_makedonian.tscn" id="scene_makedonian"]
 [ext_resource type="PackedScene" path="res://scenes/actor/abilities/active_dash.tscn" id="scene_dash"]
 [ext_resource type="PackedScene" path="res://scenes/actor/abilities/active_stun.tscn" id="scene_stun"]
@@ -262,6 +268,26 @@ rarity = ExtResource("27_8tald")
 category = 2
 reward_id = "summon"
 
+[sub_resource type="Resource" id="Active_slow_time"]
+resource_name = "ActiveSlowTime"
+script = ExtResource("2_2y75x")
+active_scene = ExtResource("scene_slow_time")
+icon = ExtResource("icon_slow_time")
+item_weight = 1.0
+rarity = ExtResource("27_8tald")
+category = 2
+reward_id = "slow_time"
+
+[sub_resource type="Resource" id="Active_decoy"]
+resource_name = "ActiveDecoy"
+script = ExtResource("2_2y75x")
+active_scene = ExtResource("scene_decoy")
+icon = ExtResource("icon_decoy")
+item_weight = 1.0
+rarity = ExtResource("5_hwh0y")
+category = 2
+reward_id = "decoy"
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
 shader = ExtResource("20_outline")
 shader_parameter/outline_color = Color(1, 1, 1, 1)
@@ -275,7 +301,7 @@ points = PackedVector2Array(-23, 0, 0, 12, 23, 0, 0, -12)
 [node name="Terminal" type="Node2D" unique_id=1836913480 groups=["Interactive"]]
 y_sort_enabled = true
 script = ExtResource("1_vs6ym")
-loot_table = Array[ExtResource("2_2y75x")]([SubResource("Resource_wmnmg"), SubResource("Resource_h4jlt"), SubResource("Resource_ljdt1"), SubResource("Resource_m6xkt"), SubResource("Resource_mej3f"), SubResource("Resource_ga4cl"), SubResource("Resource_hwh0y"), SubResource("Resource_w1dli"), SubResource("Resource_4x3dr"), SubResource("Resource_83iny"), SubResource("Resource_4mts6"), SubResource("Resource_6ual0"), SubResource("Passive_01"), SubResource("Passive_02"), SubResource("Passive_03"), SubResource("Passive_04"), SubResource("Passive_05"), SubResource("Passive_06"), SubResource("Passive_07"), SubResource("Active_makedonian"), SubResource("Active_dash"), SubResource("Active_stun"), SubResource("Active_conversion"), SubResource("Active_summon")])
+loot_table = Array[ExtResource("2_2y75x")]([SubResource("Resource_wmnmg"), SubResource("Resource_h4jlt"), SubResource("Resource_ljdt1"), SubResource("Resource_m6xkt"), SubResource("Resource_mej3f"), SubResource("Resource_ga4cl"), SubResource("Resource_hwh0y"), SubResource("Resource_w1dli"), SubResource("Resource_4x3dr"), SubResource("Resource_83iny"), SubResource("Resource_4mts6"), SubResource("Resource_6ual0"), SubResource("Passive_01"), SubResource("Passive_02"), SubResource("Passive_03"), SubResource("Passive_04"), SubResource("Passive_05"), SubResource("Passive_06"), SubResource("Passive_07"), SubResource("Active_makedonian"), SubResource("Active_dash"), SubResource("Active_stun"), SubResource("Active_conversion"), SubResource("Active_summon"), SubResource("Active_decoy"), SubResource("Active_slow_time")])
 
 [node name="Sprite2D (Terminal)" type="Sprite2D" parent="." unique_id=1789107964]
 material = ExtResource("1_sy66w")

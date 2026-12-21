@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/actor/abilities/actives/active_slow_time.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_slow_time.png" id="2"]
+[node name="ActiveSlowTime" type="Node"]
+script = ExtResource("1")
+reward_id = "slow_time"
+icon = ExtResource("2")
+duration = 5.0
+cooldown = 20.0

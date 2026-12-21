@@ -26,7 +26,8 @@ func initialize(direction: Vector2, source: ActorHealth = null, side := ActorHea
 	_configure_damage_sources()
 
 func _physics_process(delta) -> void:
-	var movement = _direction * _speed * delta
+	var rate := ActiveSlowTime.rate(self) if _shot_side == ActorHealth.CombatSide.ENEMY else 1.0
+	var movement = _direction * _speed * delta * rate
 	position += movement
 	_distance_traveled += movement.length()
 	if _distance_traveled >= _max_distance:
