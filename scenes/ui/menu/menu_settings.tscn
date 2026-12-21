@@ -26,7 +26,7 @@ expand_margin_bottom = 6.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nick"]
 
-[node name="Control (MenuSettings)" type="Control"]
+[node name="Control (MenuSettings)" type="Control" unique_id=416807894]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 8
@@ -39,9 +39,9 @@ grow_vertical = 2
 script = ExtResource("1_x2hje")
 bus_layout = ExtResource("11_bus")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=703378382]
 
-[node name="SettingsBackground" type="TextureRect" parent="CanvasLayer"]
+[node name="SettingsBackground" type="TextureRect" parent="CanvasLayer" unique_id=1293086688]
 material = ExtResource("2_h271e")
 anchors_preset = 8
 anchor_left = 0.5
@@ -49,36 +49,36 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -95.0
-offset_top = -88.0
+offset_top = -82.0
 offset_right = 95.0
-offset_bottom = 56.0
+offset_bottom = 82.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_ngbvi")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1474966727]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -90.0
-offset_top = -56.0
+offset_top = -62.0
 offset_right = 88.00189
-offset_bottom = 54.0
+offset_bottom = 85.000305
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer (Master)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
+[node name="HBoxContainer (Master)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1110724049]
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
 
-[node name="TextureRect (Master)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Master)"]
+[node name="TextureRect (Master)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Master)" unique_id=474772953]
 material = ExtResource("4_7dpwb")
 layout_mode = 2
 texture = ExtResource("4_0b1cv")
 
-[node name="MasterVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Master)"]
+[node name="MasterVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Master)" unique_id=1576371844]
 material = ExtResource("4_7dpwb")
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
@@ -92,16 +92,16 @@ step = 0.1
 value = 1.0
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer (Music)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
+[node name="HBoxContainer (Music)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=25210396]
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
 
-[node name="TextureRect (Music)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Music)"]
+[node name="TextureRect (Music)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Music)" unique_id=141785405]
 material = ExtResource("4_7dpwb")
 layout_mode = 2
 texture = ExtResource("6_ngbvi")
 
-[node name="MusicVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Music)"]
+[node name="MusicVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Music)" unique_id=1961764844]
 material = ExtResource("4_7dpwb")
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
@@ -115,16 +115,16 @@ step = 0.1
 value = 1.0
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer (Effects)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
+[node name="HBoxContainer (Effects)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1989411757]
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
 
-[node name="TextureRect (Effects)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Effects)"]
+[node name="TextureRect (Effects)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Effects)" unique_id=138579035]
 material = ExtResource("4_7dpwb")
 layout_mode = 2
 texture = ExtResource("5_ywggk")
 
-[node name="EffectsVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Effects)"]
+[node name="EffectsVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Effects)" unique_id=2010190226]
 material = ExtResource("4_7dpwb")
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
@@ -138,16 +138,39 @@ step = 0.1
 value = 1.0
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer (Vibration)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
+[node name="HBoxContainer (SFX)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1516944639]
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
 
-[node name="TextureRect (Vibration)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)"]
+[node name="TextureRect (SFX)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (SFX)" unique_id=152299069]
+material = ExtResource("4_7dpwb")
+layout_mode = 2
+texture = ExtResource("4_0b1cv")
+
+[node name="SfxVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (SFX)" unique_id=660138615]
+material = ExtResource("4_7dpwb")
+custom_minimum_size = Vector2(144, 18)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(2, 2)
+theme_override_icons/grabber = ExtResource("2_mhswj")
+theme_override_icons/grabber_highlight = ExtResource("2_mhswj")
+theme_override_styles/slider = SubResource("StyleBoxTexture_0b1cv")
+max_value = 1.0
+step = 0.1
+value = 1.0
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer (Vibration)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1655538859]
+custom_minimum_size = Vector2(144, 18)
+layout_mode = 2
+
+[node name="TextureRect (Vibration)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)" unique_id=1547921225]
 material = ExtResource("4_7dpwb")
 layout_mode = 2
 texture = ExtResource("8_mishw")
 
-[node name="VibrationVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)"]
+[node name="VibrationVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)" unique_id=712321707]
 material = ExtResource("4_7dpwb")
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
@@ -161,11 +184,11 @@ step = 0.1
 value = 1.0
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer (Nickname)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
+[node name="HBoxContainer (Nickname)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1052564875]
 custom_minimum_size = Vector2(144, 20)
 layout_mode = 2
 
-[node name="NicknameFrame" type="NinePatchRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)"]
+[node name="NicknameFrame" type="NinePatchRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)" unique_id=978744119]
 material = ExtResource("4_7dpwb")
 layout_mode = 2
 size_flags_horizontal = 3
@@ -175,7 +198,7 @@ patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
 
-[node name="NicknameEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)/NicknameFrame"]
+[node name="NicknameEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)/NicknameFrame" unique_id=413604645]
 material = ExtResource("4_7dpwb")
 layout_mode = 1
 anchors_preset = 15
@@ -204,5 +227,6 @@ caret_blink = true
 [connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Master)/MasterVolume" to="." method="_on_volume_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Music)/MusicVolume" to="." method="_on_music_volume_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Effects)/EffectsVolume" to="." method="_on_effects_volume_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (SFX)/SfxVolume" to="." method="_on_sfx_volume_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)/VibrationVolume" to="." method="_on_vibration_value_changed"]
 [connection signal="text_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)/NicknameFrame/NicknameEdit" to="." method="_on_nickname_text_changed"]

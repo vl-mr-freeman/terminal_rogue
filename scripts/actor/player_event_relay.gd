@@ -5,11 +5,12 @@ class_name PlayerEventRelay extends Node
 @onready var _ability: ActorAbility = $"../ActorAbility"
 @onready var _slot: PassiveSlot = $"../PassiveSlot"
 
+var _restoring := false
 var _bound_weapon: Weapon
 
 
 func _ready() -> void:
-	_slot.effect_changed.connect(_on_effect_changed)
+	_slot.effects_changed.connect(_on_effects_changed)
 	_health.health_changed.connect(_on_health_changed)
 	_health.protection_changed.connect(_on_protection_changed)
 	_health.died.connect(_on_player_died)
@@ -18,7 +19,7 @@ func _ready() -> void:
 	_ability.charge_changed.connect(PlayerEvents.emit_ability_charge_changed)
 	GameEvents.room_generated.connect(_on_room_generated)
 	PlayerEvents.run_restored.connect(_on_run_restored)
-	_report_inventory()
+	_on_effects_changed(_slot.effects())
 	PlayerEvents.emit_health_changed(_health.health, _health.health_max)
 	PlayerEvents.emit_protection_changed(_health.protection, _health.protection_max)
 	PlayerEvents.ability_changed.emit(_ability.reward_id, _ability.icon)
@@ -43,20 +44,18 @@ func _on_room_generated(_index: int, _center: Vector2, _points: Array[Vector2]) 
 		_health.restore_protection()
 
 
-func _on_run_restored(health: float, weapon_paths: PackedStringArray, passive_path: String) -> void:
+func _on_run_restored(health: float, weapon_paths: PackedStringArray, passive_paths: PackedStringArray) -> void:
 	if health > 0.0 and not _health.is_dead():
 		_health.health = health
+	_restoring = true
 	_equipment.clear_weapons()
 	for path in weapon_paths:
 		var weapon := _instantiate_weapon(path)
 		if weapon != null:
 			_equipment.pickup_weapon(weapon)
-	if passive_path.is_empty():
-		_slot.clear_effect()
-	elif passive_path != _slot.effect_scene_path:
-		var passive := load(passive_path) as PackedScene
-		if passive != null:
-			_slot.equip_scene(passive)
+	_slot.restore(passive_paths)
+	_restoring = false
+	_report_inventory()
 
 
 func _instantiate_weapon(path: String) -> Weapon:
@@ -75,17 +74,23 @@ func _on_weapons_changed(active_weapons: Array[Weapon]) -> void:
 	_report_inventory()
 
 
-func _on_effect_changed(icon: Texture2D, active: bool) -> void:
-	PlayerEvents.emit_passive_changed(icon, active)
+func _on_effects_changed(effects: Array[PassiveEffect]) -> void:
+	PlayerEvents.emit_passives_changed(effects)
 	_report_inventory()
 
 
 func _report_inventory() -> void:
+	if _restoring:
+		return
 	var paths := PackedStringArray()
 	for weapon in _equipment.weapons:
 		if is_instance_valid(weapon):
 			paths.append(weapon.scene_path)
-	PlayerEvents.emit_inventory_reported(paths, _slot.effect_scene_path, _ability != null)
+	var passive_paths := PackedStringArray()
+	for effect in _slot.effects():
+		if is_instance_valid(effect) and not effect.scene_file_path.is_empty():
+			passive_paths.append(effect.scene_file_path)
+	PlayerEvents.emit_inventory_reported(paths, passive_paths, _ability != null)
 
 
 func _rebind_weapon(weapon: Weapon) -> void:

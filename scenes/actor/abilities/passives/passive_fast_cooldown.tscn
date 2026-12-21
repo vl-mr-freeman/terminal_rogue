@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://qr7fnwa3ygkv" path="res://scripts/actor/abilities/passives/passive_fast_cooldown.gd" id="1_42oon"]
 [ext_resource type="Texture2D" uid="uid://dm1ymdtnugxnn" path="res://assets/sprites/abilities/passive/passive_fast_cooldown.png" id="2_alccn"]
+[ext_resource type="Texture2D" uid="uid://bojfiwgy0gouw" path="res://assets/sprites/ui/abilities/passive/passive_fast_cooldown.png" id="9_uiicon"]
 
 [node name="PassiveFastCooldown" type="Node"]
 script = ExtResource("1_42oon")
 icon = ExtResource("2_alccn")
+ui_icon = ExtResource("9_uiicon")

@@ -8,6 +8,10 @@ class_name Terminal extends Node2D
 @export var passive_weights := Vector4(55, 27, 13, 5)
 @export var active_weights := Vector4(55, 27, 13, 5)
 
+const FREE_SPINS_PER_SPAWN := 3
+var spins_left := FREE_SPINS_PER_SPAWN
+var _started := false
+var _category: TerminalLootEntry.Category
 var _bet: TerminalLootEntry
 var _slot_index := -1
 var _stake_id := -1
@@ -49,6 +53,7 @@ func entries_for_category(category: TerminalLootEntry.Category) -> Array[Termina
 
 
 func cancel_offer() -> void:
+	_started = false
 	_selected = null
 	_recipient = null
 	_bet = null
@@ -58,7 +63,10 @@ func cancel_offer() -> void:
 
 func roll_offer(category: TerminalLootEntry.Category, bet: TerminalLootEntry = null,
 		index := -1, recipient: PlayerLootApplier = null) -> TerminalLootEntry:
-	cancel_offer()
+	if _selected or spins_left <= 0 or not is_instance_valid(recipient):
+		return null
+	if not recipient.matches(category, index, bet):
+		return null
 	if category < 0 or category > TerminalLootEntry.Category.ACTIVE:
 		return null
 	if bet and (bet.category != category or not loot_table.has(bet)):
@@ -66,7 +74,7 @@ func roll_offer(category: TerminalLootEntry.Category, bet: TerminalLootEntry = n
 	var weights: Vector4 = [weapon_weights, passive_weights, active_weights][category]
 	var groups := {}
 	for entry in entries_for_category(category):
-		if bet and category != TerminalLootEntry.Category.ACTIVE and entry.reward_id == bet.reward_id:
+		if category != TerminalLootEntry.Category.ACTIVE and recipient.owns(entry):
 			continue
 		var tier := entry.rarity.tier
 		if not is_finite(weights[tier]) or weights[tier] <= 0.0:
@@ -81,17 +89,25 @@ func roll_offer(category: TerminalLootEntry.Category, bet: TerminalLootEntry = n
 	_bet = bet
 	_slot_index = index
 	_recipient = recipient
-	if recipient:
-		_stake_id = recipient.stake_id(category, index)
+	_category = category
+	_stake_id = recipient.stake_id(category, index)
 	return _selected
+
+
+func start_spin(offer: TerminalLootEntry) -> bool:
+	if not offer or offer != _selected or _started or spins_left <= 0:
+		return false
+	_started = true
+	spins_left -= 1
+	return true
 
 
 func claim_offer(offer: TerminalLootEntry, bet: TerminalLootEntry = null, index := -1) -> TerminalLootEntry.Result:
 	var recipient := _recipient
 	var expected_id := _stake_id
-	var matches := offer != null and offer == _selected and bet == _bet and index == _slot_index
+	var matches := _started and offer != null and offer.category == _category and loot_table.has(offer) and offer == _selected and bet == _bet and index == _slot_index
 	cancel_offer()
-	if not matches or not is_instance_valid(recipient) or not offer.is_available():
+	if is_queued_for_deletion() or not matches or not is_instance_valid(recipient) or not offer.is_available():
 		return TerminalLootEntry.Result.INVALID
 	var result := recipient.apply_offer(offer, bet, index, expected_id)
 	if result == TerminalLootEntry.Result.GRANTED:

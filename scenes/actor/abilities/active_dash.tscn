@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/abilities/dash-depart.png" id="fx_depart"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/abilities/dash-arrive.png" id="fx_arrive"]
+
 [ext_resource type="Script" path="res://scripts/actor/abilities/active_dash.gd" id="1_effect"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_dash.png" id="2_icon"]
 
@@ -7,5 +10,7 @@
 script = ExtResource("1_effect")
 reward_id = "dash"
 icon = ExtResource("2_icon")
+depart_sheet = ExtResource("fx_depart")
+arrive_sheet = ExtResource("fx_arrive")
 duration = 0.15
 cooldown = 4

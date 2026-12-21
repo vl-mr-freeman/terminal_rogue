@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/effects/bullet_impact.png" id="2_fx"]
 
 [node name="ImpactEffect" type="Node2D"]
-z_index = 5
 script = ExtResource("1_fx")
 lifetime = 0.25
 start_scale = 0.6

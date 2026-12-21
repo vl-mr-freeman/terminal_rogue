@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" path="res://scenes/weapon/bullet/viper_bullet.tscn" id="2_pmpra"]
 [ext_resource type="Texture2D" uid="uid://bcqgspqv444w7" path="res://assets/sprites/weapon/viper.png" id="4_tunjv"]
 [ext_resource type="AudioStream" uid="uid://xel56gbgiqfc" path="res://assets/audio/weapon/shoot_viper.sfxr" id="5_jwu15"]
+[ext_resource type="Texture2D" uid="uid://bnwuprvy4ifbr" path="res://assets/sprites/effects/muzzle_flash4.png" id="6_jwu15"]
 [ext_resource type="AudioStream" uid="uid://bvhnrwsx0xhrl" path="res://assets/audio/weapon/reload_viper.sfxr" id="reload_viper"]
-[ext_resource type="Texture2D" path="res://assets/sprites/effects/muzzle_flash.png" id="91_flash"]
 
 [node name="Weapon (viper)" type="Node2D" unique_id=1004223843 groups=["Weapon"]]
 y_sort_enabled = true
@@ -26,9 +26,8 @@ texture = ExtResource("4_tunjv")
 [node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=486497942]
 z_index = 1
 y_sort_enabled = true
-position = Vector2(28, -2)
+position = Vector2(18, -2)
 
-[node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="."]
+[node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="." unique_id=2117135327]
 visible = false
-texture = ExtResource("91_flash")
-
+texture = ExtResource("6_jwu15")

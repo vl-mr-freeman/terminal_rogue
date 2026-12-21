@@ -88,6 +88,7 @@ MAX_DELTAS = 256
 MAX_DELTA_AMOUNT = 1_000
 MAX_COMMIT_POINTS = 50_000
 MAX_WEAPONS = 8
+MAX_PASSIVES = 16
 MAX_PATH_LEN = 128
 MAX_SOURCE_LEN = 32
 
@@ -141,6 +142,7 @@ class RunStateIn(BaseModel):
     health: float = Field(ge=0.0, le=10_000.0)
     weapons: list[str] = Field(default_factory=list, max_length=MAX_WEAPONS)
     passive: str = Field(default="", max_length=MAX_PATH_LEN)
+    passives: list[str] = Field(default_factory=list, max_length=MAX_PASSIVES)
 
 
 class RunCommitIn(BaseModel):
@@ -193,6 +195,9 @@ def _validate_paths(state: RunStateIn) -> None:
             raise HTTPException(422, {"ok": False, "reason": "bad_weapon_path"})
     if state.passive and not state.passive.startswith("res://"):
         raise HTTPException(422, {"ok": False, "reason": "bad_passive_path"})
+    for path in state.passives:
+        if not path.startswith("res://") or len(path) > MAX_PATH_LEN:
+            raise HTTPException(422, {"ok": False, "reason": "bad_passive_path"})
 
 
 def _check_rate_limit(player_id: str) -> None:
@@ -235,7 +240,10 @@ async def run_commit(request: Request) -> dict:
     if total > MAX_COMMIT_POINTS:
         raise HTTPException(422, {"ok": False, "reason": "batch_too_large"})
     weapons_json = json.dumps(list(payload.state.weapons))
-    passive = payload.state.passive
+    passives = list(payload.state.passives)
+    if not passives and payload.state.passive:
+        passives = [payload.state.passive]
+    passives_json = json.dumps(passives)
     health = float(payload.state.health)
     now = int(time.time())
 
@@ -259,7 +267,7 @@ async def run_commit(request: Request) -> dict:
                     passive = excluded.passive,
                     updated_at = excluded.updated_at
                 """,
-                (payload.player_id, run_score, health, weapons_json, passive, now),
+                (payload.player_id, run_score, health, weapons_json, passives_json, now),
             )
             conn.execute(
                 """
@@ -320,13 +328,22 @@ async def run_state(request: Request, player_id: str = Query(min_length=6, max_l
             ).fetchone()
     if row is None:
         raise HTTPException(404, {"ok": False, "reason": "no_run"})
+    try:
+        passives = json.loads(row[3])
+        if not isinstance(passives, list):
+            passives = []
+    except Exception:
+        passives = []
+    if not passives and row[3]:
+        passives = [str(row[3])]
     return {
         "ok": True,
         "player_id": player_id,
         "score": int(row[0]),
         "health": float(row[1]),
         "weapons": json.loads(row[2]),
-        "passive": row[3],
+        "passives": passives,
+        "passive": passives[0] if passives else "",
     }
 
 

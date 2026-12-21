@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" path="res://scenes/weapon/bullet/uzi_bullet.tscn" id="2_amcgn"]
 [ext_resource type="Texture2D" uid="uid://6rlejnkv3gtw" path="res://assets/sprites/weapon/uzi.png" id="4_22hi3"]
 [ext_resource type="AudioStream" uid="uid://bv76fiu0j8hlk" path="res://assets/audio/weapon/shoot_uzi.sfxr" id="5_amcgn"]
+[ext_resource type="Texture2D" uid="uid://b1ko5uophmxbt" path="res://assets/sprites/effects/muzzle_flash2.png" id="6_51vyd"]
 [ext_resource type="AudioStream" uid="uid://b8sv0b0ljxkxe" path="res://assets/audio/weapon/reload_uzi.sfxr" id="reload_uzi"]
-[ext_resource type="Texture2D" path="res://assets/sprites/effects/muzzle_flash.png" id="91_flash"]
 
 [node name="Weapon (uzi)" type="Node2D" unique_id=1937471287 groups=["Weapon"]]
 y_sort_enabled = true
@@ -25,9 +25,8 @@ texture = ExtResource("4_22hi3")
 [node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1654379412]
 z_index = 1
 y_sort_enabled = true
-position = Vector2(28, -2)
+position = Vector2(10, -2)
 
-[node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="."]
+[node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="." unique_id=2126852324]
 visible = false
-texture = ExtResource("91_flash")
-
+texture = ExtResource("6_51vyd")

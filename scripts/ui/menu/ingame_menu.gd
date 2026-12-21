@@ -5,7 +5,7 @@ class_name InGameMenu extends MenuScreen
 @onready var _skill_icon: TextureRect = $"CanvasLayer/Container (Buttons)/TextureRect (Skill)"
 @onready var _skill_bar: TextureProgressBar = $"CanvasLayer/Container (Buttons)/TextureProgressBar (Skill)"
 @onready var _shoot_bar: TextureProgressBar = $"CanvasLayer/Container (Buttons)/TextureProgressBar (Shoot)"
-@onready var _passive_icon: TextureRect = $"CanvasLayer/VBoxContainer (Statistics)/TextureRect (Passive)"
+@onready var _passive_box: HBoxContainer = $"CanvasLayer/VBoxContainer (Statistics)/Box (Passives)"
 @onready var _score_label: Label = $"CanvasLayer/Container (Score)/Label (Score)"
 @onready var _added_label: Label = $"CanvasLayer/Container (Score)/Label (Added Score)"
 @onready var _multiplier_label: Label = $"CanvasLayer/Container (Score)/Label (Multiplier)"
@@ -35,12 +35,13 @@ func _ready() -> void:
 		PlayerEvents.reload_finished.connect(_on_reload_finished)
 		PlayerEvents.ability_changed.connect(_on_ability_changed)
 		PlayerEvents.ability_charge_changed.connect(_on_ability_charge_changed)
-		PlayerEvents.passive_changed.connect(_on_passive_changed)
+		PlayerEvents.passives_changed.connect(_on_passives_changed)
 		PlayerEvents.died.connect(_on_player_died)
 		PlayerScore.score_changed.connect(_on_score_changed)
 		PlayerScore.score_awarded.connect(_on_score_awarded)
 		PlayerScore.added_updated.connect(_on_added_updated)
 		PlayerScore.added_merged.connect(_on_added_merged)
+		_on_passives_changed(PlayerEvents.passive_effects())
 		_displayed = PlayerScore.current
 		_score_label.text = _format_score(_displayed)
 		_added_label.visible = false
@@ -89,6 +90,7 @@ func _on_ability_changed(_reward_id: String, icon: Texture2D) -> void:
 
 func _on_ability_charge_changed(current: float, maximum: float) -> void:
 		_skill_bar.max_value = maximum
+		_skill_bar.step = 0.01
 		_skill_bar.value = current
 
 func _on_score_changed(current: int) -> void:
@@ -146,7 +148,7 @@ func _set_displayed_score(value: float) -> void:
 
 func _format_score(value: int) -> String:
 		if value < 10000:
-				return "%04d" % value
+				return str(value)
 		if value < 1000000:
 				return "%.1fK" % (value / 1000.0)
 		return "%.2fM" % (value / 1000000.0)
@@ -193,9 +195,24 @@ func _set_materialize(value: float, mat: ShaderMaterial) -> void:
 		mat.set_shader_parameter(&"materialize", value)
 		mat.set_shader_parameter(&"time_override", float(Time.get_ticks_msec()) / 1000.0)
 
-func _on_passive_changed(icon: Texture2D, active: bool) -> void:
-		_passive_icon.texture = icon if active or icon == null else _dimmed_icon(icon)
-		_passive_icon.visible = icon != null
+func _on_passives_changed(effects: Array[PassiveEffect]) -> void:
+		while _passive_box.get_child_count() < PassiveSlot.LIMIT:
+				var icon := TextureRect.new()
+				icon.custom_minimum_size = Vector2(16, 16)
+				icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				_passive_box.add_child(icon)
+				register_glitch_item(icon)
+		for i in PassiveSlot.LIMIT:
+				var view := _passive_box.get_child(i) as TextureRect
+				view.visible = i < effects.size() and is_instance_valid(effects[i])
+				if view.visible:
+						var effect := effects[i]
+						var slot := effect.get_parent() as PassiveSlot
+						var texture := effect.display_icon()
+						view.texture = _dimmed_icon(texture) if texture and slot and not slot.is_charged(effect) else texture
+		_passive_box.visible = not effects.is_empty()
+
 
 func _dimmed_icon(icon: Texture2D) -> Texture2D:
 		# rain_glitch читает альфу текстуры напрямую, игнорируя modulate.

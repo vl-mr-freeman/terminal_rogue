@@ -59,7 +59,6 @@ script = ExtResource("1_mcyp3")
 heal = 125
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-z_index = 1
 material = SubResource("ShaderMaterial_ly1a2")
 texture = ExtResource("2_mcyp3")
 

@@ -1,22 +1,17 @@
 class_name PassiveSlot extends Node
 
+signal effects_changed(effects: Array[PassiveEffect])
+
 signal shield_restored
 
-signal effect_changed(icon: Texture2D, active: bool)
+const CHANNEL_SPEED := &"speed"
+const CHANNEL_OUTGOING := &"outgoing"
+const CHANNEL_INCOMING := &"incoming"
 
-var effect_id: int:
-	get:
-		return _effect.get_instance_id() if _effect else 0
-
-var effect_icon: Texture2D:
-	get:
-		return _effect.icon if _effect else null
-
-var effect_scene_path: String:
-	get:
-		return _effect.scene_file_path if _effect else ""
-
-var _effect: PassiveEffect
+const LIMIT := 2
+var _effects: Array[PassiveEffect] = [null, null]
+var _cooling: Array[PassiveEffect] = []
+var _channel_values: Dictionary = {}
 
 @onready var _actor_health: ActorHealth = $"../ActorHealth"
 @onready var _actor_movement: ActorMovement = $".."
@@ -30,54 +25,130 @@ var _speed := 1.0
 func _ready() -> void:
 	_equipment.weapons_changed.connect(_sync_weapons)
 	_actor_health.died.connect(_on_died)
-	for child in get_children():
-		if child is PassiveEffect:
-			_equip(child as PassiveEffect)
-			break
 
 
-func equip_scene(effect_scene: PackedScene) -> bool:
-	if effect_scene == null or _actor_health.is_dead():
+func effects() -> Array[PassiveEffect]:
+	var result: Array[PassiveEffect] = []
+	for effect in _effects:
+		if effect:
+			result.append(effect)
+	return result
+
+
+func effect_at(index: int) -> PassiveEffect:
+	return _effects[index] if index >= 0 and index < LIMIT else null
+
+
+func effect_id(index: int) -> int:
+	if index < 0 or index >= LIMIT:
+		return -1
+	return _effects[index].get_instance_id() if _effects[index] else 0
+
+
+func is_charged(effect: PassiveEffect) -> bool:
+	return not _cooling.has(effect)
+
+
+func _find(path: String) -> PassiveEffect:
+	for effect in effects():
+		if effect.scene_file_path == path:
+			return effect
+	return null
+
+
+func _create(scene: PackedScene) -> PassiveEffect:
+	if not scene or not scene.can_instantiate():
+		return null
+	var instance := scene.instantiate()
+	if instance is PassiveEffect:
+		return instance
+	if instance:
+		instance.free()
+	return null
+
+
+func equip_scene(scene: PackedScene, index: int, expected_id: int) -> bool:
+	if _actor_health.is_dead() or expected_id < 0 or effect_id(index) != expected_id:
 		return false
-	var instance := effect_scene.instantiate()
-	var effect := instance as PassiveEffect
-	if effect == null:
-		if instance:
-			instance.free()
+	if not scene or scene.resource_path.is_empty() or _find(scene.resource_path):
 		return false
-	clear_effect()
-	add_child(effect)
+	var effect := _create(scene)
+	if not effect:
+		return false
+	_remove_effect(_effects[index])
+	_effects[index] = effect
 	_equip(effect)
+	effects_changed.emit(effects())
 	return true
 
 
+func restore(paths: PackedStringArray) -> void:
+	if _actor_health.is_dead():
+		return
+	var next: Array[PassiveEffect] = []
+	for path in paths:
+		if not path.begins_with("res://scenes/actor/abilities/passives/") or not path.ends_with(".tscn") or ".." in path:
+			continue
+		if not ResourceLoader.exists(path, "PackedScene"):
+			continue
+		var scene := load(path) as PackedScene
+		if not scene or next.any(func(item: PassiveEffect): return item.scene_file_path == scene.resource_path):
+			continue
+		var effect := _find(scene.resource_path)
+		if not effect:
+			effect = _create(scene)
+		if effect:
+			next.append(effect)
+		if next.size() == LIMIT:
+			break
+	if next == effects():
+		return
+	for effect in effects():
+		if not next.has(effect):
+			_remove_effect(effect)
+	next.resize(LIMIT)
+	_effects = next
+	for effect in effects():
+		if not effect.get_parent():
+			_equip(effect)
+	effects_changed.emit(effects())
+
+
 func _equip(effect: PassiveEffect) -> void:
-	_effect = effect
-	effect.speed_multiplier_changed.connect(_on_speed_multiplier_changed)
-	effect.outgoing_multiplier_changed.connect(_on_outgoing_multiplier_changed)
-	effect.incoming_multiplier_changed.connect(_on_incoming_multiplier_changed)
+	add_child(effect)
+	effect.readiness_changed.connect(_on_readiness_changed.bind(effect))
+	effect.speed_multiplier_changed.connect(_on_multiplier_changed.bind(effect, CHANNEL_SPEED))
+	effect.outgoing_multiplier_changed.connect(_on_multiplier_changed.bind(effect, CHANNEL_OUTGOING))
+	effect.incoming_multiplier_changed.connect(_on_multiplier_changed.bind(effect, CHANNEL_INCOMING))
 	effect.heal_requested.connect(_on_heal_requested)
 	effect.shield_restored.connect(shield_restored.emit)
-	effect.readiness_changed.connect(_on_readiness_changed)
 	effect.setup(_actor_health)
-	effect_changed.emit(effect.icon, true)
 
 
-func clear_effect() -> void:
-	if _effect == null:
+func _on_readiness_changed(active: bool, effect: PassiveEffect) -> void:
+	if active:
+		_cooling.erase(effect)
+	elif not _cooling.has(effect):
+		_cooling.append(effect)
+	effects_changed.emit(effects())
+
+
+func _remove_effect(effect: PassiveEffect) -> void:
+	if not effect:
 		return
-	_on_speed_multiplier_changed(1.0)
-	_on_outgoing_multiplier_changed(1.0)
-	_on_incoming_multiplier_changed(1.0)
-	_effect.free()
-	_effect = null
-	effect_changed.emit(null, false)
+	_cooling.erase(effect)
+	var values: Dictionary = _channel_values.get(effect.get_instance_id(), {})
+	_channel_values.erase(effect.get_instance_id())
+	_effects[_effects.find(effect)] = null
+	effect.free()
+	for channel in values:
+		_apply_channel(channel)
 
 
-func _on_speed_multiplier_changed(multiplier: float) -> void:
-	_actor_movement.speed_multiplier = multiplier
-	_speed = multiplier
-	_sync_weapons(_equipment.current_weapons)
+func _on_died(_source: ActorHealth, _allow_chain: bool) -> void:
+	for effect in effects():
+		_remove_effect(effect)
+	effects_changed.emit(effects())
 
 
 func _sync_weapons(active: Array[Weapon]) -> void:
@@ -91,20 +162,29 @@ func _sync_weapons(active: Array[Weapon]) -> void:
 			_boosted.append(weapon)
 
 
-func _on_readiness_changed(active: bool) -> void:
-	effect_changed.emit(_effect.icon, active)
+func _on_multiplier_changed(value: float, effect: PassiveEffect, channel: StringName) -> void:
+	if not _effects.has(effect):
+		return
+	var stored: Variant = _channel_values.get(effect.get_instance_id())
+	var values: Dictionary = stored if stored is Dictionary else {}
+	values[channel] = value
+	_channel_values[effect.get_instance_id()] = values
+	_apply_channel(channel)
 
 
-func _on_died(_source: ActorHealth, _allow_chain: bool) -> void:
-	clear_effect()
-
-
-func _on_outgoing_multiplier_changed(multiplier: float) -> void:
-	_actor_health.set_outgoing_multiplier(multiplier)
-
-
-func _on_incoming_multiplier_changed(multiplier: float) -> void:
-	_actor_health.set_incoming_multiplier(multiplier)
+func _apply_channel(channel: StringName) -> void:
+	var product := 1.0
+	for values in _channel_values.values():
+		product *= float((values as Dictionary).get(channel, 1.0))
+	match channel:
+		CHANNEL_SPEED:
+			_actor_movement.speed_multiplier = product
+			_speed = product
+			_sync_weapons(_equipment.current_weapons)
+		CHANNEL_OUTGOING:
+			_actor_health.set_outgoing_multiplier(product)
+		CHANNEL_INCOMING:
+			_actor_health.set_incoming_multiplier(product)
 
 
 func _on_heal_requested(health_amount: float, protection_amount: float) -> void:

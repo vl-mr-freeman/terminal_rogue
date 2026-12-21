@@ -53,13 +53,21 @@ func _process(_delta: float) -> void:
 	for e in _entries:
 		var value := lerpf(e.from, e.to, eased)
 		if e.has("setter"):
+			if not e.setter.is_valid():
+				continue
 			e.setter.call(value)
 		elif e.has("mat"):
 			var mat: ShaderMaterial = e.mat
 			mat.set_shader_parameter(&"materialize", value)
 			mat.set_shader_parameter(&"time_override", _elapsed)
-		else:
-			(e.item as CanvasItem).modulate.a = value
+		elif e.has("item"):
+			var raw: Variant = e.get("item")
+			if raw == null or not is_instance_valid(raw):
+				continue
+			var item := raw as CanvasItem
+			if item == null:
+				continue
+			item.modulate.a = value
 	if t >= 1.0:
 		_finish()
 		finished.emit()

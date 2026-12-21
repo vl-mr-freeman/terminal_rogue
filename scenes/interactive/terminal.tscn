@@ -32,7 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://ducolv6rwbs4w" path="res://assets/sprites/weapon/autogun.png" id="19_hyl6t"]
 [ext_resource type="PackedScene" uid="uid://csk54rbc5onda" path="res://scenes/weapon/autogun.tscn" id="20_okia7"]
 [ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="20_outline"]
-[ext_resource type="Texture2D" uid="uid://8vrn3p0f8iur" path="res://assets/sprites/ui/abilities/active/ability_double_fire.png" id="21_activeicon"]
+[ext_resource type="Texture2D" uid="uid://buorjid3pm8sx" path="res://assets/sprites/abilities/active/ability_double_fire.png" id="21_activeicon"]
 [ext_resource type="Texture2D" uid="uid://bbhto01k2173p" path="res://assets/sprites/weapon/shotgun.png" id="21_xvea7"]
 [ext_resource type="Resource" uid="uid://bs44341pdqh45" path="res://assets/rarity/red_rarity.tres" id="22_1ejq1"]
 [ext_resource type="PackedScene" uid="uid://b33drci8du64q" path="res://scenes/weapon/shotgun.tscn" id="23_r06xq"]

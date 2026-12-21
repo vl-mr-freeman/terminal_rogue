@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/effects/explosion.png" id="2_fx"]
 
 [node name="ExplosionEffect" type="Node2D"]
-z_index = 5
 script = ExtResource("1_fx")
 lifetime = 0.45
 start_scale = 0.7

@@ -1,5 +1,7 @@
 class_name ActiveConversion extends ActiveEffect
 
+@export var scan_sheet: Texture2D
+var _scan: AbilityVfx
 var _target: ActorHealth
 var _sprite: AnimatedSprite2D
 var _original_frames: SpriteFrames
@@ -22,6 +24,7 @@ func try_start(actor: ActorMovement) -> bool:
 		_sprite.sprite_frames = _white_frames(_original_frames)
 	_target.tree_exiting.connect(_on_target_exiting)
 	GameEvents.enemy_killed.connect(_on_enemy_killed)
+	_scan = AbilityVfx.play(_target.get_parent() as Node2D, scan_sheet, Vector2i(4, 3), 0.035)
 	return true
 
 
@@ -53,6 +56,9 @@ func _on_target_exiting() -> void:
 
 
 func finish() -> void:
+	if is_instance_valid(_scan):
+		_scan.stop()
+	_scan = null
 	if is_instance_valid(_sprite) and _original_frames:
 		_sprite.sprite_frames = _original_frames
 	_sprite = null

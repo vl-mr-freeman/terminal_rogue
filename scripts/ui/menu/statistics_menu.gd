@@ -70,6 +70,7 @@ func _add_row(
 	var row := row_scene.instantiate()
 	_rows.add_child(row)
 	row.setup(rank, nickname, score_current, score_best, is_current, rank_text)
+	register_glitch_item(row)
 
 
 func _clear_rows() -> void:

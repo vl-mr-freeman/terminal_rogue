@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://djdv7n2t8io17" path="res://scripts/actor/abilities/passives/passive_death_explosion.gd" id="1_jsogb"]
 [ext_resource type="Texture2D" uid="uid://cp6fm6wt1clsa" path="res://assets/sprites/effects/passive_explosion.png" id="2_b4uao"]
 [ext_resource type="Texture2D" uid="uid://bd3j6jjlhsb0t" path="res://assets/sprites/abilities/passive/passive_death_explosion.png" id="3_cjxoe"]
+[ext_resource type="Texture2D" uid="uid://cdlhcshqsrkss" path="res://assets/sprites/ui/abilities/passive/passive_death_explosion.png" id="9_uiicon"]
 
 [node name="PassiveDeathExplosion" type="Node"]
 script = ExtResource("1_jsogb")
 explosion_texture = ExtResource("2_b4uao")
 icon = ExtResource("3_cjxoe")
+ui_icon = ExtResource("9_uiicon")

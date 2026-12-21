@@ -12,6 +12,8 @@ signal shield_restored
 signal readiness_changed(active: bool)
 
 @export var icon: Texture2D
+
+@export var ui_icon: Texture2D
 var _health: ActorHealth
 
 
@@ -23,3 +25,7 @@ func setup(health: ActorHealth) -> void:
 
 func _bind() -> void:
 	pass
+
+
+func display_icon() -> Texture2D:
+	return ui_icon if ui_icon != null else icon

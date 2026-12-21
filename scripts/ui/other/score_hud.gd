@@ -23,17 +23,21 @@ var _spikes := {}
 var _transitioning := false
 
 
+var _multiplier := 1.0
+
+
 func _ready() -> void:
+        _multiplier = PlayerScore.combo.current_multiplier()
         _displayed_score = float(PlayerScore.current)
         _score_label.text = _format_score(PlayerScore.current)
         _added_label.text = _format_added(PlayerScore.pending)
-        _multiplier_label.text = _format_multiplier(PlayerScore.combo.current_multiplier())
+        _multiplier_label.text = _format_multiplier(_multiplier)
         _materialize[_score_label] = 1.0
         _materialize[_added_label] = 1.0 if PlayerScore.pending > 0 else 0.0
         _materialize[_multiplier_label] = 1.0 if PlayerScore.pending > 0 else 0.0
         PlayerScore.score_changed.connect(_on_score_changed)
-        PlayerScore.score_awarded.connect(_on_score_awarded)
         PlayerScore.added_updated.connect(_on_added_updated)
+        PlayerScore.score_awarded.connect(_on_score_awarded)
         PlayerScore.added_merged.connect(_on_added_merged)
         var screen := _find_screen()
         if screen != null:
@@ -91,6 +95,9 @@ func _on_score_awarded(_gained: int, _multiplier: float) -> void:
 
 
 func _on_added_updated(pending: int, multiplier: float) -> void:
+        if pending <= 0:
+                return
+        _multiplier = multiplier
         _added_label.text = _format_added(pending)
         _multiplier_label.text = _format_multiplier(multiplier)
         _layout()
@@ -100,8 +107,12 @@ func _on_added_merged(_merged: int) -> void:
         _pulse(_score_label)
         _spike(_score_label)
         _kill_merge()
+        var from_total := _displayed_score
+        var to_total := float(PlayerScore.current)
+        if is_equal_approx(from_total, to_total):
+                return
         _merge_tween = create_tween()
-        _merge_tween.tween_method(_render_displayed_score, _displayed_score, float(PlayerScore.current), MERGE_DURATION) \
+        _merge_tween.tween_method(_render_displayed_score, from_total, to_total, MERGE_DURATION) \
                         .set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 

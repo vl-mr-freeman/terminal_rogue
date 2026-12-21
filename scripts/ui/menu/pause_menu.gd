@@ -6,6 +6,8 @@ const DOUBLE_FIRE := preload("res://assets/sprites/ui/abilities/active/ability_d
 
 @onready var _pause_buttons: HBoxContainer = $CanvasLayer/HBoxContainer
 var _debug := CenterContainer.new()
+var _choices := HBoxContainer.new()
+var _choosing_for: CharacterBody2D
 var _feedback := Label.new()
 
 
@@ -45,6 +47,9 @@ func _build_debug_menu() -> void:
                 grid.add_child(button)
         catalog.free()
 
+        _choices.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+        rows.add_child(_choices)
+        _choices.hide()
         _style_label(_feedback)
         rows.add_child(_feedback)
         var back := TextureButton.new()
@@ -102,6 +107,7 @@ func _open_debug() -> void:
 
 
 func _close_debug() -> void:
+        _cancel_choice()
         _debug.hide()
         $CanvasLayer/OpenDebug.show()
         _pause_buttons.show()
@@ -124,7 +130,50 @@ func _grant(item: TerminalLootEntry) -> void:
         if not player:
                 return
         var applier := player.get_node("PlayerLootApplier") as PlayerLootApplier
-        if applier.grant_debug(item):
+        _cancel_choice()
+        if item.category == TerminalLootEntry.Category.PASSIVE:
+                if applier.owns(item):
+                        return
+                var slot := player.get_node("PassiveSlot") as PassiveSlot
+                if slot.effects().size() == PassiveSlot.LIMIT:
+                        _choosing_for = player
+                        player.tree_exiting.connect(_cancel_choice)
+                        for i in PassiveSlot.LIMIT:
+                                var action := _replace_passive.bind(item, player, i, slot.effect_id(i))
+                                _choices.add_child(_button(slot.effect_at(i).display_icon(), action))
+                        _choices.add_child(_button(preload("res://assets/sprites/ui/buttons/resume_button.png"), _cancel_choice))
+                        _feedback.text = "REPLACE PASSIVE / CANCEL"
+                        _choices.show()
+                        return
+        _apply_debug(applier, item)
+
+
+func _replace_passive(item: TerminalLootEntry, player: CharacterBody2D, index: int, expected: int) -> void:
+        var valid := is_instance_valid(player) and player == _choosing_for and player == _debug_player()
+        _cancel_choice()
+        if valid:
+                _apply_debug(player.get_node("PlayerLootApplier"), item, index, expected)
+
+
+func _cancel_choice() -> void:
+        if is_instance_valid(_choosing_for):
+                _choosing_for.tree_exiting.disconnect(_cancel_choice)
+        _choosing_for = null
+        _choices.hide()
+        for child in _choices.get_children():
+                _choices.remove_child(child)
+                child.queue_free()
+        _feedback.text = "DEBUG"
+
+
+func set_target(value: bool) -> void:
+        if not value:
+                _cancel_choice()
+        super.set_target(value)
+
+
+func _apply_debug(applier: PlayerLootApplier, item: TerminalLootEntry, index := -1, expected := -1) -> void:
+        if applier.grant_debug(item, index, expected):
                 RunSync.begin_debug_session()
                 _feedback.text = item.reward_id
 

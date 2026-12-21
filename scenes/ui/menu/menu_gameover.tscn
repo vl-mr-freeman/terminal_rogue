@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c588e2espwp34" path="res://scripts/ui/menu/gameover_menu.gd" id="1_re26l"]
 [ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/rain_glitch_ui_background.tres" id="2_dvidh"]
+[ext_resource type="Texture2D" uid="uid://da85d2radfffr" path="res://assets/sprites/ui/scrollbar/scrollbar_slider.png" id="3_5by3u"]
 [ext_resource type="Texture2D" uid="uid://bdvjh8owbmfq6" path="res://assets/sprites/ui/background/gameover_background.png" id="3_th27l"]
 [ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/rain_glitch_ui_button.tres" id="4_dvidh"]
 [ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/buttons/resume_button.png" id="4_eq1ft"]
+[ext_resource type="Texture2D" uid="uid://dg4f1onhxy5wo" path="res://assets/sprites/ui/scrollbar/scrollbar_grabber.png" id="4_q742b"]
 [ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://assets/materials/rain_glitch_ui_texture.tres" id="4_th27l"]
 [ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/buttons/resume_button_pressed.png" id="5_aoe7j"]
 [ext_resource type="Texture2D" uid="uid://dnsp6o85aip6o" path="res://assets/sprites/ui/buttons/ads_button.png" id="6_5by3u"]
@@ -23,6 +25,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_re26l")
 row_scene = ExtResource("8_row")
+scroll_track = ExtResource("3_5by3u")
+scroll_grabber = ExtResource("4_q742b")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482535323]
 
@@ -51,7 +55,7 @@ anchor_bottom = 0.5
 offset_left = -156.0
 offset_top = -68.0
 offset_right = 156.0
-offset_bottom = 98.0
+offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0

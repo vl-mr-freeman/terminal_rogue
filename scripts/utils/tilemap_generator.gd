@@ -11,6 +11,7 @@ const DIR_VECTORS := {
 	DIR_W: Vector2i(1, 0),
 }
 const MAX_NARROW_GAP := 2
+const FLOOR_NO_NAV_ALTERNATIVE := 1
 const MASK_PAD := 4
 const MAX_LEVELS := 16
 const WALL_MARGIN := 2.5
@@ -547,12 +548,27 @@ func _paint_room(room: GeneratedRoom) -> void:
 	for c in room.cells:
 		_floor[c] = true
 	for c in room.cells:
-		_paint(floor_layer, c, _pick_variant(floor_tiles, 0))
+		if room.obstacles.has(c):
+			_paint_floor_no_nav(c)
+		else:
+			_paint(floor_layer, c, _pick_variant(floor_tiles, 0))
 	for c in room.obstacle_paint:
 		var job: Array = room.obstacle_paint[c]
 		_paint(obstacle_high_layer if job[0] else obstacle_low_layer, c, job[1])
 	_refresh_walls(_bounds_of(room.cells).grow(2))
 
+
+func _paint_floor_no_nav(c: Vector2i) -> void:
+	var v := _pick_variant(floor_tiles, 0)
+	if v == null or floor_layer == null:
+		return
+	var atlas: TileSetAtlasSource = null
+	if floor_layer.tile_set != null and floor_layer.tile_set.has_source(v.source_id):
+		atlas = floor_layer.tile_set.get_source(v.source_id) as TileSetAtlasSource
+	if atlas != null and atlas.has_tile(v.atlas_coords) and atlas.has_alternative_tile(v.atlas_coords, FLOOR_NO_NAV_ALTERNATIVE):
+		floor_layer.set_cell(_to_cell(c), v.source_id, v.atlas_coords, FLOOR_NO_NAV_ALTERNATIVE)
+	else:
+		_paint(floor_layer, c, v)
 
 func _clear_room_tiles() -> void:
 	_floor.clear()

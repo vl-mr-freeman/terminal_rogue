@@ -5,7 +5,7 @@ const SUFFIXES := ["", "K", "M", "B", "T"]
 
 static func score(value: int) -> String:
 	if value < 10000:
-		return "%04d" % value
+		return str(value)
 	return _short(float(value))
 
 static func bonus(value: int) -> String:

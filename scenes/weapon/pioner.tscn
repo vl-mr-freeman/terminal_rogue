@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" path="res://scenes/weapon/bullet/pioner_bullet.tscn" id="2_qdf1t"]
 [ext_resource type="Texture2D" uid="uid://woqiyd5wojda" path="res://assets/sprites/weapon/pioner.png" id="4_qdf1t"]
 [ext_resource type="AudioStream" uid="uid://ev14aoka3du8" path="res://assets/audio/weapon/shoot_pioner.sfxr" id="5_0pnvv"]
+[ext_resource type="Texture2D" uid="uid://6syb1jwe3fhw" path="res://assets/sprites/effects/muzzle_flash.png" id="91_flash"]
 [ext_resource type="AudioStream" uid="uid://eilwrhp1hpwu" path="res://assets/audio/weapon/reload_pioner.sfxr" id="reload_pioner"]
-[ext_resource type="Texture2D" path="res://assets/sprites/effects/muzzle_flash.png" id="91_flash"]
 
 [node name="Weapon (Pioner)" type="Node2D" unique_id=1425259002 groups=["Weapon"]]
 y_sort_enabled = true
@@ -23,9 +23,8 @@ scene_path = "res://scenes/weapon/pioner.tscn"
 texture = ExtResource("4_qdf1t")
 
 [node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=791818704]
-position = Vector2(28, -1)
+position = Vector2(10, -1)
 
-[node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="."]
+[node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="." unique_id=1255201115]
 visible = false
 texture = ExtResource("91_flash")
-

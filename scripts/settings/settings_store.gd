@@ -2,7 +2,7 @@ extends Node
 
 const SETTINGS_PATH := "user://settings.cfg"
 const SETTINGS_BACKUP_PATH := "user://settings.cfg.bak"
-const SETTINGS_KEYS := ["master", "music", "vfx", "vibration"]
+const SETTINGS_KEYS := ["master", "music", "vfx", "vibration", "sfx"]
 const SETTINGS_MAX_BYTES := 4096
 
 var _settings := {}
@@ -15,6 +15,9 @@ var music_volume: float:
 var vfx_volume: float:
 	get:
 		return _settings["vfx"]
+var sfx_volume: float:
+	get:
+		return _settings["sfx"]
 var vibration_strength: float:
 	get:
 		return _settings["vibration"]
@@ -25,10 +28,21 @@ func _enter_tree() -> void:
 	var backup := _read_settings(SETTINGS_BACKUP_PATH)
 	for key in SETTINGS_KEYS:
 		_settings[key] = primary.get(key, backup.get(key, 1.0))
+	_apply_audio()
 
 
-func update_settings(master := -1.0, music := -1.0, vfx := -1.0, vibration := -1.0) -> void:
-	var values := [master, music, vfx, vibration]
+func _apply_audio() -> void:
+	for bus in ["Master", "Music", "VFX", "SFX"]:
+		var index := AudioServer.get_bus_index(bus)
+		if index < 0:
+			continue
+		var volume: float = _settings[bus.to_lower()]
+		AudioServer.set_bus_mute(index, volume == 0.0)
+		AudioServer.set_bus_volume_db(index, linear_to_db(volume) if volume > 0.0 else -80.0)
+
+
+func update_settings(master := -1.0, music := -1.0, vfx := -1.0, vibration := -1.0, sfx := -1.0) -> void:
+	var values := [master, music, vfx, vibration, sfx]
 	var should_save := false
 	for index in SETTINGS_KEYS.size():
 		var value: float = values[index]
@@ -37,6 +51,7 @@ func update_settings(master := -1.0, music := -1.0, vfx := -1.0, vibration := -1
 		if _set_setting(SETTINGS_KEYS[index], value):
 			should_save = true
 	if should_save:
+		_apply_audio()
 		_save_settings()
 
 
@@ -89,10 +104,9 @@ func _read_settings(path: String) -> Dictionary:
 
 func _save_settings() -> void:
 	var content := "[audio]\n"
-	for key in SETTINGS_KEYS:
-		if key == "vibration":
-			content += "\n[haptics]\n"
+	for key in ["master", "music", "vfx", "sfx"]:
 		content += "%s=%.1f\n" % [key, _settings[key]]
+	content += "\n[haptics]\nvibration=%.1f\n" % vibration_strength
 	if not _write_settings_file(SETTINGS_PATH, content):
 		return
 	# Резервная копия содержит только успешно записанные проверенные значения.
