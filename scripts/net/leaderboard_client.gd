@@ -25,8 +25,9 @@ var player_name: String:
         set(value):
                 var cleaned := value.strip_edges().substr(0, NAME_MAX_LENGTH)
                 _player_name = cleaned if not cleaned.is_empty() else DEFAULT_NAME
+                _store_identity()
                 _name_push_timer.start()
-var _player_name := DEFAULT_NAME
+var _player_name := ""
 var _crypto := Crypto.new()
 var _secret_bytes := REQUEST_SECRET.to_utf8_buffer()
 var _name_push_timer := Timer.new()
@@ -58,7 +59,6 @@ func fetch_profile() -> void:
 
 func _on_profile_response(code: int, chunk: PackedByteArray) -> void:
         if code == 404:
-                _player_name = _generate_default_name()
                 push_name()
                 return
         if code != 200:
@@ -133,16 +133,19 @@ func _load_or_create_identity() -> void:
         var cfg := ConfigFile.new()
         if cfg.load(IDENTITY_PATH) == OK:
                 player_id = str(cfg.get_value("identity", "player_id", ""))
+                _player_name = str(cfg.get_value("identity", "player_name", ""))
         if player_id.is_empty():
                 player_id = _generate_device_id()
+        if _player_name.is_empty():
                 _player_name = _generate_default_name()
-                _store_identity()
-                push_name()
+        _store_identity()
+        push_name()
 
 
 func _store_identity() -> void:
         var cfg := ConfigFile.new()
         cfg.set_value("identity", "player_id", player_id)
+        cfg.set_value("identity", "player_name", _player_name)
         cfg.save(IDENTITY_PATH)
 
 

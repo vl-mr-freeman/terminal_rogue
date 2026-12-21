@@ -2,6 +2,11 @@ class_name TerminalInventoryRow extends Control
 
 signal selection_changed(entry: TerminalLootEntry)
 
+const WEAPON_SLOTS := 2
+const MIN_PASSIVE_SLOTS := 2
+const ACTIVE_SLOTS := 1
+const ROW_PADDING := 12.0
+
 @export_group("Row")
 @export var slot_size: Vector2 = Vector2(42, 42)
 @export_range(0, 32, 1) var slot_gap: int = 4
@@ -11,8 +16,10 @@ const ICON_INSET := 4.0
 const FRAME_OVERHANG := 2.0
 
 var _items: Array[TerminalLootEntry] = []
+var _categories: Array[TerminalLootEntry.Category] = []
 var _slots: Array[Control] = []
-var _selected: TerminalLootEntry
+var _selected_index := -1
+var _base_width := 236.0
 var locked := false
 var _punch: FramePunch
 
@@ -20,74 +27,105 @@ var _punch: FramePunch
 func _ready() -> void:
         clip_contents = true
         mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _base_width = size.x
         _punch = FramePunch.new()
         add_child(_punch)
 
 
-func setup_items(items: Array[TerminalLootEntry]) -> void:
+func setup_slots(
+        weapons: Array[TerminalLootEntry],
+        passives: Array[TerminalLootEntry],
+        actives: Array[TerminalLootEntry]
+) -> void:
         locked = false
-        _selected = null
+        _selected_index = -1
         _punch.clear()
-        _rebuild(items)
-        if not _items.is_empty():
-                _select(_items[0], true)
+        var items: Array[TerminalLootEntry] = []
+        var categories: Array[TerminalLootEntry.Category] = []
+        _fill_category(items, categories, TerminalLootEntry.Category.WEAPON, weapons, WEAPON_SLOTS)
+        _fill_category(
+                items,
+                categories,
+                TerminalLootEntry.Category.PASSIVE,
+                passives,
+                MIN_PASSIVE_SLOTS
+        )
+        _fill_category(items, categories, TerminalLootEntry.Category.ACTIVE, actives, ACTIVE_SLOTS)
+        _rebuild(items, categories)
+        _select_index(0, true)
+
+
+func _fill_category(
+        items: Array[TerminalLootEntry],
+        categories: Array[TerminalLootEntry.Category],
+        category: TerminalLootEntry.Category,
+        entries: Array[TerminalLootEntry],
+        count: int
+) -> void:
+        for i in count:
+                items.append(entries[i] if i < entries.size() else null)
+                categories.append(category)
 
 
 func current_entry() -> TerminalLootEntry:
-        return _selected
+        if _selected_index < 0 or _selected_index >= _items.size():
+                return null
+        return _items[_selected_index]
+
+
+func current_category() -> TerminalLootEntry.Category:
+        if _selected_index >= 0 and _selected_index < _categories.size():
+                return _categories[_selected_index]
+        var entry := current_entry()
+        return entry.category if entry != null else TerminalLootEntry.Category.WEAPON
 
 
 func punch_selection() -> void:
-        var slot := _slot_for_entry(_selected)
+        var slot := _slot_at(_selected_index)
         if slot != null:
                 _punch.punch(slot.get_meta(&"frame") as TextureRect)
 
 
-func replace_item(old_entry: TerminalLootEntry, new_entry: TerminalLootEntry) -> void:
-        if old_entry == null or new_entry == null or old_entry == new_entry:
+func fill_selected(entry: TerminalLootEntry) -> void:
+        if entry == null or _selected_index < 0 or _selected_index >= _items.size():
                 return
-        for i in range(_items.size()):
-                if _items[i] == old_entry:
-                        _items[i] = new_entry
-        for slot in _slots:
-                if slot.get_meta(&"entry") == old_entry:
-                        _set_slot_item(slot, new_entry)
-        if _selected == old_entry:
-                _selected = new_entry
+        _items[_selected_index] = entry
+        _set_slot_item(_slots[_selected_index], entry)
 
 
 func clear() -> void:
         locked = false
-        _selected = null
+        _selected_index = -1
         _punch.clear()
-        _rebuild([])
+        _rebuild([], [])
 
 
 func _on_slot_gui_input(event: InputEvent, index: int) -> void:
-        if locked or _items.is_empty():
+        if locked:
                 return
         if event is InputEventMouseButton:
                 var button := event as InputEventMouseButton
                 if button.pressed and button.button_index == MOUSE_BUTTON_LEFT:
-                        _select(_items[index], false)
+                        _select_index(index, false)
                         accept_event()
 
 
-func _select(entry: TerminalLootEntry, silent: bool) -> void:
-        if entry == null or entry == _selected:
+func _select_index(index: int, silent: bool) -> void:
+        if locked or index < 0 or index >= _slots.size():
                 return
-        _selected = entry
-        for slot in _slots:
-                (slot.get_meta(&"frame") as TextureRect).visible = slot.get_meta(&"entry") == entry
-        if not silent:
-                var frame := _slot_for_entry(entry).get_meta(&"frame") as TextureRect
-                _punch.punch(frame)
-                if entry.rarity != null:
+        var changed := index != _selected_index
+        _selected_index = index
+        for i in range(_slots.size()):
+                (_slots[i].get_meta(&"frame") as TextureRect).visible = i == index
+        if not silent and changed:
+                _punch.punch(_slots[index].get_meta(&"frame") as TextureRect)
+                var entry := _items[index]
+                if entry != null and entry.rarity != null:
                         Sfx.play_stream(entry.rarity.drop_sound)
-        selection_changed.emit(entry)
+        selection_changed.emit(_items[index])
 
 
-func _rebuild(items: Array[TerminalLootEntry]) -> void:
+func _rebuild(items: Array[TerminalLootEntry], categories: Array[TerminalLootEntry.Category]) -> void:
         for child in get_children():
                 if child is FramePunch:
                         continue
@@ -95,11 +133,13 @@ func _rebuild(items: Array[TerminalLootEntry]) -> void:
                 child.queue_free()
         _slots.clear()
         _items = items.duplicate()
-        if _items.is_empty():
-                return
+        _categories = categories.duplicate()
         var count := _items.size()
+        if count == 0:
+                return
         var total_width := float(count) * slot_size.x + float(count - 1) * float(slot_gap)
-        var start_x := (size.x - total_width) / 2.0
+        var width := _fit_width(total_width + ROW_PADDING)
+        var start_x := (width - total_width) / 2.0
         var start_y := (size.y - slot_size.y) / 2.0
         for i in range(count):
                 var slot := _create_slot()
@@ -108,6 +148,14 @@ func _rebuild(items: Array[TerminalLootEntry]) -> void:
                 _slots.append(slot)
                 _set_slot_item(slot, _items[i])
                 slot.gui_input.connect(_on_slot_gui_input.bind(i))
+
+
+func _fit_width(min_width: float) -> float:
+        var width := maxf(_base_width, min_width)
+        offset_left = -(width * 0.5)
+        offset_right = width * 0.5
+        size = Vector2(width, size.y)
+        return width
 
 
 func _create_slot() -> TextureRect:
@@ -168,8 +216,7 @@ func _set_slot_item(slot: Control, entry: TerminalLootEntry) -> void:
         backdrop.modulate = tier.color
 
 
-func _slot_for_entry(entry: TerminalLootEntry) -> Control:
-        for slot in _slots:
-                if slot.get_meta(&"entry") == entry:
-                        return slot
-        return null
+func _slot_at(index: int) -> Control:
+        if index < 0 or index >= _slots.size():
+                return null
+        return _slots[index]

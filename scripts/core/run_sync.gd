@@ -17,7 +17,7 @@ var _generation := 0
 var _syncing_score := false
 var _cached_health := 0.0
 var _cached_weapon_paths := PackedStringArray()
-var _cached_passive_path := ""
+var _cached_passive_paths := PackedStringArray()
 
 
 func _enter_tree() -> void:
@@ -46,10 +46,10 @@ func _on_health_changed(current: float, _max_value: float) -> void:
 
 
 func _on_inventory_reported(
-	weapon_paths: PackedStringArray, passive_scene_path: String, _has_ability: bool
+	weapon_paths: PackedStringArray, passive_scene_paths: PackedStringArray, _has_ability: bool
 ) -> void:
 	_cached_weapon_paths = weapon_paths
-	_cached_passive_path = passive_scene_path
+	_cached_passive_paths = passive_scene_paths
 
 
 func _on_room_generated(_index: int, _center: Vector2, _points: Array[Vector2]) -> void:
@@ -104,7 +104,8 @@ func _try_send() -> void:
 			{
 				"health": _cached_health,
 				"weapons": Array(_cached_weapon_paths),
-				"passive": _cached_passive_path,
+				"passives": Array(_cached_passive_paths),
+				"passive": (_cached_passive_paths[0] if not _cached_passive_paths.is_empty() else ""),
 			},
 		}
 		_busy = true
@@ -184,6 +185,16 @@ func _on_state_response(code: int, chunk: PackedByteArray, generation: int) -> v
 		for path in raw_weapons as Array:
 			weapons.append(str(path))
 	var health := float(state.get("health", 0.0))
+	var passive_paths := PackedStringArray()
+	var raw_passives: Variant = state.get("passives", null)
+	if raw_passives is Array:
+		for path in raw_passives as Array:
+			var passive_path := str(path)
+			if not passive_path.is_empty():
+				passive_paths.append(passive_path)
+	var legacy_passive := str(state.get("passive", ""))
+	if passive_paths.is_empty() and not legacy_passive.is_empty():
+		passive_paths.append(legacy_passive)
 	if health > 0.0:
-		PlayerEvents.emit_run_restored(health, weapons, str(state.get("passive", "")))
+		PlayerEvents.emit_run_restored(health, weapons, passive_paths)
 	run_restore_finished.emit(true)

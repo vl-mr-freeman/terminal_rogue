@@ -14,13 +14,13 @@ signal reload_timing_changed(duration: float, remaining: float)
 
 signal ability_charge_changed(current: float, max_value: float)
 
-signal passive_changed(icon: Texture2D, active: bool)
+signal passives_changed(effects: Array[PassiveEffect])
 
 signal died
 
-signal inventory_reported(weapon_paths: PackedStringArray, passive_scene_path: String, has_ability: bool)
+signal inventory_reported(weapon_paths: PackedStringArray, passive_scene_paths: PackedStringArray, has_ability: bool)
 
-signal run_restored(health: float, weapon_paths: PackedStringArray, passive_path: String)
+signal run_restored(health: float, weapon_paths: PackedStringArray, passive_paths: PackedStringArray)
 
 signal joystick_moved(direction: Vector2)
 
@@ -53,8 +53,16 @@ func emit_ability_charge_changed(current: float, max_value: float) -> void:
 	ability_charge_changed.emit(current, max_value)
 
 
-func emit_passive_changed(icon: Texture2D, active: bool) -> void:
-	passive_changed.emit(icon, active)
+var _passive_effects: Array[PassiveEffect] = []
+
+
+func emit_passives_changed(effects: Array[PassiveEffect]) -> void:
+	_passive_effects = effects.duplicate()
+	passives_changed.emit(_passive_effects)
+
+
+func passive_effects() -> Array[PassiveEffect]:
+	return _passive_effects
 
 
 func emit_died() -> void:
@@ -62,13 +70,13 @@ func emit_died() -> void:
 
 
 func emit_inventory_reported(
-	weapon_paths: PackedStringArray, passive_scene_path: String, has_ability: bool
+	weapon_paths: PackedStringArray, passive_scene_paths: PackedStringArray, has_ability: bool
 ) -> void:
-	inventory_reported.emit(weapon_paths, passive_scene_path, has_ability)
+	inventory_reported.emit(weapon_paths, passive_scene_paths, has_ability)
 
 
-func emit_run_restored(health: float, weapon_paths: PackedStringArray, passive_path: String) -> void:
-	run_restored.emit(health, weapon_paths, passive_path)
+func emit_run_restored(health: float, weapon_paths: PackedStringArray, passive_paths: PackedStringArray) -> void:
+	run_restored.emit(health, weapon_paths, passive_paths)
 
 
 func emit_joystick_moved(direction: Vector2) -> void:

@@ -12,7 +12,7 @@ func _ready() -> void:
 	assert(release_sound != null, "Sfx: release_sound is not assigned in the editor")
 	_player = AudioStreamPlayer.new()
 	_player.stream = AudioStreamPolyphonic.new()
-	_player.bus = &"Master"
+	_player.bus = _resolve_bus(&"SFX")
 	_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_player)
 	_player.play()
@@ -47,7 +47,7 @@ func play_at(
 		return
 	var player := AudioStreamPlayer2D.new()
 	player.stream = stream
-	player.bus = &"Master"
+	player.bus = _resolve_bus(&"VFX")
 	player.volume_db = volume_db
 	player.pitch_scale = randf_range(pitch_range.x, pitch_range.y)
 	world.add_child(player)
@@ -61,7 +61,7 @@ func play_music(stream: AudioStream, volume_db := 0.0) -> void:
 		return
 	if _music == null:
 		_music = AudioStreamPlayer.new()
-		_music.bus = &"Master"
+		_music.bus = _resolve_bus(&"Music")
 		_music.process_mode = Node.PROCESS_MODE_ALWAYS
 		add_child(_music)
 	if _music.stream == stream and _music.playing:
@@ -82,3 +82,7 @@ var music_pitch: float:
 	set(value):
 		if _music:
 			_music.pitch_scale = value
+
+
+func _resolve_bus(bus: StringName) -> StringName:
+	return bus if AudioServer.get_bus_index(bus) >= 0 else &"Master"

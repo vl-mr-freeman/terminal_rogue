@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b854ho4dn6cdm" path="res://scenes/ui/menu/menu_pause.tscn" id="2_1pxh0"]
 [ext_resource type="PackedScene" uid="uid://bea5pe1oljiw5" path="res://scenes/ui/menu/menu_settings.tscn" id="3_e11en"]
 [ext_resource type="PackedScene" uid="uid://ds2wktm4p8gsa" path="res://scenes/ui/menu/menu_statistics.tscn" id="4_288ov"]
-[ext_resource type="PackedScene" uid="uid://blqafrdnm7xks" path="res://scenes/ui/menu/menu_ingame.tscn" id="5_tub5d"]
+[ext_resource type="PackedScene" uid="uid://blqafrdnm7xks" path="res://assets/menu_ingame.tscn" id="5_tub5d"]
 [ext_resource type="PackedScene" uid="uid://21eowaxcj7je" path="res://scenes/ui/menu/menu_gameover.tscn" id="6_dnmb1"]
 [ext_resource type="PackedScene" uid="uid://nsbwbjg7ilet" path="res://scenes/ui/menu/menu_terminal.tscn" id="7_5j7hh"]
 [ext_resource type="Script" uid="uid://bkgckqj2hgcir" path="res://scripts/ui/other/ui_sfx.gd" id="9_2nsh4"]

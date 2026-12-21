@@ -17,11 +17,17 @@
 [ext_resource type="TileSet" uid="uid://dwpoj0x8qxawp" path="res://assets/tilesets/obstacle_high_tileset.tres" id="16_yl14x"]
 [ext_resource type="PackedScene" uid="uid://d1w57o3f5434k" path="res://scenes/weapon/pioner.tscn" id="17_pio"]
 [ext_resource type="PackedScene" uid="uid://cwag33x4rk4mh" path="res://scenes/actor/player/player.tscn" id="17_plr"]
+[ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="18_mtlon"]
+[ext_resource type="PackedScene" path="res://scenes/weapon/bullet/uzi_bullet.tscn" id="19_6bpv7"]
 [ext_resource type="Script" uid="uid://503lunkn0teg" path="res://scripts/audio/environment_music.gd" id="20_1a5x7"]
+[ext_resource type="AudioStream" uid="uid://bv76fiu0j8hlk" path="res://assets/audio/weapon/shoot_uzi.sfxr" id="20_gg1wd"]
 [ext_resource type="PackedScene" uid="uid://c1t2t53ixcieh" path="res://scenes/actor/enemy/enemy_circle.tscn" id="20_yabhx"]
+[ext_resource type="AudioStream" uid="uid://b8sv0b0ljxkxe" path="res://assets/audio/weapon/reload_uzi.sfxr" id="21_82vwx"]
 [ext_resource type="PackedScene" uid="uid://coiy8uy76mu4x" path="res://scenes/weapon/uzi.tscn" id="21_gg1wd"]
 [ext_resource type="AudioStream" uid="uid://yn56ns5mwcy1" path="res://assets/audio/environment/environment.mp3" id="21_o34t1"]
 [ext_resource type="PackedScene" uid="uid://c77yu0hm3cfag" path="res://scenes/interactive/terminal.tscn" id="22_term"]
+[ext_resource type="Texture2D" uid="uid://6rlejnkv3gtw" path="res://assets/sprites/weapon/uzi.png" id="22_yl14x"]
+[ext_resource type="Texture2D" uid="uid://b1ko5uophmxbt" path="res://assets/sprites/effects/muzzle_flash2.png" id="23_dl7kl"]
 
 [sub_resource type="Resource" id="Resource_snurj"]
 script = ExtResource("9_t8485")
@@ -242,6 +248,91 @@ wave_weight = SubResource("Resource_m1jwc")
 weapon_entries = Array[ExtResource("16_6jjd3")]([SubResource("Resource_p1nuy")])
 metadata/_custom_type_script = "uid://u3rc3unoa2oh"
 
+[sub_resource type="Curve" id="Curve_xg60w"]
+_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ey7dl"]
+_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_yabhx"]
+script = ExtResource("13_5bliq")
+min_curve = SubResource("Curve_ey7dl")
+max_curve = SubResource("Curve_xg60w")
+
+[sub_resource type="Curve" id="Curve_m1jwc"]
+_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_8ab0k"]
+_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_fgxf4"]
+script = ExtResource("13_5bliq")
+min_value = 1.0
+min_curve = SubResource("Curve_8ab0k")
+max_curve = SubResource("Curve_m1jwc")
+
+[sub_resource type="Curve" id="Curve_h1ujw"]
+_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_g74kp"]
+_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_jv7yg"]
+script = ExtResource("13_5bliq")
+min_value = 1.0
+min_curve = SubResource("Curve_g74kp")
+max_curve = SubResource("Curve_h1ujw")
+
+[sub_resource type="PackedScene" id="PackedScene_lx3wh"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("Weapon (uzi)", "Node2D", "Weapon", "y_sort_enabled", "script", "fire_rate", "ammo", "reload_time", "spread", "bullet_scene", "shoot_sound", "reload_sound", "scene_path", "Sprite2D", "Sprite2D", "texture", "Marker2D (Muzzle)", "Marker2D", "z_index", "y_sort_enabled", "position", "Sprite2D (Muzzle Flash)", "Sprite2D", "visible", "texture"),
+"node_count": 4,
+"node_ids": PackedInt32Array(1937471287, 1713247731, 1654379412, 2126852324),
+"node_paths": [NodePath("."), NodePath("."), NodePath(".")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 10, 3, 0, 4, 1, 5, 2, 6, 3, 7, 4, 8, 5, 9, 6, 10, 7, 11, 8, 12, 9, 1, 2, 1073741824, 0, 14, 13, -1, 1, 15, 10, 0, 1073741825, 0, 17, 16, -1, 3, 18, 11, 19, 12, 20, 13, 0, 1073741826, 0, 22, 21, -1, 2, 23, 14, 24, 15, 0),
+"variants": [true, ExtResource("18_mtlon"), 0.1, 25, 1.0, 5.0, ExtResource("19_6bpv7"), ExtResource("20_gg1wd"), ExtResource("21_82vwx"), "res://scenes/weapon/uzi.tscn", ExtResource("22_yl14x"), 1, true, Vector2(10, -2), false, ExtResource("23_dl7kl")],
+"version": 3
+}
+
+[sub_resource type="Curve" id="Curve_2sf5r"]
+_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_bq2qk"]
+_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_bdusj"]
+script = ExtResource("13_5bliq")
+min_value = 1.0
+min_curve = SubResource("Curve_bq2qk")
+max_curve = SubResource("Curve_2sf5r")
+
+[sub_resource type="Resource" id="Resource_dejrw"]
+script = ExtResource("16_6jjd3")
+scene = SubResource("PackedScene_lx3wh")
+room_weight = SubResource("Resource_jv7yg")
+wave_weight = SubResource("Resource_bdusj")
+metadata/_custom_type_script = "uid://l3bn0k3x0a85"
+
+[sub_resource type="Resource" id="Resource_yhjxb"]
+script = ExtResource("14_uonyc")
+scene = ExtResource("20_yabhx")
+room_weight = SubResource("Resource_yabhx")
+wave_weight = SubResource("Resource_fgxf4")
+weapon_entries = Array[ExtResource("16_6jjd3")]([SubResource("Resource_dejrw")])
+metadata/_custom_type_script = "uid://u3rc3unoa2oh"
+
 [node name="Matrix" type="Node2D" unique_id=2128737815]
 y_sort_enabled = true
 
@@ -321,7 +412,7 @@ enemies_per_room = SubResource("Resource_uonyc")
 enemies_per_wave = SubResource("Resource_pcbbl")
 wave_delay_per_room = SubResource("Resource_0mfbu")
 spawn_delay_per_wave = SubResource("Resource_4kamm")
-entries = Array[ExtResource("14_uonyc")]([SubResource("Resource_5bliq")])
+entries = Array[ExtResource("14_uonyc")]([SubResource("Resource_5bliq"), SubResource("Resource_yhjxb")])
 
 [node name="PlayerSpawner" type="Node2D" parent="." unique_id=197189065]
 script = ExtResource("16_uonyc")

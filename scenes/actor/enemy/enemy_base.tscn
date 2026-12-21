@@ -435,10 +435,10 @@ shape = SubResource("CapsuleShape2D_4mfkd")
 light_mask = 4
 y_sort_enabled = true
 material = ExtResource("3_p1nuy")
-position = Vector2(0, -8)
+position = Vector2(0, -25)
 sprite_frames = SubResource("SpriteFrames_3xmt4")
 animation = &"idle_front"
-offset = Vector2(0, -16)
+offset = Vector2(0, 1)
 script = ExtResource("90_geff")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1236773682]
@@ -459,9 +459,9 @@ script = ExtResource("6_3xmt4")
 z_as_relative = false
 y_sort_enabled = true
 material = ExtResource("8_3xmt4")
-position = Vector2(0, -8)
+position = Vector2(0, -25)
 texture = ExtResource("8_jckjd")
-offset = Vector2(0, -16)
+offset = Vector2(0, 1)
 script = ExtResource("93_sview")
 break_sound = ExtResource("sfx_shield_break")
 hide_on_disappear = true
@@ -469,7 +469,8 @@ hide_on_disappear = true
 [node name="Shadow" type="Sprite2D" parent="." unique_id=2042557313]
 z_as_relative = false
 y_sort_enabled = true
-position = Vector2(0, -4)
+position = Vector2(0, -25)
+offset = Vector2(0, 21)
 texture = ExtResource("10_qpvst")
 
 [node name="Aim Detector" type="Area2D" parent="." unique_id=984970257 node_paths=PackedStringArray("area_exceptions", "body_exceptions")]
@@ -507,7 +508,6 @@ pickup_points = [NodePath("../ActorAimer")]
 metadata/_custom_type_script = "uid://dgji7k80x8k3b"
 
 [node name="ActorAimer" type="Node2D" parent="." unique_id=2126989213]
-z_index = 1
 position = Vector2(0, -24)
 script = ExtResource("11_8ovfk")
 rotation_speed = 10.0
@@ -536,3 +536,4 @@ heal_scene = ExtResource("96_heal")
 [connection signal="materialized" from="Lifecycle" to="WeaponControl" method="enable_fire"]
 [connection signal="vanishing" from="Lifecycle" to="." method="disable"]
 [connection signal="vanishing" from="Lifecycle" to="WeaponControl" method="disable_fire"]
+[connection signal="vanishing" from="Lifecycle" to="Shield" method="disappear"]

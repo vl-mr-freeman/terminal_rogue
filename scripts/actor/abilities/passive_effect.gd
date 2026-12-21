@@ -11,6 +11,8 @@ signal heal_requested(health_amount: float, protection_amount: float)
 signal shield_restored
 
 @export var icon: Texture2D
+
+@export var ui_icon: Texture2D
 var _health: ActorHealth
 var _ability: ActorAbility
 
@@ -25,3 +27,7 @@ func setup(health: ActorHealth, ability: ActorAbility) -> void:
 
 func _bind() -> void:
 	pass
+
+
+func display_icon() -> Texture2D:
+	return ui_icon if ui_icon != null else icon

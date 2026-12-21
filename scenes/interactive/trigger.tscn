@@ -5,9 +5,11 @@
 
 [node name="Trigger" type="Node2D"]
 y_sort_enabled = true
+use_parent_material = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 y_sort_enabled = true
+use_parent_material = true
 material = ExtResource("2_egs82")
 position = Vector2(0, -24)
 texture = ExtResource("3_g0fti")

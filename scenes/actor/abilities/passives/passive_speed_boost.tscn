@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ci5o34yrlk1r" path="res://scripts/actor/abilities/passives/passive_speed_boost.gd" id="1_u7x6r"]
 [ext_resource type="Texture2D" uid="uid://caxdwe4pxeb3f" path="res://assets/sprites/abilities/passive/passive_speed_boost.png" id="2_ysppr"]
+[ext_resource type="Texture2D" uid="uid://db4ogvfbohp6c" path="res://assets/sprites/ui/abilities/passive/passive_speed_boost.png" id="9_uiicon"]
 
 [node name="PassiveSpeedBoost" type="Node"]
 script = ExtResource("1_u7x6r")
 icon = ExtResource("2_ysppr")
+ui_icon = ExtResource("9_uiicon")

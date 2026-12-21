@@ -7,6 +7,7 @@ const COLOR_NICK_WHITE := Color(1.0, 1.0, 1.0)
 @onready var music_volume: HSlider = $"CanvasLayer/VBoxContainer/HBoxContainer (Music)/MusicVolume"
 @onready var effects_volume: HSlider = $"CanvasLayer/VBoxContainer/HBoxContainer (Effects)/EffectsVolume"
 @onready var vibration: HSlider = $"CanvasLayer/VBoxContainer/HBoxContainer (Vibration)/VibrationVolume"
+@onready var sfx_volume: HSlider = $"CanvasLayer/VBoxContainer/HBoxContainer (SFX)/SfxVolume"
 @onready
 var nickname_edit: LineEdit = $"CanvasLayer/VBoxContainer/HBoxContainer (Nickname)/NicknameFrame/NicknameEdit"
 
@@ -21,6 +22,8 @@ func _ready() -> void:
 	AudioServer.set_bus_volume_db(1, linear_to_db(music_volume.value))
 	effects_volume.value = Settings.vfx_volume
 	AudioServer.set_bus_volume_db(2, linear_to_db(effects_volume.value))
+	sfx_volume.value = Settings.sfx_volume
+	AudioServer.set_bus_volume_db(3, linear_to_db(sfx_volume.value))
 	vibration.value = Settings.vibration_strength
 	nickname_edit.text = LeaderboardClient.player_name
 	LeaderboardClient.name_received.connect(_on_name_received)
@@ -76,6 +79,11 @@ func _on_music_volume_value_changed(value: float) -> void:
 func _on_effects_volume_value_changed(value: float) -> void:
 	Settings.update_settings(-1.0, -1.0, value)
 	AudioServer.set_bus_volume_db(2, linear_to_db(value))
+
+
+func _on_sfx_volume_value_changed(value: float) -> void:
+	Settings.update_settings(-1.0, -1.0, -1.0, -1.0, value)
+	AudioServer.set_bus_volume_db(3, linear_to_db(value))
 
 
 func _on_vibration_value_changed(value: float) -> void:

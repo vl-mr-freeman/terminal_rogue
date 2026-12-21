@@ -37,8 +37,13 @@ func entries_for_category(category: TerminalLootEntry.Category) -> Array[Termina
 	return result
 
 
-func roll_offer(category: TerminalLootEntry.Category, bet: TerminalLootEntry = null) -> TerminalLootEntry:
-	var pool := entries_for_category(category)
+func roll_offer(
+		category: TerminalLootEntry.Category,
+		bet: TerminalLootEntry = null,
+		owned_weapon_paths: PackedStringArray = PackedStringArray(),
+		owned_passive_paths: PackedStringArray = PackedStringArray()
+) -> TerminalLootEntry:
+	var pool := _without_owned(entries_for_category(category), owned_weapon_paths, owned_passive_paths)
 	if bet != null and category != TerminalLootEntry.Category.ACTIVE:
 		var without_bet: Array[TerminalLootEntry] = []
 		for entry in pool:
@@ -50,8 +55,39 @@ func roll_offer(category: TerminalLootEntry.Category, bet: TerminalLootEntry = n
 	return _selected
 
 
+func _without_owned(
+		pool: Array[TerminalLootEntry],
+		owned_weapon_paths: PackedStringArray,
+		owned_passive_paths: PackedStringArray
+) -> Array[TerminalLootEntry]:
+	var result: Array[TerminalLootEntry] = []
+	for entry in pool:
+		if entry == null:
+			continue
+		if entry.category == TerminalLootEntry.Category.WEAPON and entry.scene != null \
+					and owned_weapon_paths.has(entry.scene.resource_path):
+			continue
+		if entry.category == TerminalLootEntry.Category.PASSIVE and entry.passive_scene != null \
+					and owned_passive_paths.has(entry.passive_scene.resource_path):
+			continue
+		result.append(entry)
+	return result
+
+
 func claim_offer(offer: TerminalLootEntry, bet: TerminalLootEntry = null) -> bool:
 	if offer == null or offer != _selected:
 		return false
 	GameEvents.emit_terminal_prize_granted(offer, bet)
+	return true
+
+
+const FREE_SPINS_PER_SPAWN := 3
+
+var _free_spins_left := FREE_SPINS_PER_SPAWN
+
+
+func consume_free_spin() -> bool:
+	if _free_spins_left <= 0:
+		return false
+	_free_spins_left -= 1
 	return true

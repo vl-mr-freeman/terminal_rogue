@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dqmk6g8x4p3dn" path="res://assets/sprites/ui/joystick/joystick_stick_pressed.png" id="4_vtvlb"]
 [ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/rain_glitch_ui_button.tres" id="5_knjun"]
 [ext_resource type="Texture2D" uid="uid://dj8fxpovtau06" path="res://assets/sprites/ui/buttons/shoot_button.png" id="8_ah5xx"]
+[ext_resource type="Material" path="res://assets/materials/rain_glitch_ui_text.tres" id="9_hm5t7"]
 [ext_resource type="Texture2D" uid="uid://bfpacoul7xh6n" path="res://assets/sprites/ui/buttons/pause_button_pressed.png" id="9_to44m"]
 [ext_resource type="Texture2D" uid="uid://c52p5gw5eme2x" path="res://assets/sprites/ui/buttons/skill_button.png" id="10_nrj1f"]
 [ext_resource type="Texture2D" uid="uid://br5ck65tko8i0" path="res://assets/sprites/ui/buttons/switch_button.png" id="10_to44m"]
@@ -191,14 +192,11 @@ texture = ExtResource("14_idx1i")
 custom_minimum_size = Vector2(180, 14)
 layout_mode = 2
 
-[node name="TextureRect (Passive)" type="TextureRect" parent="CanvasLayer/VBoxContainer (Statistics)" unique_id=1975300641]
+[node name="Box (Passives)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer (Statistics)" unique_id=1975300641]
 visible = false
-custom_minimum_size = Vector2(16, 16)
-custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 0
-expand_mode = 1
-stretch_mode = 5
+theme_override_constants/separation = 2
 
 [node name="Container (Pause)" type="Container" parent="CanvasLayer" unique_id=93726638]
 custom_minimum_size = Vector2(42, 42)
@@ -216,7 +214,7 @@ material = ExtResource("5_knjun")
 texture_normal = ExtResource("11_idx1i")
 texture_pressed = ExtResource("9_to44m")
 
-[node name="Container (Score)" type="Control" parent="CanvasLayer" unique_id=579874925]
+[node name="Container (Score)" type="Control" parent="CanvasLayer" unique_id=1928872879]
 layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
@@ -224,7 +222,8 @@ anchor_right = 0.5
 offset_top = 24.0
 offset_bottom = 24.0
 
-[node name="Label (Score)" type="Label" parent="CanvasLayer/Container (Score)" unique_id=1692040312]
+[node name="Label (Score)" type="Label" parent="CanvasLayer/Container (Score)" unique_id=494649641]
+material = ExtResource("9_hm5t7")
 layout_mode = 0
 offset_bottom = 42.0
 grow_horizontal = 2
@@ -235,7 +234,7 @@ theme_override_fonts/font = ExtResource("22_hm5t7")
 theme_override_font_sizes/font_size = 17
 text = "0000"
 
-[node name="Label (Added Score)" type="Label" parent="CanvasLayer/Container (Score)" unique_id=1127026385]
+[node name="Label (Added Score)" type="Label" parent="CanvasLayer/Container (Score)" unique_id=1920949638]
 visible = false
 material = SubResource("ShaderMaterial_added")
 layout_mode = 0
@@ -247,7 +246,7 @@ theme_override_fonts/font = ExtResource("22_hm5t7")
 theme_override_font_sizes/font_size = 14
 text = "+0"
 
-[node name="Label (Multiplier)" type="Label" parent="CanvasLayer/Container (Score)" unique_id=72226127]
+[node name="Label (Multiplier)" type="Label" parent="CanvasLayer/Container (Score)" unique_id=1644571158]
 visible = false
 material = SubResource("ShaderMaterial_multiplier")
 layout_mode = 0
