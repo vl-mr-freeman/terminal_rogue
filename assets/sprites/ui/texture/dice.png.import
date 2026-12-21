@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qgvky2y10xa6"
-path="res://.godot/imported/terminal_background.png-51cdc146921b4fec4176cadb0d2eee2b.ctex"
+uid="uid://bond60875atqw"
+path="res://.godot/imported/dice.png-d200442a4537a1217f3a94f96b2b4408.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/background/terminal_background.png"
-dest_files=["res://.godot/imported/terminal_background.png-51cdc146921b4fec4176cadb0d2eee2b.ctex"]
+source_file="res://assets/sprites/ui/texture/dice.png"
+dest_files=["res://.godot/imported/dice.png-d200442a4537a1217f3a94f96b2b4408.ctex"]
 
 [params]
 

@@ -101,11 +101,11 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
-func _on_press(click_pos: Vector2) -> void:
+func _on_press(click_position: Vector2) -> void:
 	_is_pressed = true
 	joystick_pressed.emit()
 	_update_visuals()
-	_update_stick(click_pos)
+	_update_stick(click_position)
 
 
 func _on_release() -> void:
@@ -115,10 +115,14 @@ func _on_release() -> void:
 	_update_visuals()
 
 
-func _update_stick(click_pos: Vector2) -> void:
+func _on_joystick_moved(direction: Vector2) -> void:
+	PlayerEvents.emit_joystick_moved(direction)
+
+
+func _update_stick(click_position: Vector2) -> void:
 	if not _stick_sprite:
 		return
-	var offset = click_pos - _center_pos
+	var offset = click_position - _center_pos
 	var distance = offset.length()
 	if distance > max_distance:
 		offset = offset.normalized() * max_distance

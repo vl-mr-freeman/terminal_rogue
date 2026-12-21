@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdvjh8owbmfq6"
-path="res://.godot/imported/gameover_background.png-069e199163e19cc6c363cd82cd66e5da.ctex"
+uid="uid://isshhpyfixev"
+path="res://.godot/imported/chart.png-03a774f4d9b21a61486fdfaf91df9444.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/background/gameover_background.png"
-dest_files=["res://.godot/imported/gameover_background.png-069e199163e19cc6c363cd82cd66e5da.ctex"]
+source_file="res://assets/sprites/ui/texture/chart.png"
+dest_files=["res://.godot/imported/chart.png-03a774f4d9b21a61486fdfaf91df9444.ctex"]
 
 [params]
 

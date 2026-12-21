@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://dkhqfvlydgigh" path="res://scripts/ui/menu/settings_menu.gd" id="1_x2hje"]
 [ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/rain_glitch_ui_background.tres" id="2_h271e"]
 [ext_resource type="Texture2D" uid="uid://dbxh8alx2ajt8" path="res://assets/sprites/ui/slider/slider_grabber.png" id="2_mhswj"]
-[ext_resource type="Texture2D" uid="uid://c0c8swgg7pdli" path="res://assets/sprites/ui/background/settings_background.png" id="2_ngbvi"]
 [ext_resource type="Texture2D" uid="uid://h7vtr27nair8" path="res://assets/sprites/ui/slider/slider_track.png" id="3_x3vyp"]
 [ext_resource type="Texture2D" uid="uid://dlju4rbcxmg8y" path="res://assets/sprites/ui/texture/volume.png" id="4_0b1cv"]
 [ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://assets/materials/rain_glitch_ui_texture.tres" id="4_7dpwb"]
+[ext_resource type="Texture2D" uid="uid://diedo28myfwe0" path="res://assets/sprites/ui/background/background.png" id="5_148am"]
 [ext_resource type="Texture2D" uid="uid://c0d851ggkrxu6" path="res://assets/sprites/ui/texture/vfx.png" id="5_ywggk"]
+[ext_resource type="Texture2D" uid="uid://bv0srn7cxevrl" path="res://assets/sprites/ui/texture/gear.png" id="6_jv11q"]
+[ext_resource type="Material" path="res://assets/materials/rain_glitch_ui_text.tres" id="6_n7qrg"]
 [ext_resource type="Texture2D" uid="uid://h5g7muluabpr" path="res://assets/sprites/ui/texture/music.png" id="6_ngbvi"]
 [ext_resource type="Texture2D" uid="uid://ds3k51m8j3iys" path="res://assets/sprites/ui/texture/vibration.png" id="8_mishw"]
 [ext_resource type="Texture2D" uid="uid://d3ynqkd1f6ee8" path="res://assets/sprites/ui/frame/input_frame.png" id="9_nick"]
@@ -42,20 +44,56 @@ bus_layout = ExtResource("11_bus")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=703378382]
 
-[node name="SettingsBackground" type="TextureRect" parent="CanvasLayer" unique_id=1293086688]
+[node name="NinePatchRect (Background)" type="NinePatchRect" parent="CanvasLayer" unique_id=681315870]
 material = ExtResource("2_h271e")
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
-offset_top = -82.0
-offset_right = 95.0
-offset_bottom = 82.0
+offset_left = -104.0
+offset_top = -94.0
+offset_right = 104.0
+offset_bottom = 94.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_ngbvi")
+texture = ExtResource("5_148am")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1708210624]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -86.0
+offset_right = 69.99994
+offset_bottom = -63.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect (Icon)" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=2068296848]
+custom_minimum_size = Vector2(23, 23)
+custom_maximum_size = Vector2(23, 23)
+layout_mode = 2
+texture = ExtResource("6_jv11q")
+
+[node name="Lable (Name)" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1524341745]
+material = ExtResource("6_n7qrg")
+custom_minimum_size = Vector2(112, 19)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5372549, 0.8, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+theme_override_fonts/font = ExtResource("10_nick")
+theme_override_font_sizes/font_size = 18
+text = "Settings"
+horizontal_alignment = 1
+uppercase = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1474966727]
 anchors_preset = 8

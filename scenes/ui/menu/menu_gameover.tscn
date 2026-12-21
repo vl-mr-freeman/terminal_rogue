@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c588e2espwp34" path="res://scripts/ui/menu/gameover_menu.gd" id="1_re26l"]
 [ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/rain_glitch_ui_background.tres" id="2_dvidh"]
 [ext_resource type="Texture2D" uid="uid://da85d2radfffr" path="res://assets/sprites/ui/scrollbar/scrollbar_slider.png" id="3_5by3u"]
-[ext_resource type="Texture2D" uid="uid://bdvjh8owbmfq6" path="res://assets/sprites/ui/background/gameover_background.png" id="3_th27l"]
 [ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/rain_glitch_ui_button.tres" id="4_dvidh"]
 [ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/buttons/resume_button.png" id="4_eq1ft"]
 [ext_resource type="Texture2D" uid="uid://dg4f1onhxy5wo" path="res://assets/sprites/ui/scrollbar/scrollbar_grabber.png" id="4_q742b"]
@@ -11,7 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/buttons/resume_button_pressed.png" id="5_aoe7j"]
 [ext_resource type="Texture2D" uid="uid://dnsp6o85aip6o" path="res://assets/sprites/ui/buttons/ads_button.png" id="6_5by3u"]
 [ext_resource type="Texture2D" uid="uid://u8ojew4jpr2o" path="res://assets/sprites/ui/buttons/ads_button_pressed.png" id="7_q742b"]
+[ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="7_td27n"]
 [ext_resource type="PackedScene" uid="uid://b88647782gl34" path="res://scenes/ui/other/player_row.tscn" id="8_row"]
+[ext_resource type="Texture2D" uid="uid://diedo28myfwe0" path="res://assets/sprites/ui/background/background.png" id="13_q742b"]
 
 [node name="Control (MenuGameover)" type="Control" unique_id=192548198]
 process_mode = 3
@@ -30,7 +31,7 @@ scroll_grabber = ExtResource("4_q742b")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482535323]
 
-[node name="GameoverBackground" type="TextureRect" parent="CanvasLayer" unique_id=1892557167]
+[node name="NinePatchRect (Background)" type="NinePatchRect" parent="CanvasLayer" unique_id=217990695]
 material = ExtResource("2_dvidh")
 anchors_preset = 8
 anchor_left = 0.5
@@ -43,7 +44,31 @@ offset_right = 164.0
 offset_bottom = 105.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_th27l")
+texture = ExtResource("13_q742b")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 6
+
+[node name="Lable (Name)" type="Label" parent="CanvasLayer" unique_id=1430598439]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.5
+offset_top = -93.14
+offset_right = 57.5
+offset_bottom = -70.14006
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5372549, 0.8, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+theme_override_fonts/font = ExtResource("7_td27n")
+theme_override_font_sizes/font_size = 18
+text = "Game Over"
+uppercase = true
 
 [node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer" unique_id=1452609548]
 material = ExtResource("4_th27l")

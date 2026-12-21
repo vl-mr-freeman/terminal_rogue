@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" uid="uid://btt0jy6qqq4w3" path="res://scripts/ui/menu/terminal_menu.gd" id="1_6p3nf"]
 [ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/rain_glitch_ui_background.tres" id="2_eoh5w"]
-[ext_resource type="Texture2D" uid="uid://qgvky2y10xa6" path="res://assets/sprites/ui/background/terminal_background.png" id="3_6p3nf"]
+[ext_resource type="Texture2D" uid="uid://diedo28myfwe0" path="res://assets/sprites/ui/background/background.png" id="3_qgxvo"]
 [ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/rain_glitch_ui_button.tres" id="4_ootia"]
+[ext_resource type="Texture2D" uid="uid://bond60875atqw" path="res://assets/sprites/ui/texture/dice.png" id="4_qgxvo"]
+[ext_resource type="Material" path="res://assets/materials/rain_glitch_ui_text.tres" id="5_183rx"]
 [ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/buttons/resume_button.png" id="5_pl3mh"]
 [ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/buttons/resume_button_pressed.png" id="6_bynhf"]
+[ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="6_wmnmg"]
 [ext_resource type="Texture2D" uid="uid://bbyifqjg1unnr" path="res://assets/sprites/ui/buttons/cross_button.png" id="7_cancel"]
 [ext_resource type="Texture2D" uid="uid://bbkju314nhgi7" path="res://assets/sprites/ui/buttons/cross_button_pressed.png" id="8_cancel"]
 [ext_resource type="Texture2D" uid="uid://bxd4t8fpsgbyi" path="res://assets/sprites/ui/item/item_selected.png" id="9_bynhf"]
@@ -14,9 +17,9 @@
 [ext_resource type="AudioStream" uid="uid://bfaaevgka13fr" path="res://assets/audio/ui/spin.sfxr" id="12_51eq0"]
 [ext_resource type="Texture2D" uid="uid://c3abbwkim4w0i" path="res://assets/sprites/ui/item/item.png" id="12_ejn17"]
 [ext_resource type="AudioStream" uid="uid://cnhutmiyh70pv" path="res://assets/audio/ui/tick.sfxr" id="13_ejn17"]
-[ext_resource type="Script" uid="uid://mcojy1tm8mx9m" path="res://scripts/ui/menu/terminal_inventory_row.gd" id="14_invwheel"]
+[ext_resource type="Script" uid="uid://qgw7u2vj1c0c" path="res://scripts/ui/menu/terminal_inventory_row.gd" id="14_invwheel"]
 
-[node name="Control (MenuTerminal)" type="Control"]
+[node name="Control (MenuTerminal)" type="Control" unique_id=1532685210]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 8
@@ -28,24 +31,60 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6p3nf")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2144474258]
 
-[node name="TerminalBackground" type="TextureRect" parent="CanvasLayer"]
+[node name="NinePatchRect (Background)" type="NinePatchRect" parent="CanvasLayer" unique_id=1090771572]
 material = ExtResource("2_eoh5w")
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
-offset_top = -88.0
-offset_right = 95.0
-offset_bottom = 56.0
+offset_left = -121.0
+offset_top = -111.0
+offset_right = 121.0
+offset_bottom = 79.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_6p3nf")
+texture = ExtResource("3_qgxvo")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 6
 
-[node name="InventoryRow" type="Control" parent="CanvasLayer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1150246526]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -104.0
+offset_right = 70.00012
+offset_bottom = -81.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect (Icon)" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=1076674818]
+custom_minimum_size = Vector2(23, 23)
+custom_maximum_size = Vector2(23, 23)
+layout_mode = 2
+texture = ExtResource("4_qgxvo")
+
+[node name="Lable (Name)" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1761235617]
+material = ExtResource("5_183rx")
+custom_minimum_size = Vector2(112, 19)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5372549, 0.8, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+theme_override_fonts/font = ExtResource("6_wmnmg")
+theme_override_font_sizes/font_size = 18
+text = "TERMINAL"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="InventoryRow" type="Control" parent="CanvasLayer" unique_id=665089245]
 material = ExtResource("10_1x1qi")
 layout_mode = 3
 anchors_preset = 8
@@ -64,7 +103,7 @@ script = ExtResource("14_invwheel")
 slot_frame_texture = ExtResource("12_ejn17")
 selected_frame_texture = ExtResource("9_bynhf")
 
-[node name="Wheel" type="Control" parent="CanvasLayer"]
+[node name="Wheel" type="Control" parent="CanvasLayer" unique_id=1679181435]
 material = ExtResource("10_1x1qi")
 layout_mode = 3
 anchors_preset = 8
@@ -83,7 +122,7 @@ slot_frame_texture = ExtResource("12_ejn17")
 spin_sound = ExtResource("12_51eq0")
 tick_sound = ExtResource("13_ejn17")
 
-[node name="TextureRect (Selected)" type="TextureRect" parent="CanvasLayer"]
+[node name="TextureRect (Selected)" type="TextureRect" parent="CanvasLayer" unique_id=1881777751]
 custom_minimum_size = Vector2(46, 46)
 custom_maximum_size = Vector2(46, 46)
 anchors_preset = 8
@@ -100,7 +139,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("9_bynhf")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+[node name="HBoxContainer (Buttons)" type="HBoxContainer" parent="CanvasLayer" unique_id=1484062039]
 custom_minimum_size = Vector2(92, 42)
 custom_maximum_size = Vector2(92, 42)
 anchors_preset = 8
@@ -115,16 +154,16 @@ offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TouchScreenButton (Play)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
+[node name="TouchScreenButton (Play)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer (Buttons)" unique_id=2122331934]
 material = ExtResource("4_ootia")
 texture_normal = ExtResource("5_pl3mh")
 texture_pressed = ExtResource("6_bynhf")
 
-[node name="TouchScreenButton (Cancel)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
+[node name="TouchScreenButton (Cancel)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer (Buttons)" unique_id=1630315893]
 material = ExtResource("4_ootia")
 position = Vector2(50, 0)
 texture_normal = ExtResource("7_cancel")
 texture_pressed = ExtResource("8_cancel")
 
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Play)" to="." method="_on_touch_screen_button_play_pressed"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/TouchScreenButton (Cancel)" to="." method="_on_touch_screen_button_cancel_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer (Buttons)/TouchScreenButton (Play)" to="." method="_on_touch_screen_button_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer (Buttons)/TouchScreenButton (Cancel)" to="." method="_on_touch_screen_button_cancel_pressed"]
