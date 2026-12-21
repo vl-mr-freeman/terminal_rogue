@@ -10,7 +10,7 @@ signal terminal_requested(terminal: Node2D)
 
 signal terminal_prize_granted(offer: TerminalLootEntry, bet: TerminalLootEntry)
 
-signal enemy_killed()
+signal enemy_killed(by_ally: bool)
 
 signal gameplay_locked()
 
@@ -39,8 +39,8 @@ func emit_terminal_requested(terminal: Node2D) -> void:
 func emit_terminal_prize_granted(offer: TerminalLootEntry, bet: TerminalLootEntry) -> void:
         terminal_prize_granted.emit(offer, bet)
 
-func emit_enemy_killed() -> void:
-        enemy_killed.emit()
+func emit_enemy_killed(by_ally := false) -> void:
+        enemy_killed.emit(by_ally)
 
 func emit_gameplay_locked() -> void:
         gameplay_locked.emit()

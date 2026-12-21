@@ -2,6 +2,7 @@ class_name InGameMenu extends MenuScreen
 
 @onready var _health_bar: Bar = $"CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Health)/Bar (Health)"
 @onready var _protection_bar: Bar = $"CanvasLayer/VBoxContainer (Statistics)/HBoxContainer/Bar (Protection)"
+@onready var _skill_icon: TextureRect = $"CanvasLayer/Container (Buttons)/TextureRect (Skill)"
 @onready var _skill_bar: TextureProgressBar = $"CanvasLayer/Container (Buttons)/TextureProgressBar (Skill)"
 @onready var _shoot_bar: TextureProgressBar = $"CanvasLayer/Container (Buttons)/TextureProgressBar (Shoot)"
 @onready var _passive_box: HBoxContainer = $"CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Abilities)/Box (Passives)"
@@ -23,6 +24,8 @@ var _displayed := 0
 var _pop_tweens: Dictionary = {}
 var _mat_tweens: Dictionary = {}
 
+var _dimmed_icons: Dictionary[Texture2D, Texture2D] = {}
+
 func _ready() -> void:
 		super._ready()
 		PlayerEvents.health_changed.connect(_on_health_changed)
@@ -31,6 +34,7 @@ func _ready() -> void:
 		PlayerEvents.reload_started.connect(_on_reload_started)
 		PlayerEvents.reload_timing_changed.connect(_sync_reload)
 		PlayerEvents.reload_finished.connect(_on_reload_finished)
+		PlayerEvents.ability_changed.connect(_on_ability_changed)
 		PlayerEvents.ability_charge_changed.connect(_on_ability_charge_changed)
 		PlayerEvents.passives_changed.connect(_on_passives_changed)
 		PlayerEvents.debuffs_changed.connect(_on_debuffs_changed)
@@ -84,7 +88,12 @@ func _on_reload_finished() -> void:
 		if _reload_tween and _reload_tween.is_valid():
 				_reload_tween.kill()
 
-func _on_ability_charge_changed(current: float, _max: float) -> void:
+func _on_ability_changed(_reward_id: String, icon: Texture2D) -> void:
+		_skill_icon.texture = icon
+
+func _on_ability_charge_changed(current: float, maximum: float) -> void:
+		_skill_bar.max_value = maximum
+		_skill_bar.step = 0.01
 		_skill_bar.value = current
 
 func _on_score_changed(current: int) -> void:
@@ -190,22 +199,38 @@ func _set_materialize(value: float, mat: ShaderMaterial) -> void:
 		mat.set_shader_parameter(&"time_override", float(Time.get_ticks_msec()) / 1000.0)
 
 func _on_passives_changed(effects: Array[PassiveEffect]) -> void:
-		for child in _passive_box.get_children():
-				child.queue_free()
-		var shown := false
-		for effect in effects:
-				if effect == null or not is_instance_valid(effect):
-						continue
+		while _passive_box.get_child_count() < PassiveSlot.LIMIT:
 				var icon := TextureRect.new()
 				icon.custom_minimum_size = Vector2(16, 16)
 				icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 				icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-				icon.texture = effect.display_icon()
-				icon.modulate = Color.WHITE
 				_passive_box.add_child(icon)
 				register_glitch_item(icon)
-				shown = true
-		_passive_box.visible = shown
+		for i in PassiveSlot.LIMIT:
+				var view := _passive_box.get_child(i) as TextureRect
+				view.visible = i < effects.size() and is_instance_valid(effects[i])
+				if view.visible:
+						var effect := effects[i]
+						var slot := effect.get_parent() as PassiveSlot
+						var texture := effect.display_icon()
+						view.texture = _dimmed_icon(texture) if texture and slot and not slot.is_charged(effect) else texture
+		_passive_box.visible = not effects.is_empty()
+
+
+func _dimmed_icon(icon: Texture2D) -> Texture2D:
+		# rain_glitch читает альфу текстуры напрямую, игнорируя modulate.
+		if not _dimmed_icons.has(icon):
+				var image := icon.get_image()
+				if image.is_compressed():
+						image.decompress()
+				image.convert(Image.FORMAT_RGBA8)
+				for y in image.get_height():
+						for x in image.get_width():
+								var pixel := image.get_pixel(x, y)
+								pixel.a *= 0.35
+								image.set_pixel(x, y, pixel)
+				_dimmed_icons[icon] = ImageTexture.create_from_image(image)
+		return _dimmed_icons[icon]
 
 func _on_debuffs_changed(active: Array[DebuffEffect]) -> void:
 		for child in _debuff_box.get_children():

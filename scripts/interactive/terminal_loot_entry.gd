@@ -2,11 +2,14 @@ class_name TerminalLootEntry extends Resource
 
 @export_group("Content")
 @export var scene: PackedScene
+@export var active_scene: PackedScene
 @export var passive_scene: PackedScene
 @export var icon: Texture2D
 @export_group("Roll")
 @export_range(0.0, 1000.0, 0.01) var item_weight: float = 1.0
 @export var rarity: TerminalRarity
+
+enum Result { INVALID, REPEAT, GRANTED }
 
 enum Category { WEAPON, PASSIVE, ACTIVE }
 
@@ -31,4 +34,4 @@ func is_available() -> bool:
 		return scene != null
 	if category == Category.PASSIVE:
 		return passive_scene != null
-	return true
+	return active_scene != null

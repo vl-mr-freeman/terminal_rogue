@@ -23,12 +23,26 @@ var direction := Vector2.ZERO:
 			return
 		_last_reported = wanted
 		_direction = wanted
+		if not wanted.is_zero_approx():
+			_last_heading = wanted
 		direction_changed.emit(_direction)
 
+var stunned := false:
+	set(value):
+		stunned = value
+		if value:
+			velocity = Vector2.ZERO
+
+var _last_heading := Vector2.ZERO
+var last_heading: Vector2:
+	get: return _last_heading
+var _dash_velocity := Vector2.ZERO
+var _dash_remaining := 0.0
 var speed_multiplier := 1.0
 var _direction := Vector2.ZERO
 var _last_reported := Vector2.ZERO
 var _drifting := false
+var _movement_time_rate := 1.0
 
 
 func _ready() -> void:
@@ -56,6 +70,20 @@ func disable() -> void:
 	_drifting = true
 
 
+func begin_dash(distance: float, duration: float) -> bool:
+	if not enabled or stunned or _last_heading.is_zero_approx() or distance <= 0.0 or duration <= 0.0:
+		return false
+	_dash_velocity = _last_heading * (distance / duration)
+	_dash_remaining = distance
+	velocity = Vector2.ZERO
+	return true
+
+
+func cancel_dash() -> void:
+	_dash_remaining = 0.0
+	_dash_velocity = Vector2.ZERO
+
+
 func _physics_process(delta: float) -> void:
 	if _drifting:
 		velocity = velocity.lerp(Vector2.ZERO, death_deceleration * delta)
@@ -64,6 +92,18 @@ func _physics_process(delta: float) -> void:
 			_drifting = false
 		move_and_slide()
 		return
+	if stunned:
+		return
+	if _dash_remaining > 0.0:
+		var motion := (_dash_velocity * delta).limit_length(_dash_remaining)
+		_dash_remaining -= motion.length()
+		if move_and_collide(motion) or _dash_remaining <= 0.0001:
+			cancel_dash()
+		return
 	var rate := acceleration if _direction != Vector2.ZERO else deceleration
-	velocity = velocity.lerp(_direction * speed * speed_multiplier, rate * delta)
+	var time_rate := ActiveSlowTime.actor_rate(self)
+	if time_rate != _movement_time_rate:
+		velocity *= time_rate / _movement_time_rate
+		_movement_time_rate = time_rate
+	velocity = velocity.lerp(_direction * speed * speed_multiplier * time_rate, rate * delta * time_rate)
 	move_and_slide()

@@ -6,6 +6,7 @@ signal materialized
 signal vanishing
 
 var _dying := false
+var _weapon_fades: Array[Tween] = []
 @onready var _sprite: GlitchEffector = $"../AnimatedSprite2D"
 
 
@@ -21,7 +22,8 @@ func on_died(_source: ActorHealth, _allow_chain: bool) -> void:
 	if _dying:
 		return
 	_dying = true
-	GameEvents.emit_enemy_killed()
+	var health := get_node("../ActorHealth") as ActorHealth
+	GameEvents.emit_enemy_killed(health.killed_by_ally)
 	vanishing.emit()
 	# Спавн хилки вынесен в отдельный класс HealDropSpawner (autoload
 	# HealDrops): шанс дропа зависит от остатка здоровья игрока и
@@ -65,6 +67,8 @@ func _vanish_weapon(weapon: Node2D, body_material: ShaderMaterial) -> void:
 	var canvas_items: Array[CanvasItem] = []
 	_collect_canvas_items(weapon, canvas_items)
 	var tween := create_tween()
+	tween.set_speed_scale(ActiveSlowTime.actor_rate(get_parent()))
+	_weapon_fades.append(tween)
 	if material:
 		material.set_shader_parameter(&"materialize", 1.0)
 		for item in canvas_items:
@@ -73,6 +77,14 @@ func _vanish_weapon(weapon: Node2D, body_material: ShaderMaterial) -> void:
 	else:
 		tween.tween_property(weapon, "modulate:a", 0.0, WEAPON_VANISH_DURATION)
 	tween.tween_callback(weapon.hide)
+
+
+func _process(_delta: float) -> void:
+	if not _dying:
+		return
+	for tween in _weapon_fades:
+		if tween.is_valid():
+			tween.set_speed_scale(ActiveSlowTime.actor_rate(get_parent()))
 
 
 func _set_weapon_materialize(value: float, material: ShaderMaterial) -> void:

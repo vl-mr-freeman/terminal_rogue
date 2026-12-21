@@ -9,6 +9,7 @@ signal hit(target: ActorHealth)
 @export var auto_apply := true
 @export_range(0.0, 1.0, 0.01) var armor_pierce := 0.0
 var source: ActorHealth
+var shot_side := ActorHealth.CombatSide.UNKNOWN
 
 func _ready() -> void:
         area_entered.connect(_on_area_entered)
@@ -34,7 +35,8 @@ func _try_damage(node: Node2D) -> void:
 func _apply_to(target: ActorHealth) -> void:
         if target == null or target.is_dead():
                 return
-        if target == source:
+        if target == source or not target.can_be_hit_by(shot_side):
                 return
-        target.damage(damage, source, minimum_hp, allow_chain, armor_pierce)
+        var shooter := source if is_instance_valid(source) else null
+        target.damage(damage, shooter, minimum_hp, allow_chain, armor_pierce, shot_side)
         hit.emit(target)

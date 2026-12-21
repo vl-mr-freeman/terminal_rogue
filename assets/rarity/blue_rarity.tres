@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("2_4qgya")
 title = "Blue"
+color = Color(0.68, 1.05, 1.06, 1)
 backdrop = ExtResource("1_4qgya")
 drop_sound = ExtResource("2_rbaxg")
 tier = 0

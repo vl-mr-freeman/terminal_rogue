@@ -30,6 +30,8 @@ var _current_ammo := ammo
 var _can_shoot := true
 var _is_reloading := false
 var _flash_tween: Tween
+var _speed_multiplier := 1.0
+var _npc_rate := 1.0
 
 func _ready():
 	assert(bullet_scene != null, "Weapon: bullet_scene is not assigned in the editor")
@@ -48,8 +50,21 @@ func get_ammo() -> int:
 	return _current_ammo
 
 func set_speed_multiplier(multiplier: float) -> void:
-	_rescale_timer(_shoot_timer, fire_rate / multiplier)
-	_rescale_timer(_reload_timer, reload_time / multiplier)
+	_speed_multiplier = multiplier
+	_apply_timing()
+
+func _physics_process(_delta: float) -> void:
+	var owner_health := ActorHealth.resolve(get_parent())
+	var rate := ActiveSlowTime.actor_rate(owner_health) if owner_health else 1.0
+	if rate != _npc_rate:
+		_npc_rate = rate
+		_apply_timing()
+		if _flash_tween and _flash_tween.is_valid():
+			_flash_tween.set_speed_scale(rate)
+
+func _apply_timing() -> void:
+	_rescale_timer(_shoot_timer, fire_rate / (_speed_multiplier * _npc_rate))
+	_rescale_timer(_reload_timer, reload_time / (_speed_multiplier * _npc_rate))
 	if _is_reloading:
 		reload_timing_changed.emit()
 
@@ -67,7 +82,7 @@ func get_reload_remaining() -> float:
 func get_reload_duration() -> float:
 	return _reload_timer.wait_time
 
-func shoot(source: ActorHealth = null) -> int:
+func shoot(source: ActorHealth = null, side := ActorHealth.CombatSide.UNKNOWN) -> int:
 	if !_can_shoot || _current_ammo <= 0 || _is_reloading:
 		return 0
 	var direction = Vector2.RIGHT.rotated(global_rotation)
@@ -77,7 +92,7 @@ func shoot(source: ActorHealth = null) -> int:
 	for _i in bullets_count:
 		var bullet: Bullet = BulletPool.acquire(bullet_scene)
 		var bullet_direction = direction.rotated(deg_to_rad(randf_range(-spread, spread)))
-		bullet.initialize(bullet_direction, source)
+		bullet.initialize(bullet_direction, source, side)
 		bullet.set_meta(&"pool_key", bullet_scene.resource_path)
 		get_tree().current_scene.add_child(bullet)
 		bullet.global_position = muzzle.global_position
@@ -99,6 +114,7 @@ func _play_muzzle_flash() -> void:
 	_muzzle_flash.modulate.a = 1.0
 	_muzzle_flash.scale = Vector2.ONE * muzzle_flash_scale
 	_flash_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_flash_tween.set_speed_scale(_npc_rate)
 	_flash_tween.set_parallel(true)
 	_flash_tween.tween_property(_muzzle_flash, "scale", Vector2.ONE, muzzle_flash_time)
 	_flash_tween.tween_property(_muzzle_flash, "modulate:a", 0.0, muzzle_flash_time)

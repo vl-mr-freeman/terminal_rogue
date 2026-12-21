@@ -12,15 +12,13 @@
 [ext_resource type="Script" path="res://scripts/utils/actor_floor_glitch.gd" id="glfloor_scr"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="7_itu6y"]
 [ext_resource type="Texture2D" uid="uid://bldu180ejturg" path="res://assets/sprites/shield/shield_green.png" id="7_vtuy4"]
+[ext_resource type="PackedScene" path="res://scenes/actor/abilities/active_makedonian.tscn" id="ability_default"]
 [ext_resource type="Script" uid="uid://dg0ual8lc7p1i" path="res://scripts/actor/abilities/actor_ability.gd" id="10_da3jf"]
 [ext_resource type="Script" uid="uid://dylxwbngibnom" path="res://scripts/actor/actor_aimer.gd" id="10_r3jy3"]
 [ext_resource type="Script" uid="uid://bwipf7a6q8esa" path="res://scripts/actor/player_event_relay.gd" id="20_relay"]
 [ext_resource type="Script" uid="uid://4uwhvgdhmaqk" path="res://scripts/actor/abilities/passive_slot.gd" id="21_passive"]
-[ext_resource type="Script" uid="uid://ci5o34yrlk1r" path="res://scripts/actor/abilities/passives/passive_speed_boost.gd" id="22_psb"]
 [ext_resource type="Script" uid="uid://bh2h2l5f8q87u" path="res://scripts/utils/shake.gd" id="22_shake"]
 [ext_resource type="Script" uid="uid://ls68ltkgfcqu" path="res://scripts/utils/glitch_effector.gd" id="23_geff"]
-[ext_resource type="Texture2D" uid="uid://caxdwe4pxeb3f" path="res://assets/sprites/abilities/passive/passive_speed_boost.png" id="23_psb"]
-[ext_resource type="Texture2D" uid="uid://db4ogvfbohp6c" path="res://assets/sprites/ui/abilities/passive/passive_speed_boost.png" id="23_psbui"]
 [ext_resource type="Script" uid="uid://4ibjrb4yj4ny" path="res://scripts/actor/input/player_input.gd" id="24_input"]
 [ext_resource type="Script" uid="uid://bsv0gsaowf1mh" path="res://scripts/actor/weapon_control.gd" id="25_wctrl"]
 [ext_resource type="Script" uid="uid://k0dutebdke5" path="res://scripts/actor/player_loot_applier.gd" id="26_applier"]
@@ -525,6 +523,7 @@ collision_layer = 0
 collision_mask = 4
 monitorable = false
 script = ExtResource("6_45651")
+mode = 1
 ray_cast_collision_mask = 2
 area_exceptions = [NodePath("../ActorHealth")]
 body_exceptions = [NodePath("..")]
@@ -563,15 +562,11 @@ rotation_speed = 15.0
 
 [node name="ActorAbility" type="Node" parent="." unique_id=2032078872]
 script = ExtResource("10_da3jf")
+initial_effect = ExtResource("ability_default")
 metadata/_custom_type_script = "uid://dg0ual8lc7p1i"
 
 [node name="PassiveSlot" type="Node" parent="." unique_id=1386286849]
 script = ExtResource("21_passive")
-
-[node name="SpeedBoost" type="Node" parent="PassiveSlot" unique_id=1252369020]
-script = ExtResource("22_psb")
-icon = ExtResource("23_psb")
-ui_icon = ExtResource("23_psbui")
 
 [node name="DebuffSlot" type="Node" parent="."]
 script = ExtResource("30_dslot")

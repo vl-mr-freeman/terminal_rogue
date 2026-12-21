@@ -15,6 +15,7 @@ signal aim_target_changed(target_position: Vector2)
 var _weapons: Array[Weapon] = []
 var _aim_target: Node2D
 var _fallback_direction := Vector2.ZERO
+var stunned := false
 var _firing := false
 
 
@@ -69,7 +70,7 @@ func _physics_process(_delta: float) -> void:
 	if _aim_target != null and is_instance_valid(_aim_target) and _aim_target.is_inside_tree():
 		target_position = _aim_target.global_position - _actor.global_position
 	aim_target_changed.emit(target_position)
-	if not _firing or not fire_enabled or _weapons.is_empty():
+	if stunned or not _firing or not fire_enabled or _weapons.is_empty():
 		return
 	if (
 		require_aim_target

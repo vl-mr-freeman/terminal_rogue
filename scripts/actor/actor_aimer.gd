@@ -22,4 +22,4 @@ func _physics_process(delta: float) -> void:
 		scale.y = -1.0
 	elif _target_position.x > 0:
 		scale.y = 1.0
-	global_rotation = lerp_angle(global_rotation, _target_position.angle(), rotation_speed * delta)
+	global_rotation = lerp_angle(global_rotation, _target_position.angle(), rotation_speed * delta * ActiveSlowTime.actor_rate(get_parent()))

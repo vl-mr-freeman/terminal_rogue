@@ -108,10 +108,12 @@ func _begin_spin(target: int) -> void:
 func _on_spin_finished(target: int) -> void:
 	_spinning = false
 	_center_index = target
-	var landed := current_entry()
+	spin_finished.emit(current_entry())
+
+
+func play_reward(landed: TerminalLootEntry) -> void:
 	if landed != null and landed.rarity != null:
 		_play(landed.rarity.drop_sound)
-	spin_finished.emit(landed)
 
 
 func _kill_spin() -> void:

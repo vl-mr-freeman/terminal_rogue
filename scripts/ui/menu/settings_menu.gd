@@ -15,16 +15,11 @@ var nickname_edit: LineEdit = $"CanvasLayer/VBoxContainer/HBoxContainer (Nicknam
 func _ready() -> void:
 	super._ready()
 	assert(bus_layout != null, "SettingsMenu: bus_layout is not assigned in the editor")
-	AudioServer.set_bus_layout(self.bus_layout)
-	master_volume.value = Settings.master_volume
-	AudioServer.set_bus_volume_db(0, linear_to_db(master_volume.value))
-	music_volume.value = Settings.music_volume
-	AudioServer.set_bus_volume_db(1, linear_to_db(music_volume.value))
-	effects_volume.value = Settings.vfx_volume
-	AudioServer.set_bus_volume_db(2, linear_to_db(effects_volume.value))
-	sfx_volume.value = Settings.sfx_volume
-	AudioServer.set_bus_volume_db(3, linear_to_db(sfx_volume.value))
-	vibration.value = Settings.vibration_strength
+	master_volume.set_value_no_signal(Settings.master_volume)
+	music_volume.set_value_no_signal(Settings.music_volume)
+	effects_volume.set_value_no_signal(Settings.vfx_volume)
+	sfx_volume.set_value_no_signal(Settings.sfx_volume)
+	vibration.set_value_no_signal(Settings.vibration_strength)
 	nickname_edit.text = LeaderboardClient.player_name
 	LeaderboardClient.name_received.connect(_on_name_received)
 	_setup_nickname_colors()
@@ -68,22 +63,18 @@ func _commit_nickname() -> void:
 
 func _on_volume_value_changed(value: float) -> void:
 	Settings.update_settings(value)
-	AudioServer.set_bus_volume_db(0, linear_to_db(value))
 
 
 func _on_music_volume_value_changed(value: float) -> void:
 	Settings.update_settings(-1.0, value)
-	AudioServer.set_bus_volume_db(1, linear_to_db(value))
 
 
 func _on_effects_volume_value_changed(value: float) -> void:
 	Settings.update_settings(-1.0, -1.0, value)
-	AudioServer.set_bus_volume_db(2, linear_to_db(value))
 
 
 func _on_sfx_volume_value_changed(value: float) -> void:
 	Settings.update_settings(-1.0, -1.0, -1.0, -1.0, value)
-	AudioServer.set_bus_volume_db(3, linear_to_db(value))
 
 
 func _on_vibration_value_changed(value: float) -> void:

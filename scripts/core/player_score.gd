@@ -52,8 +52,8 @@ func add(points: int) -> void:
 		award(points)
 
 
-func add_for_enemy_kill() -> void:
-		award(SCORE_PER_ENEMY)
+func add_for_enemy_kill(by_ally := false) -> void:
+		award(roundi(SCORE_PER_ENEMY * 0.5) if by_ally else SCORE_PER_ENEMY)
 
 
 func reset_run() -> void:

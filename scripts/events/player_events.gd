@@ -12,6 +12,8 @@ signal reload_finished
 
 signal reload_timing_changed(duration: float, remaining: float)
 
+signal ability_changed(reward_id: String, icon: Texture2D)
+
 signal ability_charge_changed(current: float, max_value: float)
 
 signal passives_changed(effects: Array[PassiveEffect])

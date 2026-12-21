@@ -1,131 +1,121 @@
 class_name ActorAbility extends Node
 
 signal activated()
-
 signal charge_changed(current: float, max_value: float)
-
 signal phase_changed(active: bool, recharging: bool)
+signal effect_changed(reward_id: String, icon: Texture2D)
 
 const MAX_CHARGE := 1.0
 
-@export_range(0.1, 30.0, 0.1) var duration := 5.0
-@export_range(0.1, 60.0, 0.1) var cooldown := 10.0
+@export var initial_effect: PackedScene
 
 var is_active := false
 var can_use := true
-var charge: float:
-	get:
-		return _charge
+var charge := MAX_CHARGE
 var recharging: bool:
 	get:
-		return not is_active and not can_use
+		return not is_active and not can_use and _remaining > 0.0
+var reward_id: String:
+	get:
+		return _effect.reward_id if _effect else ""
+var icon: Texture2D:
+	get:
+		return _effect.icon if _effect else null
+var effect_id: int:
+	get:
+		return _effect.get_instance_id() if _effect else -1
 
-@onready var _equipment: ActorEquipment = $"../ActorEquipment"
+var _effect: ActiveEffect
+var _remaining := 0.0
 @onready var _health: ActorHealth = $"../ActorHealth"
-
-var _duration_timer: Timer
-var _cooldown_timer: Timer
-var _temporary_weapon: Weapon
-var _charge := MAX_CHARGE
 
 
 func _ready() -> void:
-	assert(_equipment != null, "ActorAbility requires an ActorEquipment sibling node")
-	assert(_health != null, "ActorAbility requires an ActorHealth sibling node")
 	_health.died.connect(_on_died)
-	_duration_timer = Timer.new()
-	_duration_timer.one_shot = true
-	_duration_timer.timeout.connect(_on_duration_ended)
-	add_child(_duration_timer)
-	_cooldown_timer = Timer.new()
-	_cooldown_timer.one_shot = true
-	_cooldown_timer.timeout.connect(_on_cooldown_ended)
-	add_child(_cooldown_timer)
+	equip_scene(initial_effect)
 
 
-func _exit_tree() -> void:
-	_remove_temporary_weapon()
-
-
-func _process(_delta: float) -> void:
-	var previous := _charge
-	if is_active:
-		_charge = clampf(_duration_timer.time_left / maxf(duration, 0.001), 0.0, MAX_CHARGE)
-	elif not can_use:
-		_charge = MAX_CHARGE - clampf(_cooldown_timer.time_left / maxf(cooldown, 0.001), 0.0, MAX_CHARGE)
-	if not is_equal_approx(previous, _charge):
-		charge_changed.emit(_charge, MAX_CHARGE)
+func equip_scene(scene: PackedScene, expected_id := "") -> bool:
+	if not scene or not scene.can_instantiate() or _health.is_dead():
+		return false
+	var instance := scene.instantiate()
+	var next := instance as ActiveEffect
+	if not next or next.reward_id.is_empty() or not next.icon or next.reward_id == reward_id \
+			or (not expected_id.is_empty() and next.reward_id != expected_id) \
+			or next.duration <= 0.0 or next.cooldown <= 0.0:
+		if instance:
+			instance.free()
+		return false
+	_cancel()
+	if _effect:
+		_effect.free()
+	_effect = next
+	next.finish_requested.connect(_finish_action)
+	add_child(next)
+	can_use = true
+	charge = MAX_CHARGE
+	effect_changed.emit(reward_id, icon)
+	charge_changed.emit(charge, MAX_CHARGE)
+	phase_changed.emit(false, false)
+	return true
 
 
 func activate() -> bool:
-	if _equipment == null or is_active or not can_use or _equipment.weapon_count < 1:
+	if not can_use or not _effect or _health.is_dead() or get_tree().paused:
 		return false
-	if _equipment.weapon_count == 1 and not _create_temporary_weapon():
+	if not _effect.try_start(get_parent() as ActorMovement):
 		return false
 	is_active = true
 	can_use = false
-	phase_changed.emit(is_active, recharging)
+	_remaining = _effect.duration
+	phase_changed.emit(true, false)
 	activated.emit()
-	_equipment.dual_fire = true
-	_duration_timer.start(duration)
 	return true
 
 
-func refill() -> void:
-	_cooldown_timer.stop()
-	can_use = true
-	_charge = MAX_CHARGE
-	charge_changed.emit(_charge, MAX_CHARGE)
-	phase_changed.emit(is_active, recharging)
+## Единый отсчёт игрового времени после физического шага движения.
+func _physics_process(delta: float) -> void:
+	if can_use or not _effect or _health.is_dead():
+		return
+	_remaining = maxf(0.0, _remaining - delta)
+	if _remaining < 0.000001:
+		_remaining = 0.0
+	if is_active:
+		charge = _remaining / _effect.duration
+		if _remaining == 0.0:
+			_finish_action()
+			return
+	else:
+		charge = MAX_CHARGE - _remaining / _effect.cooldown
+		if _remaining == 0.0:
+			can_use = true
+			phase_changed.emit(false, false)
+	charge_changed.emit(charge, MAX_CHARGE)
 
 
-func _on_duration_ended() -> void:
-	_end_ability()
+func _finish_action() -> void:
+	if not is_active:
+		return
+	is_active = false
+	_effect.finish()
+	_remaining = _effect.cooldown
+	charge = 0.0
+	phase_changed.emit(false, true)
+	charge_changed.emit(charge, MAX_CHARGE)
 
 
-func _on_cooldown_ended() -> void:
-	can_use = true
-	_charge = MAX_CHARGE
-	charge_changed.emit(_charge, MAX_CHARGE)
-	phase_changed.emit(is_active, recharging)
+func _cancel() -> void:
+	if is_active:
+		is_active = false
+		_effect.cancel()
+	_remaining = 0.0
 
 
 func _on_died(_source: ActorHealth, _allow_chain: bool) -> void:
-	if is_active:
-		_end_ability()
+	_cancel()
+	can_use = false
+	phase_changed.emit(false, false)
 
 
-func _end_ability() -> void:
-	if _equipment:
-		_equipment.dual_fire = false
-	_remove_temporary_weapon()
-	is_active = false
-	_duration_timer.stop()
-	_cooldown_timer.start(cooldown)
-	phase_changed.emit(is_active, recharging)
-
-
-func _create_temporary_weapon() -> bool:
-	var weapons := _equipment.weapons
-	if weapons.is_empty():
-		return false
-	var original: Weapon = weapons.back()
-	if not is_instance_valid(original) or original.scene_file_path.is_empty():
-		return false
-	var packed_weapon := load(original.scene_file_path) as PackedScene
-	if packed_weapon == null:
-		return false
-	_temporary_weapon = packed_weapon.instantiate() as Weapon
-	if _temporary_weapon == null:
-		return false
-	get_tree().current_scene.add_child(_temporary_weapon)
-	_equipment.temporary_weapon = _temporary_weapon
-	return true
-
-
-func _remove_temporary_weapon() -> void:
-	if is_instance_valid(_equipment):
-		_equipment.temporary_weapon = null
-	elif is_instance_valid(_temporary_weapon):
-		_temporary_weapon.queue_free()
-	_temporary_weapon = null
+func _exit_tree() -> void:
+	_cancel()

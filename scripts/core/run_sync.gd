@@ -15,6 +15,7 @@ var last_best := 0
 var _pending_deltas: Array = []
 var _in_flight_deltas: Array = []
 var _last_known_score := 0
+var _debug_session := false
 var _busy := false
 var _commit_pending := false
 var _dead := false
@@ -34,6 +35,18 @@ var restored_room := 1
 var _cached_room := 1
 
 
+func begin_debug_session() -> void:
+	if _debug_session:
+		return
+	_debug_session = true
+	_generation += 1
+	_pending_deltas.clear()
+	_in_flight_deltas.clear()
+	_commit_pending = false
+	_busy = false
+	_dead = false
+
+
 func _enter_tree() -> void:
 		PlayerScore.score_changed.connect(_on_score_changed)
 		PlayerEvents.health_changed.connect(_on_health_changed)
@@ -45,6 +58,8 @@ func _enter_tree() -> void:
 
 
 func _on_score_changed(current: int) -> void:
+		if _debug_session:
+				return
 		if current == _last_known_score:
 				return
 		if _syncing_score:
@@ -67,6 +82,8 @@ func _on_inventory_reported(
 
 
 func _on_room_generated(index: int, _center: Vector2, _points: Array[Vector2]) -> void:
+		if _debug_session:
+				return
 		_cached_room = maxi(index, 0)
 		if _run_active:
 				return
@@ -79,11 +96,15 @@ func _on_room_generated(index: int, _center: Vector2, _points: Array[Vector2]) -
 
 
 func _on_room_cleared() -> void:
+		if _debug_session:
+				return
 		_commit_pending = true
 		_try_send()
 
 
 func _on_player_died() -> void:
+		if _debug_session:
+				return
 		_dead = true
 		# Не сбрасываем счёт сразу: сначала отправляем финальный коммит с
 		# оставшимися дельтами, чтобы на экране смерти был виден текущий
@@ -95,6 +116,11 @@ func _on_player_died() -> void:
 
 
 func _on_world_evaporated() -> void:
+		_debug_session = false
+		_cached_health = 0.0
+		_cached_weapon_paths = PackedStringArray()
+		_cached_passive_paths = PackedStringArray()
+		_in_flight_deltas.clear()
 		_generation += 1
 		_run_active = false
 		# Если прошлый ран завершился смертью - при генерации первой комнаты
@@ -110,6 +136,8 @@ func _on_world_evaporated() -> void:
 
 
 func _try_send() -> void:
+		if _debug_session:
+				return
 		if _busy:
 				return
 		if _dead:
@@ -172,7 +200,12 @@ func _consolidate(deltas: Array) -> void:
 
 
 func _retry_send() -> void:
-		get_tree().create_timer(1.0).timeout.connect(_try_send)
+		get_tree().create_timer(1.0).timeout.connect(_retry_if_current.bind(_generation))
+
+
+func _retry_if_current(generation: int) -> void:
+		if generation == _generation:
+				_try_send()
 
 
 func _on_commit_response(code: int, chunk: PackedByteArray, generation: int) -> void:
@@ -180,15 +213,15 @@ func _on_commit_response(code: int, chunk: PackedByteArray, generation: int) -> 
 		if generation != _generation:
 				return
 		if code == 200:
-				var data: Variant = JSON.parse_string(chunk.get_string_from_utf8())
-				if data is Dictionary and bool((data as Dictionary).get("ok", false)):
-						last_current = int((data as Dictionary).get("current", 0))
-						last_best = int((data as Dictionary).get("best", 0))
-						run_committed.emit(last_current, last_best)
-						_in_flight_deltas.clear()
-						if _dead or _commit_pending:
-								_try_send()
-						return
+			var data: Variant = JSON.parse_string(chunk.get_string_from_utf8())
+			if data is Dictionary and bool((data as Dictionary).get("ok", false)):
+				last_current = int((data as Dictionary).get("current", 0))
+				last_best = int((data as Dictionary).get("best", 0))
+				run_committed.emit(last_current, last_best)
+				_in_flight_deltas.clear()
+				if _dead or _commit_pending:
+					_try_send()
+				return
 		_pending_deltas = _in_flight_deltas + _pending_deltas
 		_retry_send()
 
@@ -208,7 +241,7 @@ func _fetch_run_state() -> void:
 
 
 func _on_state_response(code: int, chunk: PackedByteArray, generation: int) -> void:
-		if generation != _generation:
+		if generation != _generation or _dead:
 				return
 		if code != 200:
 				run_restore_finished.emit(false)
@@ -226,15 +259,15 @@ func _on_state_response(code: int, chunk: PackedByteArray, generation: int) -> v
 		var raw_weapons: Variant = state.get("weapons", [])
 		if raw_weapons is Array:
 				for path in raw_weapons as Array:
-						weapons.append(str(path))
+					weapons.append(str(path))
 		var health := float(state.get("health", 0.0))
 		var passive_paths := PackedStringArray()
 		var raw_passives: Variant = state.get("passives", null)
 		if raw_passives is Array:
 				for path in raw_passives as Array:
-						var passive_path := str(path)
-						if not passive_path.is_empty():
-								passive_paths.append(passive_path)
+					var passive_path := str(path)
+					if not passive_path.is_empty():
+						passive_paths.append(passive_path)
 		var legacy_passive := str(state.get("passive", ""))
 		if passive_paths.is_empty() and not legacy_passive.is_empty():
 				passive_paths.append(legacy_passive)
