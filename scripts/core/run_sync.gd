@@ -6,12 +6,21 @@ signal run_restore_finished(restored: bool)
 
 const MAX_DELTAS := 256
 
+# Последние известные значения счёта: last_current обновляется на каждом
+# удачном коммите (в том числе на финальном при смерти), last_best - лучший
+# результат с сервера. Используются экраном смерти, когда сервер недоступен.
+var last_current := 0
+var last_best := 0
+
 var _pending_deltas: Array = []
 var _in_flight_deltas: Array = []
 var _last_known_score := 0
 var _busy := false
 var _commit_pending := false
 var _dead := false
+# Ран выполнен до конца (смерть): при старте следующей попытки сервер сначала
+# сбрасывает текущий счёт (run/discard), и только потом запрашивается состояние.
+var _discard_pending := false
 var _run_active := false
 var _generation := 0
 var _syncing_score := false
@@ -62,6 +71,10 @@ func _on_room_generated(index: int, _center: Vector2, _points: Array[Vector2]) -
 		if _run_active:
 				return
 		_run_active = true
+		if _discard_pending:
+				_discard_pending = false
+				_discard_then_restore()
+				return
 		_fetch_run_state()
 
 
@@ -72,8 +85,11 @@ func _on_room_cleared() -> void:
 
 func _on_player_died() -> void:
 		_dead = true
-		_pending_deltas.clear()
-		_commit_pending = false
+		# Не сбрасываем счёт сразу: сначала отправляем финальный коммит с
+		# оставшимися дельтами, чтобы на экране смерти был виден текущий
+		# (до смерти) результат и лучший. Сброс в 0 происходит при старте
+		# следующей попытки (см. _discard_pending).
+		_commit_pending = true
 		_generation += 1
 		_try_send()
 
@@ -81,6 +97,9 @@ func _on_player_died() -> void:
 func _on_world_evaporated() -> void:
 		_generation += 1
 		_run_active = false
+		# Если прошлый ран завершился смертью - при генерации первой комнаты
+		# новой попытки сервер сначала обнулит текущий счёт.
+		_discard_pending = _dead
 		_dead = false
 		_commit_pending = false
 		_pending_deltas.clear()
@@ -94,37 +113,52 @@ func _try_send() -> void:
 		if _busy:
 				return
 		if _dead:
-				_busy = true
-				var body := JSON.stringify({"player_id": LeaderboardClient.player_id})
-				if not LeaderboardClient.request("/run/discard", HTTPClient.METHOD_POST, body, _on_discard_response):
-						_busy = false
-						_retry_send()
+				# Смерть: финальный коммит очков, чтобы на экране смерти
+				# отображались текущий (до смерти) и лучший результаты.
+				_send_commit()
 				return
 		if _commit_pending and not _pending_deltas.is_empty():
-				_commit_pending = false
-				_in_flight_deltas = _pending_deltas.duplicate()
-				_pending_deltas.clear()
-				_consolidate(_in_flight_deltas)
-				var payload := {
-						"player_id": LeaderboardClient.player_id,
-						"deltas": _in_flight_deltas,
-						"state":
-						{
-								"health": _cached_health,
-								"weapons": Array(_cached_weapon_paths),
-								"passives": Array(_cached_passive_paths),
-								"passive": (_cached_passive_paths[0] if not _cached_passive_paths.is_empty() else ""),
-								"room": _cached_room + 1,
-						},
-				}
-				_busy = true
-				var commit_body := JSON.stringify(payload)
-				if not LeaderboardClient.request(
-						"/run/commit", HTTPClient.METHOD_POST, commit_body, _on_commit_response.bind(_generation)
-				):
-						_pending_deltas = _in_flight_deltas + _pending_deltas
-						_busy = false
-						_retry_send()
+				_send_commit()
+
+
+func _send_commit() -> void:
+		if _pending_deltas.is_empty():
+				return
+		_commit_pending = false
+		_in_flight_deltas = _pending_deltas.duplicate()
+		_pending_deltas.clear()
+		_consolidate(_in_flight_deltas)
+		var payload := {
+				"player_id": LeaderboardClient.player_id,
+				"deltas": _in_flight_deltas,
+				"state":
+				{
+						"health": _cached_health,
+						"weapons": Array(_cached_weapon_paths),
+						"passives": Array(_cached_passive_paths),
+						"passive": (_cached_passive_paths[0] if not _cached_passive_paths.is_empty() else ""),
+						"room": _cached_room + 1,
+				},
+		}
+		_busy = true
+		var commit_body := JSON.stringify(payload)
+		if not LeaderboardClient.request(
+				"/run/commit", HTTPClient.METHOD_POST, commit_body, _on_commit_response.bind(_generation)
+		):
+				_pending_deltas = _in_flight_deltas + _pending_deltas
+				_busy = false
+				_retry_send()
+
+
+# Сброс счёта на сервере (ран умер) с последующим восстановлением состояния.
+func _discard_then_restore() -> void:
+		_busy = true
+		var body := JSON.stringify({"player_id": LeaderboardClient.player_id})
+		if not LeaderboardClient.request(
+				"/run/discard", HTTPClient.METHOD_POST, body, _on_restart_discard_response.bind(_generation)
+		):
+				_busy = false
+				_fetch_run_state()
 
 
 func _consolidate(deltas: Array) -> void:
@@ -141,14 +175,16 @@ func _retry_send() -> void:
 		get_tree().create_timer(1.0).timeout.connect(_try_send)
 
 
-func _on_commit_response(code: int, chunk: PackedByteArray, _generation: int) -> void:
+func _on_commit_response(code: int, chunk: PackedByteArray, generation: int) -> void:
 		_busy = false
+		if generation != _generation:
+				return
 		if code == 200:
 				var data: Variant = JSON.parse_string(chunk.get_string_from_utf8())
 				if data is Dictionary and bool((data as Dictionary).get("ok", false)):
-						run_committed.emit(
-								int((data as Dictionary).get("current", 0)), int((data as Dictionary).get("best", 0))
-						)
+						last_current = int((data as Dictionary).get("current", 0))
+						last_best = int((data as Dictionary).get("best", 0))
+						run_committed.emit(last_current, last_best)
 						_in_flight_deltas.clear()
 						if _dead or _commit_pending:
 								_try_send()
@@ -157,14 +193,11 @@ func _on_commit_response(code: int, chunk: PackedByteArray, _generation: int) ->
 		_retry_send()
 
 
-func _on_discard_response(code: int, _chunk: PackedByteArray) -> void:
+func _on_restart_discard_response(_code: int, _chunk: PackedByteArray, generation: int) -> void:
 		_busy = false
-		if code == 200:
-				_dead = false
-				if _commit_pending:
-						_try_send()
+		if generation != _generation:
 				return
-		_retry_send()
+		_fetch_run_state()
 
 
 func _fetch_run_state() -> void:

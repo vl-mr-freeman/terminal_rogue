@@ -5,9 +5,6 @@ signal materialized
 
 signal vanishing
 
-@export_group("Death")
-@export var heal_scene: PackedScene
-@export_range(0.0, 1.0, 0.01) var heal_drop_chance := 0.1
 var _dying := false
 @onready var _sprite: GlitchEffector = $"../AnimatedSprite2D"
 
@@ -26,10 +23,10 @@ func on_died(_source: ActorHealth, _allow_chain: bool) -> void:
 	_dying = true
 	GameEvents.emit_enemy_killed()
 	vanishing.emit()
-	if heal_scene and randf() < heal_drop_chance:
-		var heal := heal_scene.instantiate()
-		get_tree().current_scene.add_child.call_deferred(heal)
-		heal.global_position = get_parent().global_position
+	# Спавн хилки вынесен в отдельный класс HealDropSpawner (autoload
+	# HealDrops): шанс дропа зависит от остатка здоровья игрока и
+	# настраивается S-образной кривой drop_chance_curve.
+	HealDrops.on_enemy_died(get_parent().global_position)
 	_disable_hitbox()
 	_freeze_and_vanish_weapon()
 	var tween: Tween = _sprite.disappear()

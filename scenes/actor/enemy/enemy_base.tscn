@@ -18,7 +18,6 @@
 [ext_resource type="Script" uid="uid://c21pp5iduaxdv" path="res://scripts/actor/shield_view.gd" id="93_sview"]
 [ext_resource type="Script" uid="uid://d1384nm1vsrwo" path="res://scripts/actor/actor_sound.gd" id="94_asnd"]
 [ext_resource type="Script" uid="uid://b61wj2ohqmmbm" path="res://scripts/actor/enemy_lifecycle.gd" id="95_lc"]
-[ext_resource type="PackedScene" uid="uid://d0nd53swmei6m" path="res://scenes/weapon/heal.tscn" id="96_heal"]
 [ext_resource type="AudioStream" uid="uid://bfuf4skpc3n8r" path="res://assets/audio/enemy/enemy_die.sfxr" id="sfx_die"]
 [ext_resource type="AudioStream" uid="uid://bfbwpiqyf1yx3" path="res://assets/audio/enemy/enemy_hit_health.sfxr" id="sfx_hit_health"]
 [ext_resource type="AudioStream" uid="uid://bdyqopap6f6hy" path="res://assets/audio/enemy/enemy_hit_shield.sfxr" id="sfx_hit_shield"]
@@ -530,7 +529,6 @@ hurt_health_sound = ExtResource("sfx_hit_health")
 
 [node name="Lifecycle" type="Node" parent="." unique_id=943870582]
 script = ExtResource("95_lc")
-heal_scene = ExtResource("96_heal")
 
 [connection signal="damaged" from="ActorHealth" to="Sound" method="on_damaged"]
 [connection signal="died" from="ActorHealth" to="Sound" method="on_died"]

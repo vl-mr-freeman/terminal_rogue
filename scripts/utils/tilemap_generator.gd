@@ -290,10 +290,14 @@ func _on_battle_requested() -> void:
 				return
 		_busy = true
 		_deactivate_pad()
-		_dissolve_terminal()
+		_dissolve_terminal_with_room()
 		if _room != null:
 				var out := create_tween()
 				out.tween_method(_set_room_radius, _room_radius, 0.0, dissolve_time)
+				# Терминал пропадает тем же фронтом: его радиус reveal идёт в ногу
+				# с радиусом комнаты (центр уже перенесён в _dissolve_terminal_with_room).
+				if _terminal_material != null and is_instance_valid(_terminal_dying):
+						out.parallel().tween_method(_set_terminal_radius, _room_radius, 0.0, dissolve_time)
 				await out.finished
 				if not is_inside_tree():
 						return
@@ -474,12 +478,7 @@ func _spawn_terminal() -> void:
 		_terminal_fx_tween.tween_method(_set_terminal_radius, 0.0, terminal_reveal_radius, terminal_time)
 
 
-## Терминал испаряется СВОИМ фронтом глитча (как при reveal на спавне, но
-## в обратную сторону): радиус reveal его личного материала сжимается к центру
-## терминала за dissolve_time. Раньше спрайту подменяли материал на общий
-## материал тайлов — у него reveal_center в центре комнаты, поэтому терминал
-## висел почти всю секунду растворения и схлопывался мгновенно.
-func _dissolve_terminal() -> void:
+func _dissolve_terminal_with_room() -> void:
 		_kill_terminal_fx()
 		if not is_instance_valid(_terminal):
 				return
@@ -487,12 +486,12 @@ func _dissolve_terminal() -> void:
 		_terminal = null
 		if _terminal_material == null:
 				return
-		_terminal_material.set_shader_parameter(&"reveal_center", _terminal_center)
-		var start_radius := _terminal_radius
-		if start_radius <= 0.0:
-				start_radius = terminal_reveal_radius
-		_terminal_fx_tween = create_tween()
-		_terminal_fx_tween.tween_method(_set_terminal_radius, start_radius, 0.0, dissolve_time)
+		# Терминал пропадает с фронтом исчезновения всей комнаты: его личный
+		# материал перецентрируется на общую точку схлопывания комнаты, а его
+		# радиус reveal далее ведётся твином радиуса комнаты в
+		# _on_battle_requested (свой твин терминалу больше не нужен).
+		_terminal_material.set_shader_parameter(&"reveal_center", _center_lattice)
+		_set_terminal_radius(_room_radius)
 
 
 func _on_terminal_gone() -> void:

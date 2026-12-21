@@ -22,7 +22,6 @@ texture = ExtResource("3_shield")
 
 [node name="ActorHealth" parent="." index="8"]
 _health_max = 30.0
-_protection_max = 0.0
 
 [node name="ActorAimer" parent="." index="10"]
 rotation_speed = 6.5
