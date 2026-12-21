@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ca8jxiiv0ec27"]
+
+[ext_resource type="Script" uid="uid://hhp41an2kt2h" path="res://scripts/actor/abilities/passives/passive_wounded_speed.gd" id="1_b71wa"]
+[ext_resource type="Texture2D" uid="uid://blpyj6itjbs04" path="res://assets/sprites/abilities/passive/passive_wounded_speed.png" id="2_b71wa"]
+
+[node name="PassiveWoundedSpeed" type="Node"]
+script = ExtResource("1_b71wa")
+icon = ExtResource("2_b71wa")

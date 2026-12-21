@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bxw81xi1txuag" path="res://scripts/ui/menu/pause_menu.gd" id="1_mnjdh"]
 [ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/rain_glitch_ui_button.tres" id="2_2rlsb"]
-[ext_resource type="Texture2D" uid="uid://cvc7de348u84a" path="res://assets/sprites/ui/home.png" id="2_8fwbo"]
-[ext_resource type="Texture2D" uid="uid://n7dyyh0vakud" path="res://assets/sprites/ui/settings.png" id="3_0bnpd"]
-[ext_resource type="Texture2D" uid="uid://bywaqa0kikyeo" path="res://assets/sprites/ui/home_pressed.png" id="3_2rlsb"]
-[ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/resume.png" id="4_0bnpd"]
-[ext_resource type="Texture2D" uid="uid://niy1k7hotk8l" path="res://assets/sprites/ui/settings_pressed.png" id="5_4inpj"]
-[ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/resume_pressed.png" id="7_8fwbo"]
+[ext_resource type="Texture2D" uid="uid://cvc7de348u84a" path="res://assets/sprites/ui/buttons/home_button.png" id="2_8fwbo"]
+[ext_resource type="Texture2D" uid="uid://n7dyyh0vakud" path="res://assets/sprites/ui/buttons/settings_button.png" id="3_0bnpd"]
+[ext_resource type="Texture2D" uid="uid://bywaqa0kikyeo" path="res://assets/sprites/ui/buttons/home_button_pressed.png" id="3_2rlsb"]
+[ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/buttons/resume_button.png" id="4_0bnpd"]
+[ext_resource type="Texture2D" uid="uid://niy1k7hotk8l" path="res://assets/sprites/ui/buttons/settings_button_pressed.png" id="5_4inpj"]
+[ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/buttons/resume_button_pressed.png" id="7_8fwbo"]
 
-[node name="Control (MenuPause)" type="Control" unique_id=792756114]
+[node name="Control (MenuPause)" type="Control"]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 8
@@ -21,9 +21,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mnjdh")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=438434731]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=959720439]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -33,18 +33,18 @@ offset_right = -16.0
 offset_bottom = 58.0
 grow_horizontal = 0
 
-[node name="TouchScreenButton (Quit)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=1915227534]
+[node name="TouchScreenButton (Quit)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
 material = ExtResource("2_2rlsb")
 texture_normal = ExtResource("2_8fwbo")
 texture_pressed = ExtResource("3_2rlsb")
 
-[node name="TouchScreenButton (Settings)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=263025435]
+[node name="TouchScreenButton (Settings)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
 material = ExtResource("2_2rlsb")
 position = Vector2(52, 0)
 texture_normal = ExtResource("3_0bnpd")
 texture_pressed = ExtResource("5_4inpj")
 
-[node name="TouchScreenButton (Resume)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=105095354]
+[node name="TouchScreenButton (Resume)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
 material = ExtResource("2_2rlsb")
 position = Vector2(103, 0)
 texture_normal = ExtResource("4_0bnpd")

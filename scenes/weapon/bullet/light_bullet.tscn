@@ -2,25 +2,24 @@
 
 [ext_resource type="Script" uid="uid://bu1i5wfbku855" path="res://scripts/weapon/bullet.gd" id="1_s7k0p"]
 [ext_resource type="Texture2D" uid="uid://e80ibqtbdkuy" path="res://assets/sprites/weapon/bullet/bullet_light.png" id="2_8nomj"]
-[ext_resource type="Script" path="res://scripts/weapon/damage_source.gd" id="90_dmg"]
+[ext_resource type="Script" uid="uid://cc75f16fcemgr" path="res://scripts/weapon/damage_source.gd" id="90_dmg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hxwj"]
 size = Vector2(5, 3)
 
-[node name="Sprite2D (Bullet)" type="Node2D" unique_id=41124582]
+[node name="Sprite2D (Bullet)" type="Node2D"]
 script = ExtResource("1_s7k0p")
-max_distance_range = Vector2(150, 200)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2009639048]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_8nomj")
 
-[node name="Area2D (Collider)" type="Area2D" parent="." unique_id=681375272]
-script = ExtResource("90_dmg")
-damage = 5
+[node name="Area2D (Collider)" type="Area2D" parent="."]
 collision_layer = 16
 collision_mask = 6
+script = ExtResource("90_dmg")
+damage = 5
 
-[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)" unique_id=478647018]
+[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)"]
 y_sort_enabled = true
 shape = SubResource("RectangleShape2D_4hxwj")
 

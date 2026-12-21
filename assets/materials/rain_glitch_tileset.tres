@@ -17,6 +17,7 @@ image = SubResource("Image_ji8ve")
 [resource]
 shader = ExtResource("1_ji8ve")
 shader_parameter/flat_sprite = false
+shader_parameter/use_vertex_color = false
 shader_parameter/rain_enabled = true
 shader_parameter/tile_w = 46.0
 shader_parameter/tile_h = 24.0

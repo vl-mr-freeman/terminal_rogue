@@ -1,60 +1,11 @@
 [gd_scene format=3 uid="uid://c8d4p641c0psv"]
 
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_r7rrl"]
-[ext_resource type="PackedScene" uid="uid://dftkr7xbimjpf" path="res://scenes/weapon/bullet/light_bullet.tscn" id="2_r7rrl"]
-[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="3_nf6vk"]
+[ext_resource type="PackedScene" path="res://scenes/weapon/bullet/p90_bullet.tscn" id="2_r7rrl"]
 [ext_resource type="Texture2D" uid="uid://bupxrkkol1q2x" path="res://assets/sprites/weapon/p90.png" id="4_r7rrl"]
 [ext_resource type="AudioStream" uid="uid://jj7w6nl840co" path="res://assets/audio/weapon/shoot_p90.sfxr" id="5_nf6vk"]
-[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/other/shadow_white.png" id="6_nlqxa"]
 [ext_resource type="AudioStream" uid="uid://2s15pu5yn3yf" path="res://assets/audio/weapon/reload_p90.sfxr" id="reload_p90"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
-resource_local_to_scene = true
-shader = ExtResource("3_nf6vk")
-shader_parameter/outline_color = Color(1, 1, 1, 1)
-shader_parameter/blink_color = Color(0, 0, 0, 1)
-shader_parameter/blink_intensity = 0.0
-shader_parameter/outline_thickness = 1.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lanok"]
-size = Vector2(32, 11.5)
-
-[sub_resource type="Animation" id="Animation_pxitr"]
-resource_name = "Idle"
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:position:y")
-tracks/0/interp = 2
-tracks/0/loop_wrap = false
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, -4.0, 0.0]
-}
-
-[sub_resource type="Animation" id="Animation_c5jdn"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:position:y")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_135n1"]
-_data = {
-&"Idle": SubResource("Animation_pxitr"),
-&"RESET": SubResource("Animation_c5jdn")
-}
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/muzzle_flash.png" id="91_flash"]
 
 [node name="Weapon (p90)" type="Node2D" unique_id=816659953 groups=["Weapon"]]
 y_sort_enabled = true
@@ -68,30 +19,14 @@ reload_sound = ExtResource("reload_p90")
 scene_path = "res://scenes/weapon/p90.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=373068450]
-material = SubResource("ShaderMaterial_ly1a2")
 texture = ExtResource("4_r7rrl")
-
-[node name="Area2D (Pickup)" type="Area2D" parent="." unique_id=1195900990]
-visible = false
-collision_layer = 8
-collision_mask = 0
-monitoring = false
-
-[node name="CollisionShape2D (Pickup)" type="CollisionShape2D" parent="Area2D (Pickup)" unique_id=344566701]
-shape = SubResource("RectangleShape2D_lanok")
 
 [node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1518114602]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(28, -2)
 
-[node name="Shadow" type="Sprite2D" parent="." unique_id=852208484]
-z_as_relative = false
-y_sort_enabled = true
-position = Vector2(0, -4)
-texture = ExtResource("6_nlqxa")
-offset = Vector2(0, 8)
+[node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("91_flash")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1451607824]
-libraries/ = SubResource("AnimationLibrary_135n1")
-autoplay = &"Idle"

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/actor/abilities/active_dash.gd" id="1_effect"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_dash.png" id="2_icon"]
+
+[node name="ActiveDash" type="Node"]
+script = ExtResource("1_effect")
+reward_id = "dash"
+icon = ExtResource("2_icon")
+duration = 0.15
+cooldown = 4

@@ -1,57 +1,81 @@
 class_name Bullet extends Node2D
-## Снаряд. Летит вперёд до максимальной дистанции, затем исчезает.
-##
-## Урон наносит НЕ сам: дочерний DamageSource (Area2D «Area2D (Collider)»)
-## при пересечении с ActorHealth применяет урон и сообщает сигналом hit.
-## Корень снаряда по своим сигналам (area_entered/body_entered от коллайдера,
-## см. сцену) только утилизируется: попал — исчез. Так система урона одна
-## для пуль, гранат и будущих ловушек.
 
 @export var max_distance_range := Vector2(500, 800)
 @export var speed_range := Vector2(500, 700)
-
+@export_group("Effects")
+@export var impact_effect: PackedScene
 var _speed := 500.0
 var _direction := Vector2.ZERO
 var _max_distance := 750.0
 var _distance_traveled := 0.0
-
 var _source: ActorHealth
+var _shot_side := ActorHealth.CombatSide.UNKNOWN
+var _released := false
 
-
-func initialize(direction: Vector2, source: ActorHealth = null) -> void:
-	_source = source
-	_direction = direction
-	_speed = randf_range(speed_range.x, speed_range.y)
-	_max_distance = randf_range(max_distance_range.x, max_distance_range.y)
-	rotation = direction.angle()
-
-
-func _ready() -> void:
-	# Кто стрелял — известно до входа в дерево (initialize до add_child).
-	for child in get_children():
-		if child is DamageSource:
-			(child as DamageSource).source = _source
-
+func initialize(direction: Vector2, source: ActorHealth = null, side := ActorHealth.CombatSide.UNKNOWN) -> void:
+		_source = source
+		_shot_side = source.side if is_instance_valid(source) else side
+		_direction = direction
+		_speed = randf_range(speed_range.x, speed_range.y)
+		_max_distance = randf_range(max_distance_range.x, max_distance_range.y)
+		_distance_traveled = 0.0
+		_released = false
+		rotation = direction.angle()
+		visible = true
+		_process_mode_active(true)
+		_configure_damage_sources()
 
 func _physics_process(delta) -> void:
-	var movement = _direction * _speed * delta
-	position += movement
+		var movement = _direction * _speed * delta
+		position += movement
+		_distance_traveled += movement.length()
+		if _distance_traveled >= _max_distance:
+				_on_damage(null)
 
-	_distance_traveled += movement.length()
-	if _distance_traveled >= _max_distance:
-		_on_damage(null)
-
-
-## Утилизация снаряда. Нанесение урона — забота DamageSource.
 func _on_damage(_damaged: Node2D) -> void:
-	if is_queued_for_deletion():
-		return
-	queue_free()
-
+		if _released:
+				return
+		_released = true
+		_spawn_effect()
+		despawn()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	_on_damage(body)
-
+		_on_damage(body)
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	_on_damage(area)
+		if area is ActorHealth and (area == _source or not area.can_be_hit_by(_shot_side)):
+				return
+		_on_damage(area)
+
+func despawn() -> void:
+		set_physics_process(false)
+		visible = false
+		for child in get_children():
+				if child is DamageSource:
+						(child as DamageSource).set_deferred(&"monitoring", false)
+		BulletPool.release.call_deferred(self)
+
+func _process_mode_active(active: bool) -> void:
+		set_physics_process(active)
+		for child in get_children():
+				if child is DamageSource:
+						(child as DamageSource).monitoring = active
+
+func _configure_damage_sources() -> void:
+		for child in get_children():
+				if child is DamageSource:
+						var damage_area := child as DamageSource
+						damage_area.source = _source
+						damage_area.shot_side = _shot_side
+
+func _spawn_effect() -> void:
+		if impact_effect == null:
+				return
+		var effect := impact_effect.instantiate() as Node2D
+		var tree := get_tree()
+		if tree == null or tree.current_scene == null:
+				return
+		var spawn_position := global_position
+		tree.current_scene.add_child.call_deferred(effect)
+		effect.set_deferred("global_position", spawn_position)
+		effect.rotation = _direction.angle()

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://2al0ggbka8x2"]
+
+[ext_resource type="Script" uid="uid://brytqwqemowyl" path="res://scripts/actor/abilities/passives/passive_shield_restore.gd" id="1_i6e37"]
+[ext_resource type="Texture2D" uid="uid://ds1ott8wjk4rx" path="res://assets/sprites/abilities/passive/passive_shield_restore.png" id="2_lac2s"]
+
+[node name="PassiveShieldRestore" type="Node"]
+script = ExtResource("1_i6e37")
+icon = ExtResource("2_lac2s")

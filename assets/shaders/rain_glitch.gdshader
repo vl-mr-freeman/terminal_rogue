@@ -3,6 +3,7 @@ shader_type canvas_item;
 // ================= РЕЖИМ =================
 // false = объёмный тайлсет (TileMapLayer), true = плоский спрайт
 uniform bool flat_sprite = false;
+uniform bool use_vertex_color = false;
 // Общий переключатель дождя для обоих режимов
 uniform bool rain_enabled = true;
 
@@ -433,5 +434,9 @@ void fragment() {
 		}
 
 		if (hidden) result = vec4(0.0);
+		if (flat_sprite && use_vertex_color) {
+			result.rgb *= COLOR.rgb;
+			result.a *= COLOR.a;
+		}
 		COLOR = result;
 }

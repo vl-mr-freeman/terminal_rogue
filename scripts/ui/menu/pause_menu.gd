@@ -2,7 +2,7 @@ class_name PauseMenu extends MenuScreen
 
 const BUTTON_MATERIAL := preload("res://assets/materials/rain_glitch_ui_button.tres")
 const FONT := preload("res://assets/fonts/TerminalRogue-Regular.ttf")
-const DOUBLE_FIRE := preload("res://assets/sprites/ui/ability_double_fire.png")
+const DOUBLE_FIRE := preload("res://assets/sprites/ui/abilities/active/ability_double_fire.png")
 
 @onready var _pause_buttons: HBoxContainer = $CanvasLayer/HBoxContainer
 var _debug := CenterContainer.new()
@@ -29,20 +29,27 @@ func _build_debug_menu() -> void:
         _debug.add_child(rows)
         var weapons := _section(rows, "WEAPONS", 6)
         var passives := _section(rows, "PASSIVES", 7)
-        for item in RewardCatalog.build_items():
-                var grid := weapons if item.kind == "weapon" else passives
-                var button := _button(item.texture, _grant.bind(item))
-                button.tooltip_text = item.id
+        var actions := _section(rows, "ACTIVE", 6)
+        var grids := {
+                TerminalLootEntry.Category.WEAPON: weapons,
+                TerminalLootEntry.Category.PASSIVE: passives,
+                TerminalLootEntry.Category.ACTIVE: actions,
+        }
+        var catalog := preload("res://scenes/interactive/terminal.tscn").instantiate() as Terminal
+        for item in catalog.loot_table:
+                if not item or not grids.has(item.category):
+                        continue
+                var grid: GridContainer = grids[item.category]
+                var button := _button(item.icon, _grant.bind(item))
+                button.tooltip_text = item.reward_id
                 grid.add_child(button)
+        catalog.free()
 
-        var actions := _section(rows, "ACTIVE", 1)
-        # Единственный реализованный слот уже занят двойной стрельбой.
-        actions.add_child(_button(DOUBLE_FIRE, _select_double_fire))
         _style_label(_feedback)
         rows.add_child(_feedback)
         var back := TextureButton.new()
-        back.texture_normal = preload("res://assets/sprites/ui/resume.png")
-        back.texture_pressed = preload("res://assets/sprites/ui/resume_pressed.png")
+        back.texture_normal = preload("res://assets/sprites/ui/buttons/resume_button.png")
+        back.texture_pressed = preload("res://assets/sprites/ui/buttons/resume_button_pressed.png")
         back.material = BUTTON_MATERIAL
         back.pressed.connect(_close_debug)
         back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -69,8 +76,8 @@ func _style_label(label: Label) -> void:
 
 func _button(icon: Texture2D, action: Callable) -> TextureButton:
         var button := TextureButton.new()
-        button.texture_normal = preload("res://assets/sprites/ui/skill.png")
-        button.texture_pressed = preload("res://assets/sprites/ui/skill_pressed.png")
+        button.texture_normal = preload("res://assets/sprites/ui/buttons/skill_button.png")
+        button.texture_pressed = preload("res://assets/sprites/ui/buttons/skill_button_pressed.png")
         button.material = BUTTON_MATERIAL
         button.custom_minimum_size = Vector2(42, 42)
         button.pressed.connect(action)
@@ -112,46 +119,23 @@ func _debug_player() -> CharacterBody2D:
         return null
 
 
-func _select_double_fire() -> void:
-        var player := _debug_player()
-        if player and player.get_node_or_null("ActorAbility") is ActorAbility:
-                # Повторный выбор не сбрасывает заряд или таймеры.
-                _feedback.text = "DOUBLE FIRE EQUIPPED"
-
-
-func _grant(item: Dictionary) -> void:
+func _grant(item: TerminalLootEntry) -> void:
         var player := _debug_player()
         if not player:
                 return
-        var world := get_tree().current_scene
-        var saves := world.get_node_or_null("SaveFlow") as SaveFlow
-        if not saves:
-                return
-        if item.kind == "passive":
-                var passive := player.get_node("PassiveAbility") as PassiveAbility
-                if not passive.apply_passive(item.passive_id):
-                        return
-                _feedback.text = item.id
-        else:
-                var equipment := player.get_node("ActorEquipment") as ActorEquipment
-                var scene := load(item.scene) as PackedScene
-                if scene == null:
-                        return
-                var instance := scene.instantiate()
-                if not equipment.equip_new_weapon(instance as Weapon):
-                        instance.queue_free()
-                        return
-                _feedback.text = item.id
-        saves.begin_debug_session()
+        var applier := player.get_node("PlayerLootApplier") as PlayerLootApplier
+        if applier.grant_debug(item):
+                RunSync.begin_debug_session()
+                _feedback.text = item.reward_id
+
 
 func _on_touch_screen_button_quit_released() -> void:
-        # Плавный выход: menu_pause уходит в глитчи (set_target делает это
-        # Menu), затем весь мир испаряется (TileMapGenerator), и только
-        # после этого Menu перезагружает сцену.
-        GameEvents.quit_requested.emit()
+        GameEvents.emit_quit_requested()
+
 
 func _on_touch_screen_button_settings_released() -> void:
-        MenuEvents.menu_requested.emit(MenuEvents.Type.SETTINGS, true)
+        MenuEvents.emit_menu_requested(MenuEvents.Type.SETTINGS, true)
+
 
 func _on_touch_screen_button_resume_released() -> void:
-        MenuEvents.menu_requested.emit(MenuEvents.Type.INGAME, false)
+        MenuEvents.emit_menu_requested(MenuEvents.Type.INGAME, false)

@@ -28,7 +28,6 @@ enum Preset {
 @export_group("Value (Y)")
 @export var min_value: float = 0.0
 @export var max_value: float = 1.0
-
 @export_group("Shape Presets")
 @export var preset_min: Preset = Preset.LINEAR:
 	set(v):
@@ -43,18 +42,20 @@ enum Preset {
 @export_group("Curves")
 @export var min_curve: Curve
 @export var max_curve: Curve
-
 var _applying: bool = false
+
 
 func _init() -> void:
 	_ensure_curves()
 	_sync_curves()
+
 
 func _ensure_curves() -> void:
 	if min_curve == null:
 		min_curve = _create_default_curve()
 	if max_curve == null:
 		max_curve = _create_default_curve()
+
 
 func _create_default_curve() -> Curve:
 	var c := Curve.new()
@@ -64,12 +65,12 @@ func _create_default_curve() -> Curve:
 	c.max_domain = 1.0
 	var i0 := c.add_point(Vector2(0.0, 0.0))
 	var i1 := c.add_point(Vector2(1.0, 1.0))
-	# Используем правильные методы для Godot 4
 	c.set_point_left_mode(i0, Curve.TANGENT_LINEAR)
 	c.set_point_right_mode(i0, Curve.TANGENT_LINEAR)
 	c.set_point_left_mode(i1, Curve.TANGENT_LINEAR)
 	c.set_point_right_mode(i1, Curve.TANGENT_LINEAR)
 	return c
+
 
 func _sync_curves() -> void:
 	if _applying:
@@ -77,6 +78,7 @@ func _sync_curves() -> void:
 	_ensure_curves()
 	_sync_one(min_curve, preset_min)
 	_sync_one(max_curve, preset_max)
+
 
 func _sync_one(curve: Curve, preset: Preset) -> void:
 	if curve == null:
@@ -88,17 +90,16 @@ func _sync_one(curve: Curve, preset: Preset) -> void:
 	if preset != Preset.CUSTOM:
 		_apply_preset_to(curve, preset)
 
+
 func _apply_preset_to(curve: Curve, preset: Preset) -> void:
 	if curve == null or preset == Preset.CUSTOM:
 		return
 	_applying = true
 	curve.clear_points()
-
 	var x0 := curve.min_domain
 	var x1 := curve.max_domain
 	if is_equal_approx(x0, x1):
 		x1 = x0 + 1.0
-
 	if preset == Preset.LINEAR:
 		var i0 := curve.add_point(Vector2(x0, 0.0))
 		var i1 := curve.add_point(Vector2(x1, 1.0))
@@ -110,12 +111,13 @@ func _apply_preset_to(curve: Curve, preset: Preset) -> void:
 		const SEGMENTS := 16
 		for i in range(SEGMENTS + 1):
 			var t := float(i) / float(SEGMENTS)
-			var x : float = lerp(x0, x1, t)
+			var x: float = lerp(x0, x1, t)
 			var y := _shape_value(preset, t)
 			var idx := curve.add_point(Vector2(x, clampf(y, 0.0, 1.0)))
 			curve.set_point_left_mode(idx, Curve.TANGENT_LINEAR)
 			curve.set_point_right_mode(idx, Curve.TANGENT_LINEAR)
 	_applying = false
+
 
 func _shape_value(preset: Preset, t: float) -> float:
 	t = clampf(t, 0.0, 1.0)
@@ -144,15 +146,17 @@ func _shape_value(preset: Preset, t: float) -> float:
 			return 1.0 - pow(sin(PI * t), 2.0)
 	return t
 
+
 func sample(x: float) -> float:
 	_ensure_curves()
 	var mn := min_curve.sample(x) if min_curve else 0.0
 	var mx := max_curve.sample(x) if max_curve else 0.0
-	var v_min : float = lerp(min_value, max_value, mn)
-	var v_max : float = lerp(min_value, max_value, mx)
+	var v_min: float = lerp(min_value, max_value, mn)
+	var v_max: float = lerp(min_value, max_value, mx)
 	if v_max < v_min:
 		v_max = v_min
 	return randf_range(v_min, v_max)
+
 
 func sample_int(x: float) -> int:
 	_ensure_curves()

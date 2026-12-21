@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cppsk1iudgxxe"]
+
+[ext_resource type="Script" uid="uid://s2i5d13aa0ld" path="res://scripts/actor/abilities/passives/passive_berserk.gd" id="1_6xwpu"]
+[ext_resource type="Texture2D" uid="uid://c87kpugkbyuoi" path="res://assets/sprites/abilities/passive/passive_berserk.png" id="2_83mde"]
+
+[node name="PassiveBerserk" type="Node"]
+script = ExtResource("1_6xwpu")
+icon = ExtResource("2_83mde")

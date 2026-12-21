@@ -1,13 +1,14 @@
 [gd_resource type="Resource" script_class="TerminalRarity" format=3 uid="uid://d16grwj54teda"]
 
-[ext_resource type="Texture2D" uid="uid://bp5jmwdgwriio" path="res://assets/sprites/ui/item_blue.png" id="1_4qgya"]
+[ext_resource type="Texture2D" uid="uid://bp5jmwdgwriio" path="res://assets/sprites/ui/item/item_blue.png" id="1_4qgya"]
 [ext_resource type="Script" uid="uid://bx4r8uay44iwx" path="res://scripts/interactive/terminal_rarity.gd" id="2_4qgya"]
 [ext_resource type="AudioStream" uid="uid://div5uxiito2dj" path="res://assets/audio/rarity/blue_rarity.sfxr" id="2_rbaxg"]
 
 [resource]
 script = ExtResource("2_4qgya")
 title = "Blue"
+color = Color(0.68, 1.05, 1.06, 1)
 backdrop = ExtResource("1_4qgya")
 drop_sound = ExtResource("2_rbaxg")
-metadata/_custom_type_script = "uid://bx4r8uay44iwx"
 tier = 0
+metadata/_custom_type_script = "uid://bx4r8uay44iwx"

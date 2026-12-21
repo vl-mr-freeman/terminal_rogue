@@ -2,9 +2,8 @@ extends Node
 
 enum Type { NONE, MAIN, INGAME, PAUSE, SETTINGS, STATISTICS, GAMEOVER, TERMINAL }
 
-## Запрос на открытие экрана меню.
-##   overlay = false — сменить БАЗОВЫЙ экран (MAIN / INGAME / PAUSE /
-##                     GAMEOVER / TERMINAL): открытый оверлей закрывается.
-##   overlay = true  — открыть/закрыть экран ПОВЕРХ базового
-##                     (настройки, статистика): повторный вызов закрывает.
 signal menu_requested(type: Type, overlay: bool)
+
+
+func emit_menu_requested(type: Type, overlay := false) -> void:
+	menu_requested.emit(type, overlay)

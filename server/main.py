@@ -1,62 +1,73 @@
-"""Terminal Rogue — глобальная таблица рекордов.
+"""Terminal Rogue - leaderboard + run-state server.
 
-Один файл, SQLite-файл рядом. Запуск:
+Single file, SQLite database file next to it. Run:
 
     pip install -r requirements.txt
     python main.py                 # http://127.0.0.1:8000 (docs: /docs)
 
-Эндпоинты:
-    POST /score       {player_id, name, score}      → обновить счёт, вернуть места
-    POST /name        {player_id, name}             → обновить ТОЛЬКО ник,
-                        не трогая очки (клиент вызывает при смене ника в
-                        menu_settings, чтобы menu_statistics сразу показал
-                        актуальное имя, не дожидаясь следующей отправки счёта)
-    GET  /leaderboard mode=current|best&limit&player_id → топ-N + место игрока;
-                        каждая позиция несёт ОБА показателя: score (по чему
-                        фильтруем/сортируем) и best (рекорд за всё время);
-                        «you» всегда содержит rank, name, score и best
-    GET  /            → health check
+All game endpoints require a signed request: the client sends
+X-Timestamp (unix seconds) and X-Signature = HMAC-SHA256(secret,
+"<timestamp>:<raw body>", body is empty for GET requests). This keeps
+third parties from writing to somebody else's device_id or from
+replaying captured requests (timestamps outside +/- SIGN_TS_WINDOW are
+rejected). The secret ships inside the game binary, so a determined
+attacker who decompiles the client can still forge requests - that
+residual risk needs server-side run validation and is out of scope here.
 
-Клиент в игре — scripts/net/leaderboard_client.gd (autoload LeaderboardClient),
-по умолчанию стучится на http://127.0.0.1:8000. Адрес прод-сервера меняется
-в игре через user://leaderboard.cfg либо константой DEFAULT_SERVER_URL.
+Identity model: the phone stores ONLY its device_id (user://
+player_identity.cfg) plus game settings. The nickname lives on the
+server exclusively and is delivered to the client by GET /player on
+startup; the client pushes renames through POST /name and never
+persists the name locally.
 
-Модель счёта (легкая защита от накрутки, выбрана по согласованию):
-    current_score — последний отправленный счёт забега (может упасть до 0
-                    после смерти и расти заново в новом забеге);
-    best_score    — максимум по всем отправкам, не падает никогда.
-Валидация: отправка отклоняется, если score прыгает выше
-old_current + MAX_STEP_PER_SUBMIT и при этом больше FRESH_RUN_LIMIT
-(новый забег всегда начинается с малых чисел — первые чекпоинты проходят).
+Run model: the client NEVER sends an absolute score. It accumulates
+score deltas locally (one entry per event, so the server sees HOW the
+points were earned) and sends the whole batch ONCE per cleared room
+together with the actor state that must survive a re-entry:
+    POST /run/commit   {player_id, deltas: [{source, amount}],
+                        state: {health, weapons, passive}}
+        -> validates the batch, adds the delta sum to the run's
+        current score (players.current_score follows, best_score is
+        derived), stores the committed state for later restore.
+    POST /run/discard  {player_id} -> run died (or was reset): the run
+        state is deleted and current_score is zeroed. The all-time
+        best_score is kept.
+    GET  /run/state    ?player_id  -> the last committed run state
+        (404 when there is no run in progress, i.e. fresh start).
+    POST /name         {player_id, name}   -> update ONLY the nickname.
+    GET  /player       ?player_id          -> profile: name, current,
+        best (404 for unknown players).
+    GET  /leaderboard  ?mode=current|best&limit&player_id -> top-N plus
+        the requesting player's position; every entry carries BOTH
+        values: score (latest run) and best (all-time record).
+
+Protection is NOT part of the committed state: it is refilled between
+rooms anyway, so persisting it would only enable the "quit at low HP,
+come back with a full shield and replay the room" exploit.
+
+Game client: scripts/net/leaderboard_client.gd (LeaderboardClient
+autoload, signed transport) and scripts/core/run_sync.gd (RunSync
+autoload, delta batching + restore), server address is the
+DEFAULT_SERVER_URL constant so it cannot be redirected by editing
+local files.
 """
 
+import hashlib
+import hmac
+import json
 import sqlite3
 import threading
 import time
+from collections import defaultdict, deque
 from contextlib import contextmanager
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-# ── Настройки ────────────────────────────────────────────────────────────
-
-DB_PATH = "scores.db"
-
-# Максимальный прирост счёта между двумя отправками (чекпоинт = новая комната).
-MAX_STEP_PER_SUBMIT = 2000
-# Счёт меньше этого порога считается началом нового забега — принимается всегда.
-FRESH_RUN_LIMIT = 500
-
-MAX_NAME_LEN = 16
-MAX_SCORE = 10_000_000
-MAX_LIMIT = 100
-
-# ── Приложение ──────────────────────────────────────────────────────────
-
 app = FastAPI(title="Terminal Rogue Leaderboard")
 
-# Godot-клиент шлет обычные запросы; CORS на всякий случай для веб-экспорта.
+# Godot client sends plain requests; CORS is a safety net for web export.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -64,7 +75,28 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+DB_PATH = "scores.db"
+
+SIGN_SECRET = "tr-sgn-9f2b7c4e1a8d5f60b3e7c1d2a4f6e8b0"
+SIGN_TS_WINDOW = 300
+
+MAX_SCORE = 10_000_000
+MAX_NAME_LEN = 16
+MAX_LIMIT = 100
+
+MAX_DELTAS = 256
+MAX_DELTA_AMOUNT = 1_000
+MAX_COMMIT_POINTS = 50_000
+MAX_WEAPONS = 8
+MAX_PATH_LEN = 128
+MAX_SOURCE_LEN = 32
+
+RATE_WINDOW_SECONDS = 60.0
+RATE_MAX_REQUESTS = 600
+
 _db_lock = threading.Lock()
+_rate_lock = threading.Lock()
+_request_times: dict[str, deque] = defaultdict(deque)
 
 
 @contextmanager
@@ -81,6 +113,18 @@ def _db():
         )
         """
     )
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS run_state (
+            player_id  TEXT PRIMARY KEY,
+            score      INTEGER NOT NULL DEFAULT 0,
+            health     REAL NOT NULL DEFAULT 0,
+            weapons    TEXT NOT NULL DEFAULT '[]',
+            passive    TEXT NOT NULL DEFAULT '',
+            updated_at INTEGER NOT NULL
+        )
+        """
+    )
     try:
         yield conn
         conn.commit()
@@ -88,10 +132,25 @@ def _db():
         conn.close()
 
 
-class ScoreIn(BaseModel):
+class DeltaIn(BaseModel):
+    source: str = Field(min_length=1, max_length=MAX_SOURCE_LEN)
+    amount: int = Field(ge=1, le=MAX_DELTA_AMOUNT)
+
+
+class RunStateIn(BaseModel):
+    health: float = Field(ge=0.0, le=10_000.0)
+    weapons: list[str] = Field(default_factory=list, max_length=MAX_WEAPONS)
+    passive: str = Field(default="", max_length=MAX_PATH_LEN)
+
+
+class RunCommitIn(BaseModel):
     player_id: str = Field(min_length=6, max_length=64)
-    name: str = Field(default="Player", max_length=MAX_NAME_LEN)
-    score: int = Field(ge=0, le=MAX_SCORE)
+    deltas: list[DeltaIn] = Field(min_length=1, max_length=MAX_DELTAS)
+    state: RunStateIn
+
+
+class RunDiscardIn(BaseModel):
+    player_id: str = Field(min_length=6, max_length=64)
 
 
 class NameIn(BaseModel):
@@ -99,14 +158,58 @@ class NameIn(BaseModel):
     name: str = Field(default="Player", max_length=MAX_NAME_LEN)
 
 
+def _verify_signature(request: Request, raw_body: bytes) -> None:
+    timestamp_raw = request.headers.get("x-timestamp")
+    signature = request.headers.get("x-signature")
+    if timestamp_raw is None or signature is None:
+        raise HTTPException(401, {"ok": False, "reason": "signature_missing"})
+    try:
+        timestamp = int(timestamp_raw)
+    except ValueError:
+        raise HTTPException(401, {"ok": False, "reason": "signature_bad"})
+    if abs(time.time() - timestamp) > SIGN_TS_WINDOW:
+        raise HTTPException(401, {"ok": False, "reason": "timestamp_stale"})
+    message = str(timestamp).encode() + b":" + raw_body
+    expected = hmac.new(SIGN_SECRET.encode(), message, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected, signature):
+        raise HTTPException(401, {"ok": False, "reason": "signature_bad"})
+
+
+def _parse_json(model: type[BaseModel], raw_body: bytes) -> BaseModel:
+    try:
+        return model.model_validate_json(raw_body)
+    except Exception:
+        raise HTTPException(422, {"ok": False, "reason": "bad_payload"})
+
+
 def _sanitize_name(name: str) -> str:
-    """Пустой/состоящий из пробелов ник заменяем на дефолтный, как на клиенте."""
     cleaned = name.strip()[:MAX_NAME_LEN]
     return cleaned if cleaned else "Player"
 
 
+def _validate_paths(state: RunStateIn) -> None:
+    for path in state.weapons:
+        if not path.startswith("res://") or len(path) > MAX_PATH_LEN:
+            raise HTTPException(422, {"ok": False, "reason": "bad_weapon_path"})
+    if state.passive and not state.passive.startswith("res://"):
+        raise HTTPException(422, {"ok": False, "reason": "bad_passive_path"})
+
+
+def _check_rate_limit(player_id: str) -> None:
+    now = time.monotonic()
+    with _rate_lock:
+        window = _request_times[player_id]
+        while window and now - window[0] > RATE_WINDOW_SECONDS:
+            window.popleft()
+        if len(window) >= RATE_MAX_REQUESTS:
+            raise HTTPException(
+                status_code=429,
+                detail={"ok": False, "reason": "rate_limit_exceeded"},
+            )
+        window.append(now)
+
+
 def _rank(conn: sqlite3.Connection, column: str, score: int) -> int:
-    """Место: сколько игроков строго выше + 1. Одинаковый счёт = одинаковое место."""
     row = conn.execute(
         f"SELECT COUNT(*) FROM players WHERE {column} > ?", (score,)
     ).fetchone()
@@ -120,66 +223,124 @@ def health() -> dict:
     return {"ok": True, "service": "terminal-rogue-leaderboard", "players": total}
 
 
-@app.post("/score")
-def post_score(payload: ScoreIn) -> dict:
+@app.post("/run/commit")
+async def run_commit(request: Request) -> dict:
+    raw_body = await request.body()
+    _verify_signature(request, raw_body)
+    payload: RunCommitIn = _parse_json(RunCommitIn, raw_body)
+    _check_rate_limit(payload.player_id)
+    _validate_paths(payload.state)
+
+    total = sum(delta.amount for delta in payload.deltas)
+    if total > MAX_COMMIT_POINTS:
+        raise HTTPException(422, {"ok": False, "reason": "batch_too_large"})
+    weapons_json = json.dumps(list(payload.state.weapons))
+    passive = payload.state.passive
+    health = float(payload.state.health)
+    now = int(time.time())
+
     with _db_lock:
         with _db() as conn:
             row = conn.execute(
-                "SELECT current_score, best_score FROM players WHERE player_id = ?",
+                "SELECT score FROM run_state WHERE player_id = ?",
                 (payload.player_id,),
             ).fetchone()
-
-            if row is None:
-                current, best = payload.score, payload.score
+            run_score = (int(row[0]) if row is not None else 0) + total
+            if run_score > MAX_SCORE:
+                run_score = MAX_SCORE
+            conn.execute(
+                """
+                INSERT INTO run_state (player_id, score, health, weapons, passive, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                ON CONFLICT(player_id) DO UPDATE SET
+                    score = excluded.score,
+                    health = excluded.health,
+                    weapons = excluded.weapons,
+                    passive = excluded.passive,
+                    updated_at = excluded.updated_at
+                """,
+                (payload.player_id, run_score, health, weapons_json, passive, now),
+            )
+            conn.execute(
+                """
+                INSERT INTO players (player_id, name, current_score, best_score, updated_at)
+                VALUES (?, 'Player', ?, ?, ?)
+                ON CONFLICT(player_id) DO UPDATE SET
+                    current_score = excluded.current_score,
+                    best_score = MAX(best_score, excluded.best_score),
+                    updated_at = excluded.updated_at
+                """,
+                (payload.player_id, run_score, run_score, now),
+            )
+            rank_current = _rank(conn, "current_score", run_score)
+            rank_best = _rank(conn, "best_score", run_score)
+            best = int(
                 conn.execute(
-                    "INSERT INTO players (player_id, name, current_score, best_score, updated_at)"
-                    " VALUES (?, ?, ?, ?, ?)",
-                    (payload.player_id, _sanitize_name(payload.name), current, best, int(time.time())),
-                )
-            else:
-                old_current, old_best = int(row[0]), int(row[1])
-                if (
-                    payload.score > old_current + MAX_STEP_PER_SUBMIT
-                    and payload.score > FRESH_RUN_LIMIT
-                ):
-                    # Прыжок, который не объяснить ни продолжением забега,
-                    # ни началом нового — похоже на накрутку.
-                    raise HTTPException(
-                        status_code=422,
-                        detail={
-                            "ok": False,
-                            "reason": "score_jump_rejected",
-                            "server_current": old_current,
-                            "max_accepted": max(old_current + MAX_STEP_PER_SUBMIT, FRESH_RUN_LIMIT),
-                        },
-                    )
-                current = payload.score
-                best = max(old_best, current)
-                conn.execute(
-                    "UPDATE players SET name = ?, current_score = ?, best_score = ?, updated_at = ?"
-                    " WHERE player_id = ?",
-                    (_sanitize_name(payload.name), current, best, int(time.time()), payload.player_id),
-                )
-
-            rank_current = _rank(conn, "current_score", current)
-            rank_best = _rank(conn, "best_score", best)
+                    "SELECT best_score FROM players WHERE player_id = ?",
+                    (payload.player_id,),
+                ).fetchone()[0]
+            )
 
     return {
         "ok": True,
-        "current": current,
+        "committed": total,
+        "current": run_score,
         "best": best,
         "rank_current": rank_current,
         "rank_best": rank_best,
     }
 
 
-@app.post("/name")
-def post_name(payload: NameIn) -> dict:
-    """Обновить ТОЛЬКО ник игрока (очки не трогаем).
+@app.post("/run/discard")
+async def run_discard(request: Request) -> dict:
+    raw_body = await request.body()
+    _verify_signature(request, raw_body)
+    payload: RunDiscardIn = _parse_json(RunDiscardIn, raw_body)
+    _check_rate_limit(payload.player_id)
+    with _db_lock:
+        with _db() as conn:
+            conn.execute(
+                "DELETE FROM run_state WHERE player_id = ?", (payload.player_id,)
+            )
+            conn.execute(
+                "UPDATE players SET current_score = 0, updated_at = ? WHERE player_id = ?",
+                (int(time.time()), payload.player_id),
+            )
+    return {"ok": True, "current": 0}
 
-    Если игрока на сервере ещё нет — создаём запись с нулевыми очками,
-    чтобы таблица сразу знала его имя.
+
+@app.get("/run/state")
+async def run_state(request: Request, player_id: str = Query(min_length=6, max_length=64)) -> dict:
+    _verify_signature(request, b"")
+    with _db_lock:
+        with _db() as conn:
+            row = conn.execute(
+                "SELECT score, health, weapons, passive FROM run_state WHERE player_id = ?",
+                (player_id,),
+            ).fetchone()
+    if row is None:
+        raise HTTPException(404, {"ok": False, "reason": "no_run"})
+    return {
+        "ok": True,
+        "player_id": player_id,
+        "score": int(row[0]),
+        "health": float(row[1]),
+        "weapons": json.loads(row[2]),
+        "passive": row[3],
+    }
+
+
+@app.post("/name")
+async def post_name(request: Request) -> dict:
+    """Update ONLY the nickname (scores are untouched).
+
+    If the player is unknown to the server, a record with zero score is
+    created so the leaderboard immediately knows the name.
     """
+    raw_body = await request.body()
+    _verify_signature(request, raw_body)
+    payload: NameIn = _parse_json(NameIn, raw_body)
+    _check_rate_limit(payload.player_id)
     name = _sanitize_name(payload.name)
     with _db_lock:
         with _db() as conn:
@@ -200,12 +361,34 @@ def post_name(payload: NameIn) -> dict:
     return {"ok": True, "name": name}
 
 
+@app.get("/player")
+async def get_player(request: Request, player_id: str = Query(min_length=6, max_length=64)) -> dict:
+    _verify_signature(request, b"")
+    with _db_lock:
+        with _db() as conn:
+            row = conn.execute(
+                "SELECT name, current_score, best_score FROM players WHERE player_id = ?",
+                (player_id,),
+            ).fetchone()
+    if row is None:
+        raise HTTPException(404, {"ok": False, "reason": "unknown_player"})
+    return {
+        "ok": True,
+        "player_id": player_id,
+        "name": row[0],
+        "current": int(row[1]),
+        "best": int(row[2]),
+    }
+
+
 @app.get("/leaderboard")
-def leaderboard(
+async def leaderboard(
+    request: Request,
     mode: str = Query(default="current"),
     limit: int = Query(default=25, ge=1, le=MAX_LIMIT),
     player_id: str | None = Query(default=None),
 ) -> dict:
+    _verify_signature(request, b"")
     column = {"current": "current_score", "best": "best_score"}.get(mode)
     if column is None:
         raise HTTPException(status_code=400, detail="mode must be 'current' or 'best'")
@@ -235,8 +418,6 @@ def leaderboard(
                     (player_id,),
                 ).fetchone()
                 if row:
-                    # «you» всегда показывает оба показателя, но rank
-                    # считается по той колонке, которую запросили в mode.
                     current_score, best_score = int(row[1]), int(row[2])
                     ranked_value = best_score if column == "best_score" else current_score
                     you = {
@@ -250,6 +431,8 @@ def leaderboard(
 
 
 if __name__ == "__main__":
+    import os
+
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("TERMINAL_ROGUE_PORT", "8000")))

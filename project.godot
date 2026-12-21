@@ -15,6 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Terminal Rogue"
+config/version="0.0.5"
 run/main_scene="uid://bdf8lrfvpdl88"
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/bg_color=Color(0.09411765, 0.09411765, 0.09411765, 1)
@@ -29,15 +30,17 @@ buses/default_bus_layout=""
 
 [autoload]
 
-SaveLoad="*res://scripts/save/save_load.gd"
+Settings="*res://scripts/settings/settings_store.gd"
 MenuEvents="*uid://dmj3kjn8esvcd"
-Sfx="*uid://b64mcw4g5cksi"
+Sfx="*res://scenes/ui/other/sfx.tscn"
 GameEvents="*uid://ygxb14gq7elm"
 PlayerEvents="*uid://c75av4wg038nc"
-SaveEvents="*uid://4ihp8mgridyr"
 TimeScale="*uid://dea1xpofpgg85"
-LeaderboardClient="*uid://ntr0yrp6l8hh"
-PlayerScore="*uid://cs6lumvebirc"
+LeaderboardClient="*uid://p4had7gqgfqij"
+PlayerScore="*uid://psgnx3bvm30se"
+RunSync="*res://scripts/core/run_sync.gd"
+BulletPool="*res://scripts/weapon/bullet_pool.gd"
+Haptics="*uid://claawn2fhglrn"
 
 [display]
 
@@ -293,9 +296,9 @@ pointing/emulate_touch_from_mouse=true
 2d_physics/layer_1="obstacle_low"
 2d_physics/layer_2="obstacle_high"
 2d_physics/layer_3="actor"
-2d_physics/layer_4="weapon"
+2d_physics/layer_4="interact"
 2d_physics/layer_5="bullet"
-2d_physics/layer_6="terminal"
+2d_physics/layer_6="Layer6"
 
 [rendering]
 

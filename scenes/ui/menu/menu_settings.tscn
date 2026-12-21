@@ -2,16 +2,17 @@
 
 [ext_resource type="Script" uid="uid://dkhqfvlydgigh" path="res://scripts/ui/menu/settings_menu.gd" id="1_x2hje"]
 [ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/rain_glitch_ui_background.tres" id="2_h271e"]
-[ext_resource type="Texture2D" uid="uid://dbxh8alx2ajt8" path="res://assets/sprites/ui/grabber.png" id="2_mhswj"]
-[ext_resource type="Texture2D" uid="uid://c0c8swgg7pdli" path="res://assets/sprites/ui/settings_background.png" id="2_ngbvi"]
-[ext_resource type="Texture2D" uid="uid://h7vtr27nair8" path="res://assets/sprites/ui/slider.png" id="3_x3vyp"]
-[ext_resource type="Texture2D" uid="uid://dlju4rbcxmg8y" path="res://assets/sprites/ui/volume.png" id="4_0b1cv"]
+[ext_resource type="Texture2D" uid="uid://dbxh8alx2ajt8" path="res://assets/sprites/ui/slider/slider_grabber.png" id="2_mhswj"]
+[ext_resource type="Texture2D" uid="uid://c0c8swgg7pdli" path="res://assets/sprites/ui/background/settings_background.png" id="2_ngbvi"]
+[ext_resource type="Texture2D" uid="uid://h7vtr27nair8" path="res://assets/sprites/ui/slider/slider_track.png" id="3_x3vyp"]
+[ext_resource type="Texture2D" uid="uid://dlju4rbcxmg8y" path="res://assets/sprites/ui/texture/volume.png" id="4_0b1cv"]
 [ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://assets/materials/rain_glitch_ui_texture.tres" id="4_7dpwb"]
-[ext_resource type="Texture2D" uid="uid://c0d851ggkrxu6" path="res://assets/sprites/ui/vfx.png" id="5_ywggk"]
-[ext_resource type="Texture2D" uid="uid://h5g7muluabpr" path="res://assets/sprites/ui/music.png" id="6_ngbvi"]
-[ext_resource type="Texture2D" uid="uid://ds3k51m8j3iys" path="res://assets/sprites/ui/vibration.png" id="8_mishw"]
-[ext_resource type="Texture2D" uid="uid://d3ynqkd1f6ee8" path="res://assets/sprites/ui/input_frame.png" id="9_nick"]
+[ext_resource type="Texture2D" uid="uid://c0d851ggkrxu6" path="res://assets/sprites/ui/texture/vfx.png" id="5_ywggk"]
+[ext_resource type="Texture2D" uid="uid://h5g7muluabpr" path="res://assets/sprites/ui/texture/music.png" id="6_ngbvi"]
+[ext_resource type="Texture2D" uid="uid://ds3k51m8j3iys" path="res://assets/sprites/ui/texture/vibration.png" id="8_mishw"]
+[ext_resource type="Texture2D" uid="uid://d3ynqkd1f6ee8" path="res://assets/sprites/ui/frame/input_frame.png" id="9_nick"]
 [ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="10_nick"]
+[ext_resource type="AudioBusLayout" uid="uid://bnai447prvu75" path="res://assets/audio/audio_layout.tres" id="11_bus"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0b1cv"]
 texture = ExtResource("3_x3vyp")
@@ -25,7 +26,7 @@ expand_margin_bottom = 6.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nick"]
 
-[node name="Control (MenuSettings)" type="Control" unique_id=192548198]
+[node name="Control (MenuSettings)" type="Control"]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 8
@@ -36,10 +37,11 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_x2hje")
+bus_layout = ExtResource("11_bus")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482535323]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="SettingsBackground" type="TextureRect" parent="CanvasLayer" unique_id=1892557167]
+[node name="SettingsBackground" type="TextureRect" parent="CanvasLayer"]
 material = ExtResource("2_h271e")
 anchors_preset = 8
 anchor_left = 0.5
@@ -54,7 +56,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_ngbvi")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1273946249]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -67,16 +69,16 @@ offset_bottom = 54.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer (Master)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1786868178]
+[node name="HBoxContainer (Master)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
 
-[node name="TextureRect (Master)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Master)" unique_id=1327654250]
+[node name="TextureRect (Master)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Master)"]
 material = ExtResource("4_7dpwb")
 layout_mode = 2
 texture = ExtResource("4_0b1cv")
 
-[node name="MasterVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Master)" unique_id=631901449]
+[node name="MasterVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Master)"]
 material = ExtResource("4_7dpwb")
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
@@ -90,16 +92,16 @@ step = 0.1
 value = 1.0
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer (Music)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=734940518]
+[node name="HBoxContainer (Music)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
 
-[node name="TextureRect (Music)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Music)" unique_id=64177939]
+[node name="TextureRect (Music)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Music)"]
 material = ExtResource("4_7dpwb")
 layout_mode = 2
 texture = ExtResource("6_ngbvi")
 
-[node name="MusicVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Music)" unique_id=493607083]
+[node name="MusicVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Music)"]
 material = ExtResource("4_7dpwb")
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
@@ -113,16 +115,16 @@ step = 0.1
 value = 1.0
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer (Effects)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=137354387]
+[node name="HBoxContainer (Effects)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
 
-[node name="TextureRect (Effects)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Effects)" unique_id=1640894118]
+[node name="TextureRect (Effects)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Effects)"]
 material = ExtResource("4_7dpwb")
 layout_mode = 2
 texture = ExtResource("5_ywggk")
 
-[node name="EffectsVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Effects)" unique_id=1192990055]
+[node name="EffectsVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Effects)"]
 material = ExtResource("4_7dpwb")
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
@@ -136,16 +138,16 @@ step = 0.1
 value = 1.0
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer (Vibration)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1913061413]
+[node name="HBoxContainer (Vibration)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
 
-[node name="TextureRect (Vibration)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)" unique_id=62366123]
+[node name="TextureRect (Vibration)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)"]
 material = ExtResource("4_7dpwb")
 layout_mode = 2
 texture = ExtResource("8_mishw")
 
-[node name="VibrationVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)" unique_id=1231985487]
+[node name="VibrationVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)"]
 material = ExtResource("4_7dpwb")
 custom_minimum_size = Vector2(144, 18)
 layout_mode = 2
@@ -159,11 +161,11 @@ step = 0.1
 value = 1.0
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer (Nickname)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1913061414]
+[node name="HBoxContainer (Nickname)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
 custom_minimum_size = Vector2(144, 20)
 layout_mode = 2
 
-[node name="NicknameFrame" type="NinePatchRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)" unique_id=1913061415]
+[node name="NicknameFrame" type="NinePatchRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)"]
 material = ExtResource("4_7dpwb")
 layout_mode = 2
 size_flags_horizontal = 3
@@ -173,7 +175,7 @@ patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
 
-[node name="NicknameEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)/NicknameFrame" unique_id=1913061416]
+[node name="NicknameEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)/NicknameFrame"]
 material = ExtResource("4_7dpwb")
 layout_mode = 1
 anchors_preset = 15
@@ -186,8 +188,8 @@ offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.537255, 0.8, 0.537255, 1)
-theme_override_colors/font_placeholder_color = Color(0.537255, 0.8, 0.537255, 0.4)
 theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.537255, 0.8, 0.537255, 0.4)
 theme_override_colors/caret_color = Color(0.537255, 0.8, 0.537255, 1)
 theme_override_colors/selection_color = Color(0.537255, 0.8, 0.537255, 0.3)
 theme_override_fonts/font = ExtResource("10_nick")

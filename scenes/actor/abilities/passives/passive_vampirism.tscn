@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://belc2305osqkn"]
+
+[ext_resource type="Script" uid="uid://dgsqkrwjpcql0" path="res://scripts/actor/abilities/passives/passive_vampirism.gd" id="1_aviv3"]
+[ext_resource type="Texture2D" uid="uid://7axtcc55r5a2" path="res://assets/sprites/abilities/passive/passive_vampirism.png" id="2_3qkte"]
+
+[node name="PassiveVampirism" type="Node"]
+script = ExtResource("1_aviv3")
+icon = ExtResource("2_3qkte")

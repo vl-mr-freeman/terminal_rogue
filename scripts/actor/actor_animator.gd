@@ -1,12 +1,16 @@
 class_name ActorAnimator
 extends AnimationTree
-## Анимация ходьбы/простоя по направлению движения. Значение приходит
-## сигналом от ActorMovement.direction_changed (соединение в сцене).
 
 var movement_blend_position := Vector2.ZERO
 
 
-func set_movement_direction(direction: Vector2) -> void:
+func _ready() -> void:
+	var movement := get_parent() as ActorMovement
+	if movement:
+		movement.direction_changed.connect(_on_direction_changed)
+
+
+func _on_direction_changed(direction: Vector2) -> void:
 	movement_blend_position = direction
 
 
