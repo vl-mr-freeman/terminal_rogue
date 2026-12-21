@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d35irv3pp7qjl"]
+
+[ext_resource type="Script" uid="uid://v80l8in2e6ai" path="res://scripts/actor/abilities/debuffs/debuff_data_leak.gd" id="1_leak"]
+[ext_resource type="Texture2D" uid="uid://bvs4i8cu3amvw" path="res://assets/sprites/ui/abilities/debuffs/debuff_data_leak.png" id="2_leakicon"]
+
+[node name="DataLeak" type="Node" unique_id=472290738]
+script = ExtResource("1_leak")
+proc_chance = 0.05
+icon = ExtResource("2_leakicon")
+ui_icon = ExtResource("2_leakicon")
+display_name = &"Утечка данных"

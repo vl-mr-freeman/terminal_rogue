@@ -2,6 +2,10 @@ class_name PassiveEffect extends Node
 
 signal speed_multiplier_changed(multiplier: float)
 
+## Множитель скорости оружия (темп стрельбы и перезарядка).
+## Приходит в PassiveSlot и применяется ко всему активному оружию (CHANNEL_WEAPON_SPEED).
+signal weapon_speed_multiplier_changed(multiplier: float)
+
 signal outgoing_multiplier_changed(multiplier: float)
 
 signal incoming_multiplier_changed(multiplier: float)

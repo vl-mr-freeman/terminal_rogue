@@ -5,6 +5,7 @@ signal effects_changed(effects: Array[PassiveEffect])
 signal shield_restored
 
 const CHANNEL_SPEED := &"speed"
+const CHANNEL_WEAPON_SPEED := &"weapon_speed"
 const CHANNEL_OUTGOING := &"outgoing"
 const CHANNEL_INCOMING := &"incoming"
 
@@ -14,12 +15,14 @@ var _channel_values: Dictionary = {}
 @onready var _actor_health: ActorHealth = $"../ActorHealth"
 @onready var _actor_ability: ActorAbility = $"../ActorAbility"
 @onready var _actor_movement: ActorMovement = $".."
+@onready var _actor_equipment: ActorEquipment = $"../ActorEquipment"
 
 
 func _ready() -> void:
 	for child in get_children():
 		if child is PassiveEffect:
 			_equip(child as PassiveEffect)
+	_actor_equipment.weapons_changed.connect(_on_weapons_changed)
 	effects_changed.emit(_effects.duplicate())
 
 
@@ -56,6 +59,7 @@ func equip_scene(effect_scene: PackedScene, replaced: PassiveEffect = null) -> b
 
 func _equip(effect: PassiveEffect) -> void:
 	effect.speed_multiplier_changed.connect(_on_multiplier_changed.bind(effect, CHANNEL_SPEED))
+	effect.weapon_speed_multiplier_changed.connect(_on_multiplier_changed.bind(effect, CHANNEL_WEAPON_SPEED))
 	effect.outgoing_multiplier_changed.connect(_on_multiplier_changed.bind(effect, CHANNEL_OUTGOING))
 	effect.incoming_multiplier_changed.connect(_on_multiplier_changed.bind(effect, CHANNEL_INCOMING))
 	effect.heal_requested.connect(_on_heal_requested)
@@ -94,10 +98,23 @@ func _apply_channel(channel: StringName) -> void:
 	match channel:
 		CHANNEL_SPEED:
 			_actor_movement.speed_multiplier = product
+		CHANNEL_WEAPON_SPEED:
+			_apply_weapon_speed(product)
 		CHANNEL_OUTGOING:
 			_actor_health.set_outgoing_multiplier(product)
 		CHANNEL_INCOMING:
 			_actor_health.set_incoming_multiplier(product)
+
+
+func _on_weapons_changed(_active_weapons: Array[Weapon]) -> void:
+	# Новое подобранное оружие тоже должно стрелять и перезаряжаться с учётом пассивок.
+	_apply_channel(CHANNEL_WEAPON_SPEED)
+
+
+func _apply_weapon_speed(multiplier: float) -> void:
+	for weapon in _actor_equipment.current_weapons:
+		if is_instance_valid(weapon):
+			weapon.set_speed_multiplier(multiplier)
 
 
 func _on_heal_requested(health_amount: float, protection_amount: float) -> void:

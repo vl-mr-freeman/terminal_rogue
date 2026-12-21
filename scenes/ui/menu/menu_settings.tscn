@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://ds3k51m8j3iys" path="res://assets/sprites/ui/texture/vibration.png" id="8_mishw"]
 [ext_resource type="Texture2D" uid="uid://d3ynqkd1f6ee8" path="res://assets/sprites/ui/frame/input_frame.png" id="9_nick"]
 [ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="10_nick"]
+[ext_resource type="Texture2D" uid="uid://dpdfqk48na3o5" path="res://assets/sprites/ui/texture/sfx.png" id="11_4rkto"]
 [ext_resource type="AudioBusLayout" uid="uid://bnai447prvu75" path="res://assets/audio/audio_layout.tres" id="11_bus"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0b1cv"]
@@ -145,7 +146,7 @@ layout_mode = 2
 [node name="TextureRect (SFX)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (SFX)" unique_id=152299069]
 material = ExtResource("4_7dpwb")
 layout_mode = 2
-texture = ExtResource("4_0b1cv")
+texture = ExtResource("11_4rkto")
 
 [node name="SfxVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (SFX)" unique_id=660138615]
 material = ExtResource("4_7dpwb")

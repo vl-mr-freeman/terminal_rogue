@@ -17,17 +17,25 @@
 [ext_resource type="TileSet" uid="uid://dwpoj0x8qxawp" path="res://assets/tilesets/obstacle_high_tileset.tres" id="16_yl14x"]
 [ext_resource type="PackedScene" uid="uid://d1w57o3f5434k" path="res://scenes/weapon/pioner.tscn" id="17_pio"]
 [ext_resource type="PackedScene" uid="uid://cwag33x4rk4mh" path="res://scenes/actor/player/player.tscn" id="17_plr"]
-[ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="18_mtlon"]
-[ext_resource type="PackedScene" path="res://scenes/weapon/bullet/uzi_bullet.tscn" id="19_6bpv7"]
 [ext_resource type="Script" uid="uid://503lunkn0teg" path="res://scripts/audio/environment_music.gd" id="20_1a5x7"]
-[ext_resource type="AudioStream" uid="uid://bv76fiu0j8hlk" path="res://assets/audio/weapon/shoot_uzi.sfxr" id="20_gg1wd"]
 [ext_resource type="PackedScene" uid="uid://c1t2t53ixcieh" path="res://scenes/actor/enemy/enemy_circle.tscn" id="20_yabhx"]
-[ext_resource type="AudioStream" uid="uid://b8sv0b0ljxkxe" path="res://assets/audio/weapon/reload_uzi.sfxr" id="21_82vwx"]
 [ext_resource type="PackedScene" uid="uid://coiy8uy76mu4x" path="res://scenes/weapon/uzi.tscn" id="21_gg1wd"]
+[ext_resource type="PackedScene" uid="uid://dmcd4dycgxtpx" path="res://scenes/actor/enemy/enemy_circle2.tscn" id="23_circle2"]
+[ext_resource type="PackedScene" uid="uid://c034f71ek7drv" path="res://scenes/actor/enemy/enemy_triangle.tscn" id="24_triangle"]
+[ext_resource type="PackedScene" uid="uid://bilgu83dwba1x" path="res://scenes/actor/enemy/enemy_triangle2.tscn" id="25_triangle2"]
+[ext_resource type="PackedScene" uid="uid://bp0ocsulst6fr" path="res://scenes/actor/enemy/enemy_square.tscn" id="26_square"]
+[ext_resource type="PackedScene" uid="uid://cr0vwgjpvbubd" path="res://scenes/actor/enemy/enemy_square2.tscn" id="27_square2"]
+[ext_resource type="PackedScene" uid="uid://cmddss8kmmnro" path="res://scenes/weapon/mp5.tscn" id="30_mp5"]
+[ext_resource type="PackedScene" uid="uid://dytgkbiy6ipuk" path="res://scenes/weapon/smg.tscn" id="31_smg"]
+[ext_resource type="PackedScene" uid="uid://c8d4p641c0psv" path="res://scenes/weapon/p90.tscn" id="32_p90"]
+[ext_resource type="PackedScene" uid="uid://crq8j7te7os34" path="res://scenes/weapon/rifle.tscn" id="33_rifle"]
+[ext_resource type="PackedScene" uid="uid://csk54rbc5onda" path="res://scenes/weapon/autogun.tscn" id="34_autogun"]
+[ext_resource type="PackedScene" uid="uid://c2qd662hn2ub6" path="res://scenes/weapon/coilgun.tscn" id="35_coilgun"]
+[ext_resource type="PackedScene" uid="uid://dk58vsa436rir" path="res://scenes/weapon/viper.tscn" id="36_viper"]
+[ext_resource type="PackedScene" uid="uid://b33drci8du64q" path="res://scenes/weapon/shotgun.tscn" id="37_shotgun"]
+[ext_resource type="PackedScene" uid="uid://x7ebogyk3nuj" path="res://scenes/weapon/launcher.tscn" id="39_launcher"]
 [ext_resource type="AudioStream" uid="uid://yn56ns5mwcy1" path="res://assets/audio/environment/environment.mp3" id="21_o34t1"]
 [ext_resource type="PackedScene" uid="uid://c77yu0hm3cfag" path="res://scenes/interactive/terminal.tscn" id="22_term"]
-[ext_resource type="Texture2D" uid="uid://6rlejnkv3gtw" path="res://assets/sprites/weapon/uzi.png" id="22_yl14x"]
-[ext_resource type="Texture2D" uid="uid://b1ko5uophmxbt" path="res://assets/sprites/effects/muzzle_flash2.png" id="23_dl7kl"]
 
 [sub_resource type="Resource" id="Resource_snurj"]
 script = ExtResource("9_t8485")
@@ -178,160 +186,98 @@ min_curve = SubResource("Curve_1a5x7")
 max_curve = SubResource("Curve_4kamm")
 metadata/_custom_type_script = "uid://dxbiqfhakmi5y"
 
-[sub_resource type="Curve" id="Curve_vdnif"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_6sbh7"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Resource" id="Resource_5gv6d"]
-script = ExtResource("13_5bliq")
-min_curve = SubResource("Curve_6sbh7")
-max_curve = SubResource("Curve_vdnif")
-
-[sub_resource type="Curve" id="Curve_snurj"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_t8485"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Resource" id="Resource_m1jwc"]
-script = ExtResource("13_5bliq")
-min_value = 1.0
-min_curve = SubResource("Curve_t8485")
-max_curve = SubResource("Curve_snurj")
-
-[sub_resource type="Curve" id="Curve_5gv6d"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_mtlon"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Resource" id="Resource_8ab0k"]
-script = ExtResource("13_5bliq")
-min_value = 1.0
-min_curve = SubResource("Curve_mtlon")
-max_curve = SubResource("Curve_5gv6d")
-
-[sub_resource type="Curve" id="Curve_fgxf4"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_dop2m"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Resource" id="Resource_h1ujw"]
-script = ExtResource("13_5bliq")
-min_value = 1.0
-min_curve = SubResource("Curve_dop2m")
-max_curve = SubResource("Curve_fgxf4")
-
-[sub_resource type="Resource" id="Resource_p1nuy"]
+[sub_resource type="Resource" id="Resource_wuzi"]
 script = ExtResource("16_6jjd3")
 scene = ExtResource("21_gg1wd")
-room_weight = SubResource("Resource_8ab0k")
-wave_weight = SubResource("Resource_h1ujw")
 metadata/_custom_type_script = "uid://l3bn0k3x0a85"
 
-[sub_resource type="Resource" id="Resource_5bliq"]
-script = ExtResource("14_uonyc")
-scene = ExtResource("20_yabhx")
-room_weight = SubResource("Resource_5gv6d")
-wave_weight = SubResource("Resource_m1jwc")
-weapon_entries = Array[ExtResource("16_6jjd3")]([SubResource("Resource_p1nuy")])
-metadata/_custom_type_script = "uid://u3rc3unoa2oh"
-
-[sub_resource type="Curve" id="Curve_xg60w"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_ey7dl"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Resource" id="Resource_yabhx"]
-script = ExtResource("13_5bliq")
-min_curve = SubResource("Curve_ey7dl")
-max_curve = SubResource("Curve_xg60w")
-
-[sub_resource type="Curve" id="Curve_m1jwc"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_8ab0k"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Resource" id="Resource_fgxf4"]
-script = ExtResource("13_5bliq")
-min_value = 1.0
-min_curve = SubResource("Curve_8ab0k")
-max_curve = SubResource("Curve_m1jwc")
-
-[sub_resource type="Curve" id="Curve_h1ujw"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_g74kp"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Resource" id="Resource_jv7yg"]
-script = ExtResource("13_5bliq")
-min_value = 1.0
-min_curve = SubResource("Curve_g74kp")
-max_curve = SubResource("Curve_h1ujw")
-
-[sub_resource type="PackedScene" id="PackedScene_lx3wh"]
-_bundled = {
-"conn_count": 0,
-"conns": PackedInt32Array(),
-"editable_instances": [],
-"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
-"names": PackedStringArray("Weapon (uzi)", "Node2D", "Weapon", "y_sort_enabled", "script", "fire_rate", "ammo", "reload_time", "spread", "bullet_scene", "shoot_sound", "reload_sound", "scene_path", "Sprite2D", "Sprite2D", "texture", "Marker2D (Muzzle)", "Marker2D", "z_index", "y_sort_enabled", "position", "Sprite2D (Muzzle Flash)", "Sprite2D", "visible", "texture"),
-"node_count": 4,
-"node_ids": PackedInt32Array(1937471287, 1713247731, 1654379412, 2126852324),
-"node_paths": [NodePath("."), NodePath("."), NodePath(".")],
-"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 10, 3, 0, 4, 1, 5, 2, 6, 3, 7, 4, 8, 5, 9, 6, 10, 7, 11, 8, 12, 9, 1, 2, 1073741824, 0, 14, 13, -1, 1, 15, 10, 0, 1073741825, 0, 17, 16, -1, 3, 18, 11, 19, 12, 20, 13, 0, 1073741826, 0, 22, 21, -1, 2, 23, 14, 24, 15, 0),
-"variants": [true, ExtResource("18_mtlon"), 0.1, 25, 1.0, 5.0, ExtResource("19_6bpv7"), ExtResource("20_gg1wd"), ExtResource("21_82vwx"), "res://scenes/weapon/uzi.tscn", ExtResource("22_yl14x"), 1, true, Vector2(10, -2), false, ExtResource("23_dl7kl")],
-"version": 3
-}
-
-[sub_resource type="Curve" id="Curve_2sf5r"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_bq2qk"]
-_data = [Vector2(0, 0), 0.0, 1.0, 1, 1, Vector2(1, 1), 1.0, 0.0, 1, 1]
-point_count = 2
-
-[sub_resource type="Resource" id="Resource_bdusj"]
-script = ExtResource("13_5bliq")
-min_value = 1.0
-min_curve = SubResource("Curve_bq2qk")
-max_curve = SubResource("Curve_2sf5r")
-
-[sub_resource type="Resource" id="Resource_dejrw"]
+[sub_resource type="Resource" id="Resource_wmp5"]
 script = ExtResource("16_6jjd3")
-scene = SubResource("PackedScene_lx3wh")
-room_weight = SubResource("Resource_jv7yg")
-wave_weight = SubResource("Resource_bdusj")
+scene = ExtResource("30_mp5")
 metadata/_custom_type_script = "uid://l3bn0k3x0a85"
 
-[sub_resource type="Resource" id="Resource_yhjxb"]
+[sub_resource type="Resource" id="Resource_wsmg"]
+script = ExtResource("16_6jjd3")
+scene = ExtResource("31_smg")
+metadata/_custom_type_script = "uid://l3bn0k3x0a85"
+
+[sub_resource type="Resource" id="Resource_wp90"]
+script = ExtResource("16_6jjd3")
+scene = ExtResource("32_p90")
+metadata/_custom_type_script = "uid://l3bn0k3x0a85"
+
+[sub_resource type="Resource" id="Resource_wrifle"]
+script = ExtResource("16_6jjd3")
+scene = ExtResource("33_rifle")
+metadata/_custom_type_script = "uid://l3bn0k3x0a85"
+
+[sub_resource type="Resource" id="Resource_wautogun"]
+script = ExtResource("16_6jjd3")
+scene = ExtResource("34_autogun")
+metadata/_custom_type_script = "uid://l3bn0k3x0a85"
+
+[sub_resource type="Resource" id="Resource_wcoilgun"]
+script = ExtResource("16_6jjd3")
+scene = ExtResource("35_coilgun")
+metadata/_custom_type_script = "uid://l3bn0k3x0a85"
+
+[sub_resource type="Resource" id="Resource_wviper"]
+script = ExtResource("16_6jjd3")
+scene = ExtResource("36_viper")
+metadata/_custom_type_script = "uid://l3bn0k3x0a85"
+
+[sub_resource type="Resource" id="Resource_wshotgun"]
+script = ExtResource("16_6jjd3")
+scene = ExtResource("37_shotgun")
+metadata/_custom_type_script = "uid://l3bn0k3x0a85"
+
+[sub_resource type="Resource" id="Resource_wlauncher"]
+script = ExtResource("16_6jjd3")
+scene = ExtResource("39_launcher")
+metadata/_custom_type_script = "uid://l3bn0k3x0a85"
+
+[sub_resource type="Resource" id="Resource_ecircle2"]
+script = ExtResource("14_uonyc")
+scene = ExtResource("23_circle2")
+base_weight = 10.0
+weapon_entries = Array[ExtResource("16_6jjd3")]([SubResource("Resource_wuzi"), SubResource("Resource_wmp5"), SubResource("Resource_wsmg"), SubResource("Resource_wp90")])
+metadata/_custom_type_script = "uid://u3rc3unoa2oh"
+
+[sub_resource type="Resource" id="Resource_etriangle2"]
+script = ExtResource("14_uonyc")
+scene = ExtResource("25_triangle2")
+base_weight = 10.0
+weapon_entries = Array[ExtResource("16_6jjd3")]([SubResource("Resource_wuzi"), SubResource("Resource_wmp5"), SubResource("Resource_wsmg"), SubResource("Resource_wp90")])
+metadata/_custom_type_script = "uid://u3rc3unoa2oh"
+
+[sub_resource type="Resource" id="Resource_esquare2"]
+script = ExtResource("14_uonyc")
+scene = ExtResource("27_square2")
+base_weight = 10.0
+weapon_entries = Array[ExtResource("16_6jjd3")]([SubResource("Resource_wuzi"), SubResource("Resource_wmp5"), SubResource("Resource_wsmg"), SubResource("Resource_wp90")])
+metadata/_custom_type_script = "uid://u3rc3unoa2oh"
+
+[sub_resource type="Resource" id="Resource_ecircle"]
 script = ExtResource("14_uonyc")
 scene = ExtResource("20_yabhx")
-room_weight = SubResource("Resource_yabhx")
-wave_weight = SubResource("Resource_fgxf4")
-weapon_entries = Array[ExtResource("16_6jjd3")]([SubResource("Resource_dejrw")])
+base_weight = 4.0
+weapon_entries = Array[ExtResource("16_6jjd3")]([SubResource("Resource_wrifle"), SubResource("Resource_wautogun"), SubResource("Resource_wcoilgun"), SubResource("Resource_wviper")])
 metadata/_custom_type_script = "uid://u3rc3unoa2oh"
+
+[sub_resource type="Resource" id="Resource_etriangle"]
+script = ExtResource("14_uonyc")
+scene = ExtResource("24_triangle")
+base_weight = 2.0
+weapon_entries = Array[ExtResource("16_6jjd3")]([SubResource("Resource_wshotgun")])
+metadata/_custom_type_script = "uid://u3rc3unoa2oh"
+
+[sub_resource type="Resource" id="Resource_esquare"]
+script = ExtResource("14_uonyc")
+scene = ExtResource("26_square")
+base_weight = 1.0
+weapon_entries = Array[ExtResource("16_6jjd3")]([SubResource("Resource_wrifle"), SubResource("Resource_wlauncher")])
+metadata/_custom_type_script = "uid://u3rc3unoa2oh"
+
 
 [node name="Matrix" type="Node2D" unique_id=2128737815]
 y_sort_enabled = true
@@ -412,7 +358,7 @@ enemies_per_room = SubResource("Resource_uonyc")
 enemies_per_wave = SubResource("Resource_pcbbl")
 wave_delay_per_room = SubResource("Resource_0mfbu")
 spawn_delay_per_wave = SubResource("Resource_4kamm")
-entries = Array[ExtResource("14_uonyc")]([SubResource("Resource_5bliq"), SubResource("Resource_yhjxb")])
+entries = Array[ExtResource("14_uonyc")]([SubResource("Resource_ecircle2"), SubResource("Resource_etriangle2"), SubResource("Resource_esquare2"), SubResource("Resource_ecircle"), SubResource("Resource_etriangle"), SubResource("Resource_esquare")])
 
 [node name="PlayerSpawner" type="Node2D" parent="." unique_id=197189065]
 script = ExtResource("16_uonyc")

@@ -16,6 +16,8 @@ signal ability_charge_changed(current: float, max_value: float)
 
 signal passives_changed(effects: Array[PassiveEffect])
 
+signal debuffs_changed(active: Array[DebuffEffect])
+
 signal died
 
 signal inventory_reported(weapon_paths: PackedStringArray, passive_scene_paths: PackedStringArray, has_ability: bool)
@@ -63,6 +65,18 @@ func emit_passives_changed(effects: Array[PassiveEffect]) -> void:
 
 func passive_effects() -> Array[PassiveEffect]:
 	return _passive_effects
+
+
+var _debuff_effects: Array[DebuffEffect] = []
+
+
+func emit_debuffs_changed(active: Array[DebuffEffect]) -> void:
+	_debuff_effects = active.duplicate()
+	debuffs_changed.emit(_debuff_effects)
+
+
+func debuff_effects() -> Array[DebuffEffect]:
+	return _debuff_effects
 
 
 func emit_died() -> void:

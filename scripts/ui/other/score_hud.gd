@@ -182,7 +182,7 @@ func _find_screen() -> MenuScreen:
 
 func _format_score(value: int) -> String:
         if value < 10000:
-                return "%04d" % value
+                return str(value)
         return _format_compact(value)
 
 

@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://pgm1sd3syd54" path="res://scripts/actor/actor_movement.gd" id="8_aiuvl"]
 [ext_resource type="Texture2D" uid="uid://cvt3d062uu01j" path="res://assets/sprites/shield/shield_red_big.png" id="8_jckjd"]
 [ext_resource type="Script" uid="uid://ltvf8d8y81xv" path="res://scripts/actor/actor_health.gd" id="9_irxtc"]
-[ext_resource type="Texture2D" uid="uid://dvcxxk0hl3atb" path="res://assets/sprites/shadow/shadow_red.png" id="10_qpvst"]
+[ext_resource type="Script" path="res://scripts/utils/actor_floor_glitch.gd" id="glfloor_scr"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="10_tu6yf"]
 [ext_resource type="Script" uid="uid://dylxwbngibnom" path="res://scripts/actor/actor_aimer.gd" id="11_8ovfk"]
 [ext_resource type="Script" uid="uid://ls68ltkgfcqu" path="res://scripts/utils/glitch_effector.gd" id="90_geff"]
@@ -24,6 +24,8 @@
 [ext_resource type="AudioStream" uid="uid://bdyqopap6f6hy" path="res://assets/audio/enemy/enemy_hit_shield.sfxr" id="sfx_hit_shield"]
 [ext_resource type="AudioStream" uid="uid://do8g2yj0iq85n" path="res://assets/audio/enemy/enemy_shield_break.sfxr" id="sfx_shield_break"]
 [ext_resource type="AudioStream" uid="uid://c73hh3nxfe5x3" path="res://assets/audio/enemy/enemy_spawn.sfxr" id="sfx_spawn"]
+[ext_resource type="Script" uid="uid://w82dy3wsitxtr" path="res://scripts/actor/abilities/debuffs/debuff_slot.gd" id="97_dslot"]
+[ext_resource type="PackedScene" uid="uid://ltx8xzw7umh14" path="res://scenes/actor/abilities/debuffs/debuff_data_leak.tscn" id="98_dleak"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4mfkd"]
 radius = 6.0
@@ -466,12 +468,13 @@ script = ExtResource("93_sview")
 break_sound = ExtResource("sfx_shield_break")
 hide_on_disappear = true
 
-[node name="Shadow" type="Sprite2D" parent="." unique_id=2042557313]
-z_as_relative = false
-y_sort_enabled = true
-position = Vector2(0, -25)
-offset = Vector2(0, 21)
-texture = ExtResource("10_qpvst")
+[node name="FloorGlitch" type="Node" parent="."]
+script = ExtResource("glfloor_scr")
+
+[node name="DebuffSlot" type="Node" parent="."]
+script = ExtResource("97_dslot")
+
+[node name="DataLeak" parent="DebuffSlot" instance=ExtResource("98_dleak")]
 
 [node name="Aim Detector" type="Area2D" parent="." unique_id=984970257 node_paths=PackedStringArray("area_exceptions", "body_exceptions")]
 visible = false
@@ -536,4 +539,3 @@ heal_scene = ExtResource("96_heal")
 [connection signal="materialized" from="Lifecycle" to="WeaponControl" method="enable_fire"]
 [connection signal="vanishing" from="Lifecycle" to="." method="disable"]
 [connection signal="vanishing" from="Lifecycle" to="WeaponControl" method="disable_fire"]
-[connection signal="vanishing" from="Lifecycle" to="Shield" method="disappear"]

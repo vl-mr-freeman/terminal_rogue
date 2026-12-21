@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://ltvf8d8y81xv" path="res://scripts/actor/actor_health.gd" id="6_egpl5"]
 [ext_resource type="Script" uid="uid://9qcf07jhqq9up" path="res://scripts/actor/interact_detector.gd" id="6_interact"]
 [ext_resource type="Material" uid="uid://b76v3ap3l0t44" path="res://assets/materials/rain_glitch_shield.tres" id="6_r5x7r"]
-[ext_resource type="Texture2D" uid="uid://d1twxtsbaraly" path="res://assets/sprites/shadow/shadow_green.png" id="7_8heeg"]
+[ext_resource type="Script" path="res://scripts/utils/actor_floor_glitch.gd" id="glfloor_scr"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="7_itu6y"]
 [ext_resource type="Texture2D" uid="uid://bldu180ejturg" path="res://assets/sprites/shield/shield_green.png" id="7_vtuy4"]
 [ext_resource type="Script" uid="uid://dg0ual8lc7p1i" path="res://scripts/actor/abilities/actor_ability.gd" id="10_da3jf"]
@@ -31,6 +31,8 @@
 [ext_resource type="AudioStream" uid="uid://4ye531u2qp81" path="res://assets/audio/player/player_hit_health.sfxr" id="sfx_hurt_health"]
 [ext_resource type="AudioStream" uid="uid://dw18p2sq8ioku" path="res://assets/audio/player/player_hit_shield.sfxr" id="sfx_hurt_shield"]
 [ext_resource type="AudioStream" uid="uid://7fxl5dy3mrxy" path="res://assets/audio/player/player_shield_break.sfxr" id="sfx_shield_break"]
+[ext_resource type="Script" uid="uid://w82dy3wsitxtr" path="res://scripts/actor/abilities/debuffs/debuff_slot.gd" id="30_dslot"]
+[ext_resource type="PackedScene" uid="uid://ltx8xzw7umh14" path="res://scenes/actor/abilities/debuffs/debuff_data_leak.tscn" id="31_dleak"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4mfkd"]
 radius = 7.0
@@ -499,11 +501,8 @@ script = ExtResource("27_sview")
 break_sound = ExtResource("sfx_shield_break")
 hide_on_disappear = true
 
-[node name="Shadow" type="Sprite2D" parent="." unique_id=22313268]
-z_as_relative = false
-position = Vector2(0, -25)
-texture = ExtResource("7_8heeg")
-offset = Vector2(0, 20)
+[node name="FloorGlitch" type="Node" parent="."]
+script = ExtResource("glfloor_scr")
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=834347694]
 current = true
@@ -573,6 +572,11 @@ script = ExtResource("21_passive")
 script = ExtResource("22_psb")
 icon = ExtResource("23_psb")
 ui_icon = ExtResource("23_psbui")
+
+[node name="DebuffSlot" type="Node" parent="."]
+script = ExtResource("30_dslot")
+
+[node name="DataLeak" parent="DebuffSlot" instance=ExtResource("31_dleak")]
 
 [node name="PlayerInput" type="Node" parent="." unique_id=1950683342]
 script = ExtResource("24_input")
