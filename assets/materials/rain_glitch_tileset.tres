@@ -1,8 +1,9 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://34p15uib3gbx"]
 
 [ext_resource type="Shader" uid="uid://pehbr6abldqg" path="res://assets/shaders/rain_glitch.gdshader" id="1_ji8ve"]
+[ext_resource type="Texture2D" uid="uid://wvkcoj2lojte" path="res://assets/sprites/tileset/tileset_face_map.png" id="2_facemap"]
 
-[sub_resource type="Image" id="Image_ji8ve"]
+[sub_resource type="Image" id="Image_d5o1p"]
 data = {
 "data": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
 "format": "Red8",
@@ -12,7 +13,7 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_d5o1p"]
-image = SubResource("Image_ji8ve")
+image = SubResource("Image_d5o1p")
 
 [resource]
 shader = ExtResource("1_ji8ve")
@@ -46,17 +47,26 @@ shader_parameter/grid_origin = Vector2(23, 12)
 shader_parameter/cell_u = Vector2(23, 12)
 shader_parameter/cell_v = Vector2(-23, 12)
 shader_parameter/ground_shift = Vector2(0, 0)
+shader_parameter/actor_glitch_enabled = true
+shader_parameter/actor_glitch_amount = 0.250000011875
+shader_parameter/actor_trail_time = 0.7500000339950601
+shader_parameter/actor_trail_curve = 1.0
+shader_parameter/mask_time = 0.0
+shader_parameter/face_map = ExtResource("2_facemap")
+shader_parameter/use_face_map = false
+shader_parameter/atlas_stride_x = 48.0
 shader_parameter/glitch_fps = 15.000000665
 shader_parameter/glitch_block = 1.0
 shader_parameter/tear_height = 3.0
 shader_parameter/tear_max = 6.0
-shader_parameter/tear_amount = 0.7
-shader_parameter/glitch_noise = 0.250000011875
+shader_parameter/tear_amount = 0.70000003325
+shader_parameter/glitch_noise = 0.50000002375
 shader_parameter/glitch_enabled = false
 shader_parameter/glitch_edge = 0.6500000292450601
 shader_parameter/glitch_curve = 1.0
 shader_parameter/edge_intensity = 0.9
 shader_parameter/glitch_lower_neighbors = false
+shader_parameter/glitch_lower_height = 12.0
 shader_parameter/reveal_enabled = false
 shader_parameter/reveal_center = Vector2(0, 0)
 shader_parameter/reveal_radius = 0.0

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://q8kdlvcpfxun" path="res://scripts/weapon/heal.gd" id="1_mcyp3"]
 [ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="2_gosym"]
 [ext_resource type="Texture2D" uid="uid://dh8pdj5h0wiu" path="res://assets/sprites/weapon/heal.png" id="2_mcyp3"]
-[ext_resource type="Texture2D" uid="uid://dxh304ikacbta" path="res://assets/sprites/shadow/shadow_white.png" id="4_42hot"]
+[ext_resource type="Script" path="res://scripts/utils/actor_floor_glitch.gd" id="glfloor_scr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
 resource_local_to_scene = true
@@ -70,12 +70,8 @@ collision_mask = 4
 position = Vector2(0, 0.5)
 shape = SubResource("CircleShape2D_gosym")
 
-[node name="Shadow" type="Sprite2D" parent="."]
-z_as_relative = false
-y_sort_enabled = true
-position = Vector2(0, -4)
-texture = ExtResource("4_42hot")
-offset = Vector2(0, 8)
+[node name="FloorGlitch" type="Node" parent="."]
+script = ExtResource("glfloor_scr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries/ = SubResource("AnimationLibrary_i4cfg")

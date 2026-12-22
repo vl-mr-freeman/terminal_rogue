@@ -25,10 +25,12 @@ score deltas locally (one entry per event, so the server sees HOW the
 points were earned) and sends the whole batch ONCE per cleared room
 together with the actor state that must survive a re-entry:
     POST /run/commit   {player_id, deltas: [{source, amount}],
-                        state: {health, weapons, passive}}
+                        state: {health, weapons, passive, room}}
         -> validates the batch, adds the delta sum to the run's
         current score (players.current_score follows, best_score is
         derived), stores the committed state for later restore.
+        `room` is the number of the NEXT room the client will generate,
+        so a restored run continues with matching enemy difficulty.
     POST /run/discard  {player_id} -> run died (or was reset): the run
         state is deleted and current_score is zeroed. The all-time
         best_score is kept.
@@ -122,10 +124,16 @@ def _db():
             health     REAL NOT NULL DEFAULT 0,
             weapons    TEXT NOT NULL DEFAULT '[]',
             passive    TEXT NOT NULL DEFAULT '',
+            room       INTEGER NOT NULL DEFAULT 1,
             updated_at INTEGER NOT NULL
         )
         """
     )
+    # Migration for databases created before the room column existed.
+    try:
+        conn.execute("ALTER TABLE run_state ADD COLUMN room INTEGER NOT NULL DEFAULT 1")
+    except sqlite3.OperationalError:
+        pass
     try:
         yield conn
         conn.commit()
@@ -143,6 +151,7 @@ class RunStateIn(BaseModel):
     weapons: list[str] = Field(default_factory=list, max_length=MAX_WEAPONS)
     passive: str = Field(default="", max_length=MAX_PATH_LEN)
     passives: list[str] = Field(default_factory=list, max_length=MAX_PASSIVES)
+    room: int = Field(default=1, ge=1, le=100_000)
 
 
 class RunCommitIn(BaseModel):
@@ -258,16 +267,18 @@ async def run_commit(request: Request) -> dict:
                 run_score = MAX_SCORE
             conn.execute(
                 """
-                INSERT INTO run_state (player_id, score, health, weapons, passive, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?)
+                INSERT INTO run_state (player_id, score, health, weapons, passive, room, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(player_id) DO UPDATE SET
                     score = excluded.score,
                     health = excluded.health,
                     weapons = excluded.weapons,
                     passive = excluded.passive,
+                    room = excluded.room,
                     updated_at = excluded.updated_at
                 """,
-                (payload.player_id, run_score, health, weapons_json, passives_json, now),
+                (payload.player_id, run_score, health, weapons_json, passives_json,
+                 int(payload.state.room), now),
             )
             conn.execute(
                 """
@@ -323,7 +334,7 @@ async def run_state(request: Request, player_id: str = Query(min_length=6, max_l
     with _db_lock:
         with _db() as conn:
             row = conn.execute(
-                "SELECT score, health, weapons, passive FROM run_state WHERE player_id = ?",
+                "SELECT score, health, weapons, passive, room FROM run_state WHERE player_id = ?",
                 (player_id,),
             ).fetchone()
     if row is None:
@@ -344,6 +355,7 @@ async def run_state(request: Request, player_id: str = Query(min_length=6, max_l
         "weapons": json.loads(row[2]),
         "passives": passives,
         "passive": passives[0] if passives else "",
+        "room": int(row[4]),
     }
 
 

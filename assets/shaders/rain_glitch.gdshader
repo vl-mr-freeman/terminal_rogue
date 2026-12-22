@@ -46,6 +46,36 @@ uniform vec2  cell_u = vec2(24.0, 12.0);
 uniform vec2  cell_v = vec2(-24.0, 12.0);
 uniform vec2  ground_shift = vec2(0.0);
 
+// ================= ГЛИТЧ ПОЛА ПОД АКТОРАМИ (G и B каналы grid_mask) =================
+// TileMapGenerator каждый кадр, пока актёр жив, пишет в G-канал силу глитча
+// клеток под ним, а в B-канал — фазу последней покраски. Дальше всё решает
+// шейдер: пока клетку красят — она горит в полную силу, как только актёр ушёл,
+// за ним остаётся хвост, который плавно гаснет за actor_trail_time секунд.
+uniform bool  actor_glitch_enabled = true;
+uniform float actor_glitch_amount : hint_range(0.0, 1.0) = 0.5;
+// Хвост за актёром: сколько секунд клетка продолжает глитчить после последней
+// покраски, и форма затухания (1.0 = линейно, больше — резче гаснет).
+uniform float actor_trail_time  : hint_range(0.05, 16.0) = 1.6;
+uniform float actor_trail_curve : hint_range(0.25, 4.0) = 1.0;
+// Часы маски: TileMapGenerator каждый кадр подаёт сюда своё время (_mask_time),
+// чтобы возраст клеток считался без рассинхрона с TIME (пауза, time_scale).
+uniform float mask_time = 0.0;
+// Период фазы покраски. Должен совпадать с ACTOR_TRAIL_PERIOD в TileMapGenerator.
+const float TRAIL_PERIOD = 32.0;
+
+// ================= КАРТА ГРАНЕЙ (кастомные нормали) =================
+// Дубликат атласа tileset.png: цвет кодирует, куда смотрит грань пикселя:
+//   R=0   (0, 255, 0)   — грань смотрит вверх (верхний ромб)
+//   R=85  (85, 85, 255) — грань смотрит влево-вниз (левое ребро)
+//   R=170 (170, 0, 255) — грань смотрит вправо-вниз (правое ребро)
+// Прозрачный пиксель карты = использовать автогенерацию грани, как раньше.
+uniform sampler2D face_map : filter_nearest, repeat_disable;
+uniform bool use_face_map = false;
+// Шаг колонок атласа (texture_region_size.x). Не путать с tile_w — это ширина
+// ромба тайла (tile_size.x); когда в атласе есть зазор между тайлами, они
+// различаются, и mod по tile_w смещал грани колонок 1-3 (артефакты).
+uniform float atlas_stride_x = 48.0;
+
 // ================= ГЛИТЧ: ОБЩИЕ ПАРАМЕТРЫ =================
 uniform float glitch_fps   : hint_range(1.0, 60.0) = 14.0;
 uniform float glitch_block : hint_range(1.0, 4.0) = 1.0;
@@ -61,6 +91,10 @@ uniform float glitch_curve : hint_range(1.0, 4.0) = 1.5;
 // БЫЛО glitch_intensity у тайлсета. Переименовано, чтобы не конфликтовать со спрайтом.
 uniform float edge_intensity : hint_range(0.0, 1.0) = 0.9;
 uniform bool  glitch_lower_neighbors = false;
+// Порог «уступа» в пикселях для glitch_lower_neighbors: сосед считается пустотой,
+// только если его тайл ниже собственного минимум на столько (высоты из
+// edge_heights, а не номера строк атласа).
+uniform float glitch_lower_height : hint_range(0.0, 64.0) = 12.0;
 
 // ================= ПРОЯВЛЕНИЕ / ИСПАРЕНИЕ (тайлсет) =================
 uniform bool  reveal_enabled = false;
@@ -168,15 +202,69 @@ float cell_level(ivec2 c) {
 		return floor(texelFetch(grid_mask, p, 0).r * 255.0 + 0.5);
 }
 
+// Физическая высота тайла в клетке (px из edge_heights по строке атласа).
+// -1.0 = пустота: клетка вне маски или на ней нет тайла ни на одном слое.
+// Уровень в R-канале — это строка атласа + 1, поэтому пол (edge_heights[1] = 0)
+// не спутывается с пустотой: пустота только при уровне 0.
+float cell_height(ivec2 c) {
+		float lvl = cell_level(c);
+		if (lvl < 0.5) return -1.0;
+		int idx = clamp(int(lvl) - 1, 0, MAX_LEVELS - 1);
+		return edge_heights[idx];
+}
+
+float actor_cell_level(ivec2 c) {
+		ivec2 p = c - mask_origin;
+		if (p.x < 0 || p.y < 0 || p.x >= mask_size.x || p.y >= mask_size.y) return 0.0;
+		return texelFetch(grid_mask, p, 0).g;
+}
+
+// Фаза последней покраски клетки актёром (B-канал); -1.0 = клетку не красили.
+float actor_paint_phase(ivec2 c) {
+		ivec2 p = c - mask_origin;
+		if (p.x < 0 || p.y < 0 || p.x >= mask_size.x || p.y >= mask_size.y) return -1.0;
+		return texelFetch(grid_mask, p, 0).b;
+}
+
+// 1.0 — клетку красят прямо сейчас; 0.0 — хвост полностью погас.
+float actor_trail(ivec2 c) {
+		float painted = actor_paint_phase(c);
+		if (painted < 0.0) return 0.0;
+		// Скрипт пакует фазу в байт с округлением ВНИЗ на 256 ступеней
+		// (в текстуре хранится байт/255), поэтому *255/256 — обратное
+		// преобразование: свежепокрашенная клетка не окажется «в будущем».
+		float age = mod(mask_time / TRAIL_PERIOD - painted * 255.0 / 256.0 + 1.0, 1.0) * TRAIL_PERIOD;
+		float k = clamp(1.0 - age / max(actor_trail_time, 0.05), 0.0, 1.0);
+		return pow(k, actor_trail_curve);
+}
+
+// Билинейная интерполяция силы глитча актёров между центрами клеток
+// с учётом затухания хвоста в каждой из них.
+float actor_strength(vec2 cuv) {
+		vec2 base = floor(cuv);
+		vec2 t = cuv - base;
+		float a = actor_cell_level(ivec2(base)) * actor_trail(ivec2(base));
+		float b = actor_cell_level(ivec2(base) + ivec2(1, 0)) * actor_trail(ivec2(base) + ivec2(1, 0));
+		float c = actor_cell_level(ivec2(base) + ivec2(0, 1)) * actor_trail(ivec2(base) + ivec2(0, 1));
+		float d = actor_cell_level(ivec2(base) + ivec2(1, 1)) * actor_trail(ivec2(base) + ivec2(1, 1));
+		return mix(mix(a, b, t.x), mix(c, d, t.x), t.y);
+}
+
 float void_distance(vec2 cuv) {
 		ivec2 cc = ivec2(floor(cuv + 0.5));
 		vec2 cd = cuv - vec2(cc);
-		float own = cell_level(cc);
+		float own = cell_height(cc);
 		float best = 1000.0;
 		for (int j = -1; j <= 1; j++) {
 				for (int i = -1; i <= 1; i++) {
-						float l = cell_level(cc + ivec2(i, j));
-						bool is_void = l < 0.5 || (glitch_lower_neighbors && l < own - 0.5);
+						// Пустота — только клетки без тайла (края карты, ямы).
+						// Режим glitch_lower_neighbors сравнивает ФИЗИЧЕСКИЕ высоты
+						// тайлов (edge_heights): раньше сравнивались номера строк
+						// атласа, из-за чего obstacle_high глитчил посреди комнаты —
+						// пол в маске имел «меньший» уровень, чем препятствие.
+						float h = cell_height(cc + ivec2(i, j));
+						bool is_void = h < 0.0
+								|| (glitch_lower_neighbors && own >= 0.0 && h < own - glitch_lower_height);
 						if (!is_void) continue;
 						vec2 q = max(abs(cd - vec2(float(i), float(j))) - 0.5, 0.0);
 						best = min(best, length(q));
@@ -301,7 +389,7 @@ void fragment() {
 				int idx = clamp(int(floor(atlas_px.y / cell_h)), 0, MAX_LEVELS - 1);
 				float H = edge_heights[idx];
 				vec2 px = vec2(
-						mod(atlas_px.x, tile_w),
+						mod(atlas_px.x, atlas_stride_x),
 						atlas_px.y - float(idx) * cell_h - (cell_h - tile_h - H)
 				);
 
@@ -309,6 +397,13 @@ void fragment() {
 				vec2 dd = abs(px - vec2(tw2, th2)) / vec2(tw2, th2);
 				bool is_top = H <= 0.0 || dd.x + dd.y <= 1.03;
 				int face = is_top ? 0 : (px.x < tw2 ? 1 : 2);
+				if (use_face_map) {
+						vec4 fm = texelFetch(face_map, ivec2(atlas_px), 0);
+						if (fm.a > 0.01) {
+								float fr = fm.r * 255.0;
+								face = fr < 42.0 ? 0 : (fr < 128.0 ? 1 : 2);
+						}
+				}
 
 				// ---------- 3. Высота точки над землёй ----------
 				float z;
@@ -334,6 +429,11 @@ void fragment() {
 				float s = 0.0;
 				if (glitch_enabled && mask_size.x > 0 && mask_size.y > 0 && inv_det != 0.0) {
 						s = glitch_profile(void_distance(cuv));
+				}
+
+				// ---------- 4a-bis. Глитч пола под актёрами (G/B-каналы маски) ----------
+				if (actor_glitch_enabled && mask_size.x > 0 && inv_det != 0.0) {
+						s = max(s, actor_strength(cuv) * actor_glitch_amount);
 				}
 
 				// ---------- 4b. Фронт проявления / испарения ----------

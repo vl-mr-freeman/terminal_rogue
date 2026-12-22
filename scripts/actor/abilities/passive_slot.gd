@@ -5,6 +5,7 @@ signal effects_changed(effects: Array[PassiveEffect])
 signal shield_restored
 
 const CHANNEL_SPEED := &"speed"
+const CHANNEL_WEAPON_SPEED := &"weapon_speed"
 const CHANNEL_OUTGOING := &"outgoing"
 const CHANNEL_INCOMING := &"incoming"
 
@@ -19,7 +20,7 @@ var _channel_values: Dictionary = {}
 
 @onready var _equipment: ActorEquipment = $"../ActorEquipment"
 var _boosted: Array[Weapon] = []
-var _speed := 1.0
+var _weapon_speed := 1.0
 
 
 func _ready() -> void:
@@ -118,6 +119,7 @@ func _equip(effect: PassiveEffect) -> void:
 	add_child(effect)
 	effect.readiness_changed.connect(_on_readiness_changed.bind(effect))
 	effect.speed_multiplier_changed.connect(_on_multiplier_changed.bind(effect, CHANNEL_SPEED))
+	effect.weapon_speed_multiplier_changed.connect(_on_multiplier_changed.bind(effect, CHANNEL_WEAPON_SPEED))
 	effect.outgoing_multiplier_changed.connect(_on_multiplier_changed.bind(effect, CHANNEL_OUTGOING))
 	effect.incoming_multiplier_changed.connect(_on_multiplier_changed.bind(effect, CHANNEL_INCOMING))
 	effect.heal_requested.connect(_on_heal_requested)
@@ -157,8 +159,8 @@ func _sync_weapons(active: Array[Weapon]) -> void:
 			weapon.set_speed_multiplier(1.0)
 	_boosted.clear()
 	for weapon in active:
-		weapon.set_speed_multiplier(_speed)
-		if _speed != 1.0:
+		weapon.set_speed_multiplier(_weapon_speed)
+		if _weapon_speed != 1.0:
 			_boosted.append(weapon)
 
 
@@ -179,7 +181,8 @@ func _apply_channel(channel: StringName) -> void:
 	match channel:
 		CHANNEL_SPEED:
 			_actor_movement.speed_multiplier = product
-			_speed = product
+		CHANNEL_WEAPON_SPEED:
+			_weapon_speed = product
 			_sync_weapons(_equipment.current_weapons)
 		CHANNEL_OUTGOING:
 			_actor_health.set_outgoing_multiplier(product)

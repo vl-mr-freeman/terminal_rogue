@@ -5,7 +5,8 @@ class_name InGameMenu extends MenuScreen
 @onready var _skill_icon: TextureRect = $"CanvasLayer/Container (Buttons)/TextureRect (Skill)"
 @onready var _skill_bar: TextureProgressBar = $"CanvasLayer/Container (Buttons)/TextureProgressBar (Skill)"
 @onready var _shoot_bar: TextureProgressBar = $"CanvasLayer/Container (Buttons)/TextureProgressBar (Shoot)"
-@onready var _passive_box: HBoxContainer = $"CanvasLayer/VBoxContainer (Statistics)/Box (Passives)"
+@onready var _passive_box: HBoxContainer = $"CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Abilities)/Box (Passives)"
+@onready var _debuff_box: HBoxContainer = $"CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Abilities)/Box (Debuffs)"
 @onready var _score_label: Label = $"CanvasLayer/Container (Score)/Label (Score)"
 @onready var _added_label: Label = $"CanvasLayer/Container (Score)/Label (Added Score)"
 @onready var _multiplier_label: Label = $"CanvasLayer/Container (Score)/Label (Multiplier)"
@@ -36,12 +37,14 @@ func _ready() -> void:
 		PlayerEvents.ability_changed.connect(_on_ability_changed)
 		PlayerEvents.ability_charge_changed.connect(_on_ability_charge_changed)
 		PlayerEvents.passives_changed.connect(_on_passives_changed)
+		PlayerEvents.debuffs_changed.connect(_on_debuffs_changed)
 		PlayerEvents.died.connect(_on_player_died)
 		PlayerScore.score_changed.connect(_on_score_changed)
 		PlayerScore.score_awarded.connect(_on_score_awarded)
 		PlayerScore.added_updated.connect(_on_added_updated)
 		PlayerScore.added_merged.connect(_on_added_merged)
 		_on_passives_changed(PlayerEvents.passive_effects())
+		_on_debuffs_changed(PlayerEvents.debuff_effects())
 		_displayed = PlayerScore.current
 		_score_label.text = _format_score(_displayed)
 		_added_label.visible = false
@@ -228,6 +231,26 @@ func _dimmed_icon(icon: Texture2D) -> Texture2D:
 								image.set_pixel(x, y, pixel)
 				_dimmed_icons[icon] = ImageTexture.create_from_image(image)
 		return _dimmed_icons[icon]
+
+func _on_debuffs_changed(active: Array[DebuffEffect]) -> void:
+		for child in _debuff_box.get_children():
+				_debuff_box.remove_child(child)
+				child.queue_free()
+		var shown := false
+		for debuff in active:
+				if debuff == null or not is_instance_valid(debuff):
+						continue
+				var icon := TextureRect.new()
+				icon.custom_minimum_size = Vector2(16, 16)
+				icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				icon.texture = debuff.display_icon()
+				icon.modulate = Color.WHITE
+				_debuff_box.add_child(icon)
+				register_glitch_item(icon)
+				shown = true
+		_debuff_box.visible = shown
+
 
 func _on_player_died() -> void:
 		MenuEvents.emit_menu_requested(MenuEvents.Type.GAMEOVER, false)

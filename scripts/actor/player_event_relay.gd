@@ -4,6 +4,7 @@ class_name PlayerEventRelay extends Node
 @onready var _equipment: ActorEquipment = $"../ActorEquipment"
 @onready var _ability: ActorAbility = $"../ActorAbility"
 @onready var _slot: PassiveSlot = $"../PassiveSlot"
+@onready var _debuff_slot: DebuffSlot = get_node_or_null("../DebuffSlot")
 
 var _restoring := false
 var _bound_weapon: Weapon
@@ -11,6 +12,8 @@ var _bound_weapon: Weapon
 
 func _ready() -> void:
 	_slot.effects_changed.connect(_on_effects_changed)
+	if _debuff_slot:
+		_debuff_slot.debuffs_changed.connect(_on_debuffs_changed)
 	_health.health_changed.connect(_on_health_changed)
 	_health.protection_changed.connect(_on_protection_changed)
 	_health.died.connect(_on_player_died)
@@ -20,6 +23,10 @@ func _ready() -> void:
 	GameEvents.room_generated.connect(_on_room_generated)
 	PlayerEvents.run_restored.connect(_on_run_restored)
 	_on_effects_changed(_slot.effects())
+	if _debuff_slot:
+		_on_debuffs_changed(_debuff_slot.active_debuffs())
+	else:
+		PlayerEvents.emit_debuffs_changed([])
 	PlayerEvents.emit_health_changed(_health.health, _health.health_max)
 	PlayerEvents.emit_protection_changed(_health.protection, _health.protection_max)
 	PlayerEvents.ability_changed.emit(_ability.reward_id, _ability.icon)
@@ -36,6 +43,7 @@ func _on_protection_changed(current: float, max_value: float) -> void:
 
 
 func _on_player_died(_source: ActorHealth, _allow_chain: bool) -> void:
+	PlayerEvents.emit_debuffs_changed([])
 	PlayerEvents.emit_died()
 
 
@@ -77,6 +85,14 @@ func _on_weapons_changed(active_weapons: Array[Weapon]) -> void:
 func _on_effects_changed(effects: Array[PassiveEffect]) -> void:
 	PlayerEvents.emit_passives_changed(effects)
 	_report_inventory()
+
+
+func _on_debuffs_changed(active: Array[DebuffEffect]) -> void:
+	PlayerEvents.emit_debuffs_changed(active if not _health.is_dead() else [])
+
+
+func _exit_tree() -> void:
+	PlayerEvents.emit_debuffs_changed([])
 
 
 func _report_inventory() -> void:

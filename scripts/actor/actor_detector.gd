@@ -14,9 +14,14 @@ enum Mode { INTERACTION, OWNER_SIDE, ALLY }
 var targets: Array[Node2D]:
 	get:
 		var result: Array[Node2D] = []
+		var retained: Array[Node2D] = []
 		for target in _targets:
+			if not is_instance_valid(target):
+				continue
+			retained.append(target)
 			if _is_target_acceptable(target):
 				result.append(target)
+		_targets = retained
 		return result
 
 var nearest_target: Node2D:

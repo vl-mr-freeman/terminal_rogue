@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdvjh8owbmfq6"
-path="res://.godot/imported/gameover_background.png-069e199163e19cc6c363cd82cd66e5da.ctex"
+uid="uid://bond60875atqw"
+path="res://.godot/imported/dice.png-d200442a4537a1217f3a94f96b2b4408.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/background/gameover_background.png"
-dest_files=["res://.godot/imported/gameover_background.png-069e199163e19cc6c363cd82cd66e5da.ctex"]
+source_file="res://assets/sprites/ui/texture/dice.png"
+dest_files=["res://.godot/imported/dice.png-d200442a4537a1217f3a94f96b2b4408.ctex"]
 
 [params]
 

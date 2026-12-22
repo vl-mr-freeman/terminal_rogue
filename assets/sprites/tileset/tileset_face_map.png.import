@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qgvky2y10xa6"
-path="res://.godot/imported/terminal_background.png-51cdc146921b4fec4176cadb0d2eee2b.ctex"
+uid="uid://wvkcoj2lojte"
+path="res://.godot/imported/tileset_face_map.png-99c34de95a44e7743fcc4bb29c977de6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/background/terminal_background.png"
-dest_files=["res://.godot/imported/terminal_background.png-51cdc146921b4fec4176cadb0d2eee2b.ctex"]
+source_file="res://assets/sprites/tileset/tileset_face_map.png"
+dest_files=["res://.godot/imported/tileset_face_map.png-99c34de95a44e7743fcc4bb29c977de6.ctex"]
 
 [params]
 

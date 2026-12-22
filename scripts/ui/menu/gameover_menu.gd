@@ -28,6 +28,7 @@ func _ready() -> void:
 	bar.add_theme_stylebox_override("grabber_pressed", grabber_style)
 	LeaderboardClient.leaderboard_loaded.connect(_on_leaderboard_loaded)
 	LeaderboardClient.request_failed.connect(_on_request_failed)
+	RunSync.run_committed.connect(_on_run_committed)
 
 
 func _input(event: InputEvent) -> void:
@@ -55,6 +56,10 @@ func _on_show_started() -> void:
 	_clear_rows()
 	_countdown = AUTO_RESTART_DELAY
 	_ads_progress_bar.value = _countdown
+	# Мгновенный ряд с локальным результатом (текущий до смерти / лучший):
+	# если сервер отвечает, ряды будут перестроены по данным с сервера.
+	_add_row(0, LeaderboardClient.player_name, PlayerScore.current, RunSync.last_best, true, "-")
+	_scroll_to_your_row()
 	LeaderboardClient.fetch_leaderboard()
 
 func _on_hide_started() -> void:
@@ -90,9 +95,18 @@ func _on_leaderboard_loaded(entries: Array, you: Dictionary) -> void:
 		_add_row(0, "NO DATA", 0, 0, false, "-")
 	_scroll_to_your_row()
 
+func _on_run_committed(_current: int, _best: int) -> void:
+	if not is_visible_in_tree():
+		return
+	# Финальный коммит при смерти долетел до сервера - обновляем таблицу.
+	LeaderboardClient.fetch_leaderboard()
+
+
 func _on_request_failed(_reason: String) -> void:
 	_clear_rows()
-	_add_row(0, "OFFLINE", 0, 0, false, "-")
+	# Сервер недоступен: показываем локальные значения (текущий до смерти
+	# и лучший известный) вместо 0/0.
+	_add_row(0, LeaderboardClient.player_name, PlayerScore.current, RunSync.last_best, true, "-")
 	_scroll_to_your_row()
 
 func _add_row(rank: int, nickname: String, score_current: int, score_best: int,
