@@ -16,6 +16,10 @@ signal gameplay_locked()
 
 signal gameplay_unlocked()
 
+## Игрок выбрал режим (PvE/PvP/тренировка). Единственная точка, с которой
+## начинается игровой процесс: разблокировка геймплея и спавн врагов.
+signal game_mode_selected(mode: StringName)
+
 signal quit_requested()
 
 signal restart_requested()
@@ -47,6 +51,9 @@ func emit_gameplay_locked() -> void:
 
 func emit_gameplay_unlocked() -> void:
         gameplay_unlocked.emit()
+
+func emit_game_mode_selected(mode: StringName) -> void:
+        game_mode_selected.emit(mode)
 
 func emit_quit_requested() -> void:
         quit_requested.emit()

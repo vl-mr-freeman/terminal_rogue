@@ -1,61 +1,76 @@
 [gd_scene format=3 uid="uid://b88647782gl34"]
 
-[ext_resource type="Script" uid="uid://bjhj8pxub21xi" path="res://scripts/ui/other/player_row.gd" id="1_row"]
-[ext_resource type="Texture2D" uid="uid://b40m00ov7htk1" path="res://assets/sprites/ui/frame/player_frame.png" id="4_frame"]
-[ext_resource type="Texture2D" uid="uid://icwwtl0u5sfj" path="res://assets/sprites/ui/frame/current_player_frame.png" id="5_current"]
-[ext_resource type="Script" uid="uid://bcwelabgt8qs4" path="res://scripts/ui/other/player_nickname.gd" id="2_name"]
-[ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="3_font"]
+[ext_resource type="Texture2D" uid="uid://uk1uc5rt275c" path="res://assets/sprites/ui/frame/frame_normal.tres" id="2_k3ggg"]
+[ext_resource type="Texture2D" uid="uid://cbpu4tun5jqly" path="res://assets/sprites/ui/frame/frame_hover.tres" id="3_k3ggg"]
+[ext_resource type="Texture2D" uid="uid://bxknuingyxru8" path="res://assets/sprites/ui/texture/button/icon_user.tres" id="4_k3ggg"]
 
-[node name="PlayerRow" type="NinePatchRect"]
-custom_minimum_size = Vector2(0, 22)
+[node name="NinePatchRect (PlayerRow)" type="NinePatchRect" unique_id=331538925]
+use_parent_material = true
+custom_minimum_size = Vector2(0, 24)
 size_flags_horizontal = 3
+texture = ExtResource("2_k3ggg")
 patch_margin_left = 4
 patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
-script = ExtResource("1_row")
-frame_default = ExtResource("4_frame")
-frame_current = ExtResource("5_current")
 
-[node name="Layout" type="HBoxContainer" parent="."]
+[node name="Frame (Current)" type="NinePatchRect" parent="." unique_id=331538926]
+use_parent_material = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 6.0
-offset_right = -6.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 4
+texture = ExtResource("3_k3ggg")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
 
-[node name="Rank" type="Label" parent="Layout"]
-custom_minimum_size = Vector2(34, 0)
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1070905346]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1067422759]
+use_parent_material = true
 layout_mode = 2
-size_flags_horizontal = 0
-theme_override_colors/font_color = Color(0.537255, 0.8, 0.537255, 1)
-theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 16
-text = "0:"
+
+[node name="TextureRect (User)" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1782595264]
+use_parent_material = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("4_k3ggg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label (Rank)" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1680937032]
+use_parent_material = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "100:"
 vertical_alignment = 1
 
-[node name="Name" type="Label" parent="Layout"]
+[node name="Label (Name)" type="Label" parent="MarginContainer/HBoxContainer" unique_id=181480555]
+use_parent_material = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.537255, 0.8, 0.537255, 1)
-theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 16
 text = "Player0000"
 vertical_alignment = 1
 clip_text = true
 text_overrun_behavior = 3
-script = ExtResource("2_name")
 
-[node name="Score" type="Label" parent="Layout"]
+[node name="Label (Score)" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1252424132]
+use_parent_material = true
+custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.537255, 0.8, 0.537255, 1)
-theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 16
-text = "0/0"
+size_flags_horizontal = 8
+text = "10/10"
 horizontal_alignment = 2
 vertical_alignment = 1

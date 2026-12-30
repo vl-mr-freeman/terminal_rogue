@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://dw4l6kbmj2fhq"
+path="res://.godot/imported/as_explosion.sfxr-687776dce42738ebfddeb00aa1af875d.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/as_explosion.sfxr"
+dest_files=["res://.godot/imported/as_explosion.sfxr-687776dce42738ebfddeb00aa1af875d.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

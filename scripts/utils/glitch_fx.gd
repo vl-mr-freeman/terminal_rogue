@@ -1,8 +1,6 @@
 class_name GlitchFx extends Node
 
 signal finished
-const GLITCH_SHADER_FILENAME := "rain_glitch.gdshader"
-const GLITCH_SHADER_PATH := "res://assets/shaders/rain_glitch.gdshader"
 
 var _duration := 1.0
 var _elapsed := 0.0
@@ -105,8 +103,7 @@ func _collect(roots: Array, target: float, skip: Array) -> void:
 			continue
 		visited[id] = true
 		var mat := item.material as ShaderMaterial
-		if mat != null and is_glitch_shader(mat) and has_uniform(mat.shader, &"materialize"):
-			ensure_shader_support(mat)
+		if is_glitch_shader(mat):
 			mat.set_shader_parameter(&"materialize", initial)
 			_entries.append({mat = mat, from = initial, to = target})
 		else:
@@ -121,23 +118,17 @@ func _is_under(node: Node, skip: Array) -> bool:
 	return false
 
 
+## Материал считается глитч-материалом по наличию uniform "materialize",
+## а не по имени файла шейдера — путь к шейдеру нигде не прописывается,
+## поэтому шейдер можно переименовывать или заменять без правок кода.
 static func is_glitch_shader(mat: ShaderMaterial) -> bool:
-	var shader := mat.shader
-	return shader != null and shader.resource_path.get_file() == GLITCH_SHADER_FILENAME
+	return mat != null and mat.shader != null and has_uniform(mat.shader, &"materialize")
 
 
 static func has_uniform(shader: Shader, uniform: StringName) -> bool:
+	if shader == null:
+		return false
 	for u in shader.get_shader_uniform_list():
 		if u.get("name") == uniform:
 			return true
 	return false
-
-
-static func ensure_shader_support(mat: ShaderMaterial) -> void:
-	if mat == null or mat.shader == null:
-		return
-	if has_uniform(mat.shader, &"time_override"):
-		return
-	var fixed := load(GLITCH_SHADER_PATH) as Shader
-	if fixed != null and has_uniform(fixed, &"materialize") and has_uniform(fixed, &"time_override"):
-		mat.shader = fixed

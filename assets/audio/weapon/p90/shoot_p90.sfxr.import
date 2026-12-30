@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://jj7w6nl840co"
+path="res://.godot/imported/shoot_p90.sfxr-75fd0450d330226b1821c4c00c6ccb39.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/p90/shoot_p90.sfxr"
+dest_files=["res://.godot/imported/shoot_p90.sfxr-75fd0450d330226b1821c4c00c6ccb39.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

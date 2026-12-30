@@ -1,18 +1,15 @@
 [gd_scene format=3 uid="uid://cwag33x4rk4mh"]
 
 [ext_resource type="Script" uid="uid://pgm1sd3syd54" path="res://scripts/actor/actor_movement.gd" id="1_itu6y"]
-[ext_resource type="AnimationNodeStateMachine" uid="uid://bd2d2emvvqapf" path="res://assets/animations/actor/actor.tres" id="3_fruo1"]
-[ext_resource type="Material" uid="uid://6pkxcdu1d1vh" path="res://assets/materials/rain_glitch_actor.tres" id="4_r5x7r"]
+[ext_resource type="AnimationNodeStateMachine" uid="uid://bd2d2emvvqapf" path="res://resources/animations/actor/at_actor.tres" id="3_fruo1"]
+[ext_resource type="Material" uid="uid://6pkxcdu1d1vh" path="res://resources/materials/m_matrix_sprite.tres" id="4_r5x7r"]
 [ext_resource type="Script" uid="uid://cmmcqs0eropda" path="res://scripts/actor/actor_animator.gd" id="4_rwg1c"]
 [ext_resource type="Texture2D" uid="uid://vigl3dpj8e55" path="res://assets/sprites/actor/player/player.png" id="5_3d01t"]
 [ext_resource type="Script" uid="uid://b43vtels5n8e2" path="res://scripts/actor/actor_detector.gd" id="6_45651"]
 [ext_resource type="Script" uid="uid://ltvf8d8y81xv" path="res://scripts/actor/actor_health.gd" id="6_egpl5"]
-[ext_resource type="Script" uid="uid://9qcf07jhqq9up" path="res://scripts/actor/interact_detector.gd" id="6_interact"]
-[ext_resource type="Material" uid="uid://b76v3ap3l0t44" path="res://assets/materials/rain_glitch_shield.tres" id="6_r5x7r"]
-[ext_resource type="Script" path="res://scripts/utils/actor_floor_glitch.gd" id="glfloor_scr"]
+[ext_resource type="Script" uid="uid://ds2hbq6g75asl" path="res://scripts/actor/interact_detector.gd" id="6_interact"]
 [ext_resource type="Script" uid="uid://dgji7k80x8k3b" path="res://scripts/actor/actor_equipment.gd" id="7_itu6y"]
-[ext_resource type="Texture2D" uid="uid://bldu180ejturg" path="res://assets/sprites/shield/shield_green.png" id="7_vtuy4"]
-[ext_resource type="PackedScene" path="res://scenes/actor/abilities/active_makedonian.tscn" id="ability_default"]
+[ext_resource type="Texture2D" uid="uid://b0wnm8chhseg" path="res://assets/sprites/shield/shield_big_green.tres" id="9_4m0wb"]
 [ext_resource type="Script" uid="uid://dg0ual8lc7p1i" path="res://scripts/actor/abilities/actor_ability.gd" id="10_da3jf"]
 [ext_resource type="Script" uid="uid://dylxwbngibnom" path="res://scripts/actor/actor_aimer.gd" id="10_r3jy3"]
 [ext_resource type="Script" uid="uid://bwipf7a6q8esa" path="res://scripts/actor/player_event_relay.gd" id="20_relay"]
@@ -24,13 +21,15 @@
 [ext_resource type="Script" uid="uid://k0dutebdke5" path="res://scripts/actor/player_loot_applier.gd" id="26_applier"]
 [ext_resource type="Script" uid="uid://c21pp5iduaxdv" path="res://scripts/actor/shield_view.gd" id="27_sview"]
 [ext_resource type="Script" uid="uid://d1384nm1vsrwo" path="res://scripts/actor/actor_sound.gd" id="28_asnd"]
-[ext_resource type="AudioStream" uid="uid://b3tc5r0gpsron" path="res://assets/audio/sfx/ability_start.sfxr" id="sfx_ability"]
-[ext_resource type="AudioStream" uid="uid://eqc62wd8mqjp" path="res://assets/audio/player/player_heal.sfxr" id="sfx_heal"]
-[ext_resource type="AudioStream" uid="uid://4ye531u2qp81" path="res://assets/audio/player/player_hit_health.sfxr" id="sfx_hurt_health"]
-[ext_resource type="AudioStream" uid="uid://dw18p2sq8ioku" path="res://assets/audio/player/player_hit_shield.sfxr" id="sfx_hurt_shield"]
-[ext_resource type="AudioStream" uid="uid://7fxl5dy3mrxy" path="res://assets/audio/player/player_shield_break.sfxr" id="sfx_shield_break"]
-[ext_resource type="Script" uid="uid://w82dy3wsitxtr" path="res://scripts/actor/abilities/debuffs/debuff_slot.gd" id="30_dslot"]
-[ext_resource type="PackedScene" uid="uid://ltx8xzw7umh14" path="res://scenes/actor/abilities/debuffs/debuff_data_leak.tscn" id="31_dleak"]
+[ext_resource type="Script" uid="uid://dw001tcjotk1x" path="res://scripts/actor/abilities/debuffs/debuff_slot.gd" id="30_dslot"]
+[ext_resource type="PackedScene" uid="uid://d35irv3pp7qjl" path="res://scenes/actor/abilities/debuffs/debuff_data_leak.tscn" id="31_dleak"]
+[ext_resource type="PackedScene" uid="uid://d0wm6veu4ue70" path="res://scenes/actor/abilities/actives/active_makedonian.tscn" id="ability_default"]
+[ext_resource type="Script" uid="uid://xni0kypvdsph" path="res://scripts/utils/actor_floor_glitch.gd" id="glfloor_scr"]
+[ext_resource type="AudioStream" uid="uid://b3tc5r0gpsron" path="res://assets/audio/sfx/as_ability_start.sfxr" id="sfx_ability"]
+[ext_resource type="AudioStream" uid="uid://eqc62wd8mqjp" path="res://assets/audio/player/as_player_heal.sfxr" id="sfx_heal"]
+[ext_resource type="AudioStream" uid="uid://4ye531u2qp81" path="res://assets/audio/player/as_player_hit_health.sfxr" id="sfx_hurt_health"]
+[ext_resource type="AudioStream" uid="uid://dw18p2sq8ioku" path="res://assets/audio/player/as_player_hit_shield.sfxr" id="sfx_hurt_shield"]
+[ext_resource type="AudioStream" uid="uid://7fxl5dy3mrxy" path="res://assets/audio/player/as_player_shield_break.sfxr" id="sfx_shield_break"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4mfkd"]
 radius = 7.0
@@ -491,15 +490,15 @@ script = ExtResource("23_geff")
 [node name="Shield" type="Sprite2D" parent="." unique_id=1153470622]
 z_as_relative = false
 y_sort_enabled = true
-material = ExtResource("6_r5x7r")
+material = ExtResource("4_r5x7r")
 position = Vector2(0, -19)
-texture = ExtResource("7_vtuy4")
+texture = ExtResource("9_4m0wb")
 offset = Vector2(0, -5)
 script = ExtResource("27_sview")
 break_sound = ExtResource("sfx_shield_break")
 hide_on_disappear = true
 
-[node name="FloorGlitch" type="Node" parent="."]
+[node name="FloorGlitch" type="Node" parent="." unique_id=448486813]
 script = ExtResource("glfloor_scr")
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=834347694]
@@ -568,10 +567,10 @@ metadata/_custom_type_script = "uid://dg0ual8lc7p1i"
 [node name="PassiveSlot" type="Node" parent="." unique_id=1386286849]
 script = ExtResource("21_passive")
 
-[node name="DebuffSlot" type="Node" parent="."]
+[node name="DebuffSlot" type="Node" parent="." unique_id=1300487505]
 script = ExtResource("30_dslot")
 
-[node name="DataLeak" parent="DebuffSlot" instance=ExtResource("31_dleak")]
+[node name="DataLeak" parent="DebuffSlot" unique_id=2022677536 instance=ExtResource("31_dleak")]
 
 [node name="PlayerInput" type="Node" parent="." unique_id=1950683342]
 script = ExtResource("24_input")

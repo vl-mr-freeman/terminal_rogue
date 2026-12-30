@@ -1,55 +1,79 @@
 [gd_scene format=3 uid="uid://b854ho4dn6cdm"]
 
 [ext_resource type="Script" uid="uid://bxw81xi1txuag" path="res://scripts/ui/menu/pause_menu.gd" id="1_mnjdh"]
-[ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/rain_glitch_ui_button.tres" id="2_2rlsb"]
-[ext_resource type="Texture2D" uid="uid://cvc7de348u84a" path="res://assets/sprites/ui/buttons/home_button.png" id="2_8fwbo"]
-[ext_resource type="Texture2D" uid="uid://n7dyyh0vakud" path="res://assets/sprites/ui/buttons/settings_button.png" id="3_0bnpd"]
-[ext_resource type="Texture2D" uid="uid://bywaqa0kikyeo" path="res://assets/sprites/ui/buttons/home_button_pressed.png" id="3_2rlsb"]
-[ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/buttons/resume_button.png" id="4_0bnpd"]
-[ext_resource type="Texture2D" uid="uid://niy1k7hotk8l" path="res://assets/sprites/ui/buttons/settings_button_pressed.png" id="5_4inpj"]
-[ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/buttons/resume_button_pressed.png" id="7_8fwbo"]
+[ext_resource type="Material" uid="uid://dq8m2xmatr1x" path="res://resources/materials/m_matrix_ui.tres" id="1_uimat"]
+[ext_resource type="Texture2D" uid="uid://dnqmrsnf3e05c" path="res://assets/sprites/ui/texture/button/icon_quit.tres" id="3_hyswr"]
+[ext_resource type="Texture2D" uid="uid://cbpqj468q3ckm" path="res://assets/sprites/ui/texture/button/icon_gear.tres" id="4_hyswr"]
+[ext_resource type="Texture2D" uid="uid://c243onojmm14v" path="res://assets/sprites/ui/texture/button/icon_play.tres" id="9_wdst5"]
+[ext_resource type="Texture2D" uid="uid://l80acqio56bf" path="res://assets/sprites/abilities/green/active/active_makedonian.tres" id="10_mnst5"]
 
-[node name="Control (MenuPause)" type="Control"]
+[node name="Control (MenuPause)" type="Control" unique_id=1594481475]
 process_mode = 3
+material = ExtResource("1_uimat")
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_mnjdh")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+[node name="Button (Debug)" type="Button" parent="." unique_id=1557761801]
+use_parent_material = true
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(42, 42)
+layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -161.0
+offset_left = -196.0
+offset_top = 16.0
+offset_right = -154.0
+offset_bottom = 58.0
+grow_horizontal = 0
+tooltip_text = "DEBUG"
+icon = ExtResource("10_mnst5")
+icon_alignment = 1
+expand_icon = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1723215302]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
 offset_top = 16.0
 offset_right = -16.0
 offset_bottom = 58.0
 grow_horizontal = 0
 
-[node name="TouchScreenButton (Quit)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
-material = ExtResource("2_2rlsb")
-texture_normal = ExtResource("2_8fwbo")
-texture_pressed = ExtResource("3_2rlsb")
+[node name="Button (Quit)" type="Button" parent="HBoxContainer" unique_id=316086753]
+use_parent_material = true
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(42, 42)
+layout_mode = 2
+icon = ExtResource("3_hyswr")
+icon_alignment = 1
 
-[node name="TouchScreenButton (Settings)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
-material = ExtResource("2_2rlsb")
-position = Vector2(52, 0)
-texture_normal = ExtResource("3_0bnpd")
-texture_pressed = ExtResource("5_4inpj")
+[node name="Button (Settings)" type="Button" parent="HBoxContainer" unique_id=1557761800]
+use_parent_material = true
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(42, 42)
+layout_mode = 2
+icon = ExtResource("4_hyswr")
+icon_alignment = 1
 
-[node name="TouchScreenButton (Resume)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer"]
-material = ExtResource("2_2rlsb")
-position = Vector2(103, 0)
-texture_normal = ExtResource("4_0bnpd")
-texture_pressed = ExtResource("7_8fwbo")
+[node name="Button (Resume)" type="Button" parent="HBoxContainer" unique_id=1479057690]
+use_parent_material = true
+custom_minimum_size = Vector2(42, 42)
+custom_maximum_size = Vector2(42, 42)
+layout_mode = 2
+icon = ExtResource("9_wdst5")
+icon_alignment = 1
 
-[connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Quit)" to="." method="_on_touch_screen_button_quit_released"]
-[connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Settings)" to="." method="_on_touch_screen_button_settings_released"]
-[connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Resume)" to="." method="_on_touch_screen_button_resume_released"]
+[connection signal="pressed" from="Button (Debug)" to="." method="_on_button_debug_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button (Quit)" to="." method="_on_button_quit_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button (Settings)" to="." method="_on_button_settings_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button (Resume)" to="." method="_on_button_resume_pressed"]

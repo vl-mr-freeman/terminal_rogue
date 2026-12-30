@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dlgjfsd712rls"]
+
+[ext_resource type="Script" uid="uid://c7vlvvdb8h5l8" path="res://scripts/actor/abilities/active_conversion.gd" id="1_effect"]
+[ext_resource type="Texture2D" uid="uid://c7xjb3fsoj07k" path="res://assets/sprites/abilities/green/active/active_conversion.tres" id="3_obnx3"]
+[ext_resource type="Texture2D" uid="uid://1fos22yuhq6u" path="res://assets/sprites/effects/abilities/hack.png" id="fx_scan"]
+
+[node name="ActiveConversion" type="Node" unique_id=857690817]
+script = ExtResource("1_effect")
+scan_sheet = ExtResource("fx_scan")
+reward_id = "conversion"
+icon = ExtResource("3_obnx3")
+duration = 8.0
+cooldown = 15.0

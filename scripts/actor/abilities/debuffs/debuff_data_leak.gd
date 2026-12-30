@@ -19,12 +19,8 @@ class_name DebuffDataLeak extends DebuffEffect
 @export_range(0.1, 10.0, 0.05) var tick_interval := 1.0
 ## Порог N: доля от максимального здоровья, ниже которой утечка не опускает HP.
 @export_range(0.0, 1.0, 0.01) var health_floor_ratio := 0.25
-## Подцветка актёра, пока утечка активна.
-@export var leak_tint := Color(1.0, 0.4, 0.5)
 
 var _tick_timer: Timer
-var _sprite: Node2D
-var _sprite_modulate := Color.WHITE
 
 
 func _bind() -> void:
@@ -45,13 +41,11 @@ func _on_started() -> void:
 		_tick_timer.timeout.connect(_on_tick)
 		add_child(_tick_timer)
 	_tick_timer.start(tick_interval)
-	_apply_tint()
 
 
 func _on_expired() -> void:
 	if _tick_timer != null:
 		_tick_timer.stop()
-	_restore_tint()
 
 
 func _on_tick() -> void:
@@ -62,20 +56,6 @@ func _on_tick() -> void:
 	# armor_pierce = 1.0: утечка идёт напрямую по здоровью, минуя щит;
 	# minimum_hp = health_floor гарантирует, что смерть от утечки невозможна.
 	_health.damage(drain, null, health_floor, false, 1.0)
-
-
-func _apply_tint() -> void:
-	_sprite = _find_sprite()
-	if _sprite != null:
-		_sprite_modulate = _sprite.modulate
-		_sprite.modulate = leak_tint
-
-
-func _restore_tint() -> void:
-	if _sprite != null and is_instance_valid(_sprite):
-		_sprite.modulate = _sprite_modulate
-	_sprite = null
-
 
 func _find_sprite() -> Node2D:
 	var host := _health.get_parent()

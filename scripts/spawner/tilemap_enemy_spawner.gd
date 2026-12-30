@@ -130,7 +130,7 @@ func _distribute_enemies(total: int, waves: int) -> Array[int]:
 	var counts: Array[int] = []
 	var assigned := 0
 	for i in range(waves - 1):
-		var c: float = max(0, roundi(total * weights[i] / sum))
+		var c: int = max(0, roundi(total * weights[i] / sum))
 		counts.append(c)
 		assigned += c
 	counts.append(max(0, total - assigned))

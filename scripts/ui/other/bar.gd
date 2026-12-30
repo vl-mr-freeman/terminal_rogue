@@ -1,6 +1,6 @@
 class_name Bar extends Control
-@onready var back_bar: TextureProgressBar = %"TextureProgressBar (Back)"
-@onready var front_bar: TextureProgressBar = %"TextureProgressBar (Front)"
+@onready var back_bar: ProgressBar = %"ProgressBar (Back)"
+@onready var front_bar: ProgressBar = %"ProgressBar (Front)"
 @onready var timer: Timer = %"DelayTimer"
 
 @export var front_tween_duration: float = 0.25

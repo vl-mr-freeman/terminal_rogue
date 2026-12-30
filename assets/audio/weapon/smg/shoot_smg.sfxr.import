@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://rw24dbyxserx"
+path="res://.godot/imported/shoot_smg.sfxr-c56f5425e8bff700cdc0e68159759223.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/smg/shoot_smg.sfxr"
+dest_files=["res://.godot/imported/shoot_smg.sfxr-c56f5425e8bff700cdc0e68159759223.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

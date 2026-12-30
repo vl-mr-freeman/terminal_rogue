@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://csk54rbc5onda"]
 
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_ersj5"]
-[ext_resource type="PackedScene" path="res://scenes/weapon/bullet/autogun_bullet.tscn" id="2_wmbu3"]
-[ext_resource type="Texture2D" uid="uid://ducolv6rwbs4w" path="res://assets/sprites/weapon/autogun.png" id="3_ly1a2"]
-[ext_resource type="AudioStream" uid="uid://cjgiu1ljlecnd" path="res://assets/audio/weapon/shoot_autogun.sfxr" id="3_pxitr"]
+[ext_resource type="PackedScene" uid="uid://bktncdvodlpmp" path="res://scenes/weapon/bullet/autogun_bullet.tscn" id="2_wmbu3"]
+[ext_resource type="AudioStream" uid="uid://cjgiu1ljlecnd" path="res://assets/audio/weapon/autogun/shoot_autogun.sfxr" id="3_pxitr"]
+[ext_resource type="Texture2D" uid="uid://d1miqwcxkgttc" path="res://assets/sprites/weapon/weapon_autogun.tres" id="5_pxitr"]
 [ext_resource type="Texture2D" uid="uid://bnwuprvy4ifbr" path="res://assets/sprites/effects/muzzle_flash4.png" id="6_pxitr"]
-[ext_resource type="AudioStream" uid="uid://bs3prrlsbsv8" path="res://assets/audio/weapon/reload_autogun.sfxr" id="reload_autogun"]
+[ext_resource type="AudioStream" uid="uid://bs3prrlsbsv8" path="res://assets/audio/weapon/autogun/reload_autogun.sfxr" id="reload_autogun"]
 
 [node name="Weapon (Autogun)" type="Node2D" unique_id=44557145 groups=["Weapon"]]
 y_sort_enabled = true
@@ -21,7 +21,7 @@ reload_sound = ExtResource("reload_autogun")
 scene_path = "res://scenes/weapon/autogun.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1919379832]
-texture = ExtResource("3_ly1a2")
+texture = ExtResource("5_pxitr")
 
 [node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1700915657]
 z_index = 1
@@ -30,4 +30,5 @@ position = Vector2(18, -2)
 
 [node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="." unique_id=1633401503]
 visible = false
+position = Vector2(21, -2)
 texture = ExtResource("6_pxitr")

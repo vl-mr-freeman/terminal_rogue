@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://c31u78i2wsnoc"
+path="res://.godot/imported/shoot_rifle.sfxr-fc79475eee262974a2ca4361f1743352.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/rifle/shoot_rifle.sfxr"
+dest_files=["res://.godot/imported/shoot_rifle.sfxr-fc79475eee262974a2ca4361f1743352.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

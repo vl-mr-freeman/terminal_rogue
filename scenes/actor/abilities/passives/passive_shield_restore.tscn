@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://2al0ggbka8x2"]
 
 [ext_resource type="Script" uid="uid://brytqwqemowyl" path="res://scripts/actor/abilities/passives/passive_shield_restore.gd" id="1_i6e37"]
-[ext_resource type="Texture2D" uid="uid://ds1ott8wjk4rx" path="res://assets/sprites/abilities/passive/passive_shield_restore.png" id="2_lac2s"]
-[ext_resource type="Texture2D" uid="uid://g4i6x27pqf41" path="res://assets/sprites/ui/abilities/passive/passive_shield_restore.png" id="9_uiicon"]
+[ext_resource type="Texture2D" uid="uid://coer5mco3ejq4" path="res://assets/sprites/abilities/white/passive/passive_shield_restore.tres" id="2_lac2s"]
+[ext_resource type="Texture2D" uid="uid://dxlbcl8fttwnn" path="res://assets/sprites/abilities/green/passive/passive_shield_restore.tres" id="3_lac2s"]
 
-[node name="PassiveShieldRestore" type="Node"]
+[node name="PassiveShieldRestore" type="Node" unique_id=1019765086]
 script = ExtResource("1_i6e37")
 icon = ExtResource("2_lac2s")
-ui_icon = ExtResource("9_uiicon")
+ui_icon = ExtResource("3_lac2s")

@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://do8g2yj0iq85n"
+path="res://.godot/imported/as_enemy_shield_break.sfxr-9cc67f8c58633e0c49e018d8536c54fa.sample"
+
+[deps]
+
+source_file="res://assets/audio/enemy/as_enemy_shield_break.sfxr"
+dest_files=["res://.godot/imported/as_enemy_shield_break.sfxr-9cc67f8c58633e0c49e018d8536c54fa.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

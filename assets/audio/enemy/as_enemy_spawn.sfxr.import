@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://c73hh3nxfe5x3"
+path="res://.godot/imported/as_enemy_spawn.sfxr-c4da6e3de89f28ed62669d6e59887b18.sample"
+
+[deps]
+
+source_file="res://assets/audio/enemy/as_enemy_spawn.sfxr"
+dest_files=["res://.godot/imported/as_enemy_spawn.sfxr-c4da6e3de89f28ed62669d6e59887b18.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

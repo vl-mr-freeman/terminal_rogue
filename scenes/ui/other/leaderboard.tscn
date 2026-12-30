@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dfl34lfe7q55y"]
+
+[ext_resource type="Script" uid="uid://b5bpsydeneplm" path="res://scripts/ui/other/leaderboard.gd" id="1_lb"]
+[ext_resource type="PackedScene" uid="uid://b88647782gl34" path="res://scenes/ui/other/player_row.tscn" id="3_row"]
+[ext_resource type="Material" uid="uid://dq8m2xmatr1x" path="res://resources/materials/m_matrix_ui.tres" id="1_uimat"]
+
+[node name="Leaderboard" type="ScrollContainer" unique_id=1657805985]
+use_parent_material = true
+custom_minimum_size = Vector2(316, 172)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+script = ExtResource("1_lb")
+row_scene = ExtResource("3_row")
+
+[node name="VBoxContainer (Rows)" type="VBoxContainer" parent="." unique_id=245490728]
+use_parent_material = true
+layout_mode = 2
+size_flags_horizontal = 3

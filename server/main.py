@@ -18,34 +18,37 @@ Identity model: the phone stores ONLY its device_id (user://
 player_identity.cfg) plus game settings. The nickname lives on the
 server exclusively and is delivered to the client by GET /player on
 startup; the client pushes renames through POST /name and never
-persists the name locally.
+persists the name locally. On the very first launch the client pushes
+the default name BEFORE fetching the profile, so GET /player never 404s
+in normal flow (the record is created by POST /name).
 
-Run model: the client NEVER sends an absolute score. It accumulates
-score deltas locally (one entry per event, so the server sees HOW the
-points were earned) and sends the whole batch ONCE per cleared room
-together with the actor state that must survive a re-entry:
-    POST /run/commit   {player_id, deltas: [{source, amount}],
+Game modes: every run belongs to a mode - "pve" or "pvp" (training and
+future modes are added to GAME_MODES). Scores, the leaderboard and the
+run state are stored PER MODE:
+
+    POST /run/commit   {player_id, mode, deltas: [{source, amount}],
                         state: {health, weapons, passive, room}}
-        -> validates the batch, adds the delta sum to the run's
-        current score (players.current_score follows, best_score is
+        -> validates the batch, adds the delta sum to the run's current
+        score of THAT mode ({mode}_current follows, {mode}_best is
         derived), stores the committed state for later restore.
         `room` is the number of the NEXT room the client will generate,
         so a restored run continues with matching enemy difficulty.
-    POST /run/discard  {player_id} -> run died (or was reset): the run
-        state is deleted and current_score is zeroed. The all-time
-        best_score is kept.
-    GET  /run/state    ?player_id  -> the last committed run state
-        (404 when there is no run in progress, i.e. fresh start).
+    POST /run/discard  {player_id, mode} -> the run of that mode died
+        (or was reset): its state is deleted and {mode}_current is
+        zeroed. The all-time {mode}_best is kept.
+    GET  /run/state    ?player_id&mode -> the last committed run state
+        of that mode (404 when there is no run in progress).
     POST /name         {player_id, name}   -> update ONLY the nickname.
-    GET  /player       ?player_id          -> profile: name, current,
-        best (404 for unknown players).
-    GET  /leaderboard  ?mode=current|best&limit&player_id -> top-N plus
-        the requesting player's position; every entry carries BOTH
-        values: score (latest run) and best (all-time record).
+    GET  /player       ?player_id          -> profile: name and
+        per-mode {current, best} pairs (404 for unknown players).
+    GET  /leaderboard  ?mode=pve|pvp&limit&player_id -> top-N of THAT
+        mode ranked by its all-time best; every entry carries BOTH
+        values: score (latest run) and best (all-time record), plus the
+        requesting player's position.
 
-Protection is NOT part of the committed state: it is refilled between
-rooms anyway, so persisting it would only enable the "quit at low HP,
-come back with a full shield and replay the room" exploit.
+Databases created before the modes existed are migrated automatically:
+legacy current_score/best_score become the PvE columns, the single-run
+run_state table is moved into `runs` as a PvE row. Nothing is lost.
 
 Game client: scripts/net/leaderboard_client.gd (LeaderboardClient
 autoload, signed transport) and scripts/core/run_sync.gd (RunSync
@@ -82,6 +85,11 @@ DB_PATH = "scores.db"
 SIGN_SECRET = "tr-sgn-9f2b7c4e1a8d5f60b3e7c1d2a4f6e8b0"
 SIGN_TS_WINDOW = 300
 
+# Режимы игры: счёт, таблица лидеров и состояние забега ведутся отдельно
+# по каждому. Новые режимы (тренировка и т.д.) добавляются сюда - если
+# режим без лидерборда, клиент просто не запрашивает его таблицу.
+GAME_MODES = ("pve", "pvp")
+
 MAX_SCORE = 10_000_000
 MAX_NAME_LEN = 16
 MAX_LIMIT = 100
@@ -105,6 +113,16 @@ _request_times: dict[str, deque] = defaultdict(deque)
 @contextmanager
 def _db():
     conn = sqlite3.connect(DB_PATH)
+    _migrate(conn)
+    try:
+        yield conn
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Идемпотентные миграции схемы под режимы."""
     conn.execute(
         """
         CREATE TABLE IF NOT EXISTS players (
@@ -112,33 +130,67 @@ def _db():
             name          TEXT NOT NULL,
             current_score INTEGER NOT NULL DEFAULT 0,
             best_score    INTEGER NOT NULL DEFAULT 0,
+            pve_current   INTEGER NOT NULL DEFAULT 0,
+            pve_best      INTEGER NOT NULL DEFAULT 0,
+            pvp_current   INTEGER NOT NULL DEFAULT 0,
+            pvp_best      INTEGER NOT NULL DEFAULT 0,
             updated_at    INTEGER NOT NULL
         )
         """
     )
+    # Базы, созданные до появления режимов: добавляем колонки режимов.
+    for column in ("pve_current", "pve_best", "pvp_current", "pvp_best"):
+        try:
+            conn.execute(
+                f"ALTER TABLE players ADD COLUMN {column} INTEGER NOT NULL DEFAULT 0"
+            )
+        except sqlite3.OperationalError:
+            pass  # колонка уже есть
+    # Разовый перенос legacy-очков в PvE (все старые раны были PvE).
+    # Колонки current_score/best_score остаются как источник миграции.
     conn.execute(
         """
-        CREATE TABLE IF NOT EXISTS run_state (
-            player_id  TEXT PRIMARY KEY,
+        UPDATE players
+        SET pve_current = current_score, pve_best = best_score
+        WHERE (current_score > 0 OR best_score > 0)
+              AND pve_current = 0 AND pve_best = 0
+        """
+    )
+    # Состояние забега - по (игрок, режим) вместо одного слота.
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS runs (
+            player_id  TEXT NOT NULL,
+            mode       TEXT NOT NULL,
             score      INTEGER NOT NULL DEFAULT 0,
             health     REAL NOT NULL DEFAULT 0,
             weapons    TEXT NOT NULL DEFAULT '[]',
             passive    TEXT NOT NULL DEFAULT '',
             room       INTEGER NOT NULL DEFAULT 1,
-            updated_at INTEGER NOT NULL
+            updated_at INTEGER NOT NULL,
+            PRIMARY KEY (player_id, mode)
         )
         """
     )
-    # Migration for databases created before the room column existed.
-    try:
-        conn.execute("ALTER TABLE run_state ADD COLUMN room INTEGER NOT NULL DEFAULT 1")
-    except sqlite3.OperationalError:
-        pass
-    try:
-        yield conn
-        conn.commit()
-    finally:
-        conn.close()
+    # Перенос старой единой таблицы run_state (все старые раны были PvE).
+    # В совсем старых базах у run_state ещё нет колонки room — тогда
+    # переносим с room = 1. Пустой список "[]" — не пассив, поэтому его
+    # обрабатывает только /run/state (см. там).
+    legacy_selects = (
+        "SELECT player_id, 'pve', score, health, weapons, passive, room, updated_at FROM run_state",
+        "SELECT player_id, 'pve', score, health, weapons, passive, 1, updated_at FROM run_state",
+    )
+    for select in legacy_selects:
+        try:
+            conn.execute(
+                "INSERT OR IGNORE INTO runs"
+                " (player_id, mode, score, health, weapons, passive, room, updated_at) "
+                + select
+            )
+            conn.execute("DROP TABLE run_state")
+            break
+        except sqlite3.OperationalError:
+            continue  # старой таблицы нет / другая схема — пробуем следующий вариант
 
 
 class DeltaIn(BaseModel):
@@ -156,12 +208,14 @@ class RunStateIn(BaseModel):
 
 class RunCommitIn(BaseModel):
     player_id: str = Field(min_length=6, max_length=64)
+    mode: str = Field(default="pve", max_length=8)
     deltas: list[DeltaIn] = Field(min_length=1, max_length=MAX_DELTAS)
     state: RunStateIn
 
 
 class RunDiscardIn(BaseModel):
     player_id: str = Field(min_length=6, max_length=64)
+    mode: str = Field(default="pve", max_length=8)
 
 
 class NameIn(BaseModel):
@@ -209,6 +263,17 @@ def _validate_paths(state: RunStateIn) -> None:
             raise HTTPException(422, {"ok": False, "reason": "bad_passive_path"})
 
 
+def _mode_columns(mode: str) -> tuple[str, str]:
+    """(колонка текущего счёта, колонка рекорда) для режима.
+
+    mode приходит из фиксированного кортежа GAME_MODES, поэтому подстановка
+    в SQL безопасна.
+    """
+    if mode not in GAME_MODES:
+        raise HTTPException(400, {"ok": False, "reason": "mode_must_be_pve_or_pvp"})
+    return (f"{mode}_current", f"{mode}_best")
+
+
 def _check_rate_limit(player_id: str) -> None:
     now = time.monotonic()
     with _rate_lock:
@@ -244,6 +309,7 @@ async def run_commit(request: Request) -> dict:
     payload: RunCommitIn = _parse_json(RunCommitIn, raw_body)
     _check_rate_limit(payload.player_id)
     _validate_paths(payload.state)
+    current_col, best_col = _mode_columns(payload.mode)
 
     total = sum(delta.amount for delta in payload.deltas)
     if total > MAX_COMMIT_POINTS:
@@ -259,17 +325,17 @@ async def run_commit(request: Request) -> dict:
     with _db_lock:
         with _db() as conn:
             row = conn.execute(
-                "SELECT score FROM run_state WHERE player_id = ?",
-                (payload.player_id,),
+                "SELECT score FROM runs WHERE player_id = ? AND mode = ?",
+                (payload.player_id, payload.mode),
             ).fetchone()
             run_score = (int(row[0]) if row is not None else 0) + total
             if run_score > MAX_SCORE:
                 run_score = MAX_SCORE
             conn.execute(
                 """
-                INSERT INTO run_state (player_id, score, health, weapons, passive, room, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(player_id) DO UPDATE SET
+                INSERT INTO runs (player_id, mode, score, health, weapons, passive, room, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(player_id, mode) DO UPDATE SET
                     score = excluded.score,
                     health = excluded.health,
                     weapons = excluded.weapons,
@@ -277,36 +343,35 @@ async def run_commit(request: Request) -> dict:
                     room = excluded.room,
                     updated_at = excluded.updated_at
                 """,
-                (payload.player_id, run_score, health, weapons_json, passives_json,
-                 int(payload.state.room), now),
+                (payload.player_id, payload.mode, run_score, health, weapons_json,
+                 passives_json, int(payload.state.room), now),
             )
             conn.execute(
-                """
-                INSERT INTO players (player_id, name, current_score, best_score, updated_at)
+                f"""
+                INSERT INTO players (player_id, name, {current_col}, {best_col}, updated_at)
                 VALUES (?, 'Player', ?, ?, ?)
                 ON CONFLICT(player_id) DO UPDATE SET
-                    current_score = excluded.current_score,
-                    best_score = MAX(best_score, excluded.best_score),
+                    {current_col} = excluded.{current_col},
+                    {best_col} = MAX({best_col}, excluded.{best_col}),
                     updated_at = excluded.updated_at
                 """,
                 (payload.player_id, run_score, run_score, now),
             )
-            rank_current = _rank(conn, "current_score", run_score)
-            rank_best = _rank(conn, "best_score", run_score)
             best = int(
                 conn.execute(
-                    "SELECT best_score FROM players WHERE player_id = ?",
+                    f"SELECT {best_col} FROM players WHERE player_id = ?",
                     (payload.player_id,),
                 ).fetchone()[0]
             )
+            rank = _rank(conn, best_col, best)
 
     return {
         "ok": True,
+        "mode": payload.mode,
         "committed": total,
         "current": run_score,
         "best": best,
-        "rank_current": rank_current,
-        "rank_best": rank_best,
+        "rank": rank,
     }
 
 
@@ -316,26 +381,34 @@ async def run_discard(request: Request) -> dict:
     _verify_signature(request, raw_body)
     payload: RunDiscardIn = _parse_json(RunDiscardIn, raw_body)
     _check_rate_limit(payload.player_id)
+    current_col, _ = _mode_columns(payload.mode)
     with _db_lock:
         with _db() as conn:
             conn.execute(
-                "DELETE FROM run_state WHERE player_id = ?", (payload.player_id,)
+                "DELETE FROM runs WHERE player_id = ? AND mode = ?",
+                (payload.player_id, payload.mode),
             )
             conn.execute(
-                "UPDATE players SET current_score = 0, updated_at = ? WHERE player_id = ?",
+                f"UPDATE players SET {current_col} = 0, updated_at = ? WHERE player_id = ?",
                 (int(time.time()), payload.player_id),
             )
-    return {"ok": True, "current": 0}
+    return {"ok": True, "mode": payload.mode, "current": 0}
 
 
 @app.get("/run/state")
-async def run_state(request: Request, player_id: str = Query(min_length=6, max_length=64)) -> dict:
+async def run_state(
+    request: Request,
+    player_id: str = Query(min_length=6, max_length=64),
+    mode: str = Query(default="pve", max_length=8),
+) -> dict:
     _verify_signature(request, b"")
+    _mode_columns(mode)
     with _db_lock:
         with _db() as conn:
             row = conn.execute(
-                "SELECT score, health, weapons, passive, room FROM run_state WHERE player_id = ?",
-                (player_id,),
+                "SELECT score, health, weapons, passive, room FROM runs"
+                " WHERE player_id = ? AND mode = ?",
+                (player_id, mode),
             ).fetchone()
     if row is None:
         raise HTTPException(404, {"ok": False, "reason": "no_run"})
@@ -345,11 +418,14 @@ async def run_state(request: Request, player_id: str = Query(min_length=6, max_l
             passives = []
     except Exception:
         passives = []
-    if not passives and row[3]:
-        passives = [str(row[3])]
+    # Наследие схемы с одним passive (строкой): пустой список "[]" — не пассив.
+    legacy_passive = str(row[3])
+    if not passives and legacy_passive and legacy_passive != "[]":
+        passives = [legacy_passive]
     return {
         "ok": True,
         "player_id": player_id,
+        "mode": mode,
         "score": int(row[0]),
         "health": float(row[1]),
         "weapons": json.loads(row[2]),
@@ -378,8 +454,8 @@ async def post_name(request: Request) -> dict:
             ).fetchone()
             if row is None:
                 conn.execute(
-                    "INSERT INTO players (player_id, name, current_score, best_score, updated_at)"
-                    " VALUES (?, ?, 0, 0, ?)",
+                    "INSERT INTO players (player_id, name, updated_at)"
+                    " VALUES (?, ?, ?)",
                     (payload.player_id, name, int(time.time())),
                 )
             else:
@@ -396,7 +472,8 @@ async def get_player(request: Request, player_id: str = Query(min_length=6, max_
     with _db_lock:
         with _db() as conn:
             row = conn.execute(
-                "SELECT name, current_score, best_score FROM players WHERE player_id = ?",
+                "SELECT name, pve_current, pve_best, pvp_current, pvp_best"
+                " FROM players WHERE player_id = ?",
                 (player_id,),
             ).fetchone()
     if row is None:
@@ -405,28 +482,28 @@ async def get_player(request: Request, player_id: str = Query(min_length=6, max_
         "ok": True,
         "player_id": player_id,
         "name": row[0],
-        "current": int(row[1]),
-        "best": int(row[2]),
+        "modes": {
+            "pve": {"current": int(row[1]), "best": int(row[2])},
+            "pvp": {"current": int(row[3]), "best": int(row[4])},
+        },
     }
 
 
 @app.get("/leaderboard")
 async def leaderboard(
     request: Request,
-    mode: str = Query(default="current"),
+    mode: str = Query(default="pve", max_length=8),
     limit: int = Query(default=25, ge=1, le=MAX_LIMIT),
     player_id: str | None = Query(default=None),
 ) -> dict:
     _verify_signature(request, b"")
-    column = {"current": "current_score", "best": "best_score"}.get(mode)
-    if column is None:
-        raise HTTPException(status_code=400, detail="mode must be 'current' or 'best'")
+    current_col, best_col = _mode_columns(mode)
 
     with _db_lock:
         with _db() as conn:
             rows = conn.execute(
-                f"SELECT player_id, name, current_score, best_score FROM players"
-                f" ORDER BY {column} DESC, updated_at ASC LIMIT ?",
+                f"SELECT player_id, name, {current_col}, {best_col} FROM players"
+                f" ORDER BY {best_col} DESC, updated_at ASC LIMIT ?",
                 (limit,),
             ).fetchall()
             entries = [
@@ -443,17 +520,16 @@ async def leaderboard(
             you = None
             if player_id:
                 row = conn.execute(
-                    "SELECT name, current_score, best_score FROM players WHERE player_id = ?",
+                    f"SELECT name, {current_col}, {best_col} FROM players"
+                    f" WHERE player_id = ?",
                     (player_id,),
                 ).fetchone()
                 if row:
-                    current_score, best_score = int(row[1]), int(row[2])
-                    ranked_value = best_score if column == "best_score" else current_score
                     you = {
-                        "rank": _rank(conn, column, ranked_value),
+                        "rank": _rank(conn, best_col, int(row[2])),
                         "name": row[0],
-                        "score": current_score,
-                        "best": best_score,
+                        "score": int(row[1]),
+                        "best": int(row[2]),
                     }
 
     return {"mode": mode, "entries": entries, "you": you}

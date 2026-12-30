@@ -5,15 +5,8 @@ signal selection_changed(entry: TerminalLootEntry)
 const WEAPON_SLOTS := 2
 const MIN_PASSIVE_SLOTS := 2
 const ACTIVE_SLOTS := 1
-const ROW_PADDING := 12.0
 
-@export_group("Row")
-@export var slot_size: Vector2 = Vector2(42, 42)
-@export_range(0, 32, 1) var slot_gap: int = 4
-@export var slot_frame_texture: Texture2D
-@export var selected_frame_texture: Texture2D
-const ICON_INSET := 4.0
-const FRAME_OVERHANG := 2.0
+@onready var _template: TextureRect = $"Slot (Template)"
 
 var _items: Array[TerminalLootEntry] = []
 var _categories: Array[TerminalLootEntry.Category] = []
@@ -21,15 +14,12 @@ var _slots: Array[Control] = []
 var selected_index: int:
 	get: return _selected_index
 var _selected_index := -1
-var _base_width := 236.0
 var locked := false
 var _punch: FramePunch
 
 
 func _ready() -> void:
-	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_base_width = size.x
 	_punch = FramePunch.new()
 	add_child(_punch)
 
@@ -87,7 +77,7 @@ func current_category() -> TerminalLootEntry.Category:
 func punch_selection() -> void:
 	var slot := _slot_at(_selected_index)
 	if slot != null:
-		_punch.punch(slot.get_meta(&"frame") as TextureRect)
+		_punch.punch(slot.get_node("SelectedFrame") as TextureRect)
 
 
 func local_index() -> int:
@@ -117,9 +107,9 @@ func _select_index(index: int, silent: bool, notify := true) -> void:
 	var changed := index != _selected_index
 	_selected_index = index
 	for i in range(_slots.size()):
-		(_slots[i].get_meta(&"frame") as TextureRect).visible = i == index
+		(_slots[i].get_node("SelectedFrame") as TextureRect).visible = i == index
 	if not silent and changed:
-		_punch.punch(_slots[index].get_meta(&"frame") as TextureRect)
+		_punch.punch(_slots[index].get_node("SelectedFrame") as TextureRect)
 		var entry := _items[index]
 		if entry != null and entry.rarity != null:
 			Sfx.play_stream(entry.rarity.drop_sound)
@@ -129,7 +119,7 @@ func _select_index(index: int, silent: bool, notify := true) -> void:
 
 func _rebuild(items: Array[TerminalLootEntry], categories: Array[TerminalLootEntry.Category]) -> void:
 	for child in get_children():
-		if child is FramePunch:
+		if child == _punch or child == _template:
 			continue
 		remove_child(child)
 		child.queue_free()
@@ -139,83 +129,38 @@ func _rebuild(items: Array[TerminalLootEntry], categories: Array[TerminalLootEnt
 	var count := _items.size()
 	if count == 0:
 		return
-	var total_width := float(count) * slot_size.x + float(count - 1) * float(slot_gap)
-	var width := _fit_width(total_width + ROW_PADDING)
-	var start_x := (width - total_width) / 2.0
-	var start_y := (size.y - slot_size.y) / 2.0
+	# Ширина ряда и вертикальное центрирование - из собственных размеров узла.
+	var slot_width := _template.custom_minimum_size.x
+	var gap := float(get_theme_constant(&"separation", &"HBoxContainer"))
+	var total_width := float(count) * slot_width + float(count - 1) * gap
+	var start_x := (size.x - total_width) / 2.0
+	var start_y := (size.y - _template.custom_minimum_size.y) / 2.0
 	for i in range(count):
 		var slot := _create_slot()
 		add_child(slot)
-		slot.position = Vector2(start_x + float(i) * (slot_size.x + float(slot_gap)), start_y)
+		slot.position = Vector2(start_x + float(i) * (slot_width + gap), start_y)
 		_slots.append(slot)
 		_set_slot_item(slot, _items[i])
 		slot.gui_input.connect(_on_slot_gui_input.bind(i))
 
 
-func _fit_width(min_width: float) -> float:
-	var width := maxf(_base_width, min_width)
-	offset_left = -(width * 0.5)
-	offset_right = width * 0.5
-	size = Vector2(width, size.y)
-	return width
-
-
 func _create_slot() -> TextureRect:
-	var slot := TextureRect.new()
-	slot.custom_minimum_size = slot_size
-	slot.size = slot_size
-	slot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	slot.stretch_mode = TextureRect.STRETCH_SCALE
-	slot.texture = slot_frame_texture
-	slot.pivot_offset = slot_size / 2.0
-	slot.mouse_filter = Control.MOUSE_FILTER_STOP
-	slot.use_parent_material = true
-	var backdrop := TextureRect.new()
-	backdrop.name = "RarityBackdrop"
-	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
-	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	backdrop.stretch_mode = TextureRect.STRETCH_SCALE
-	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	slot.add_child(backdrop)
-	var icon := TextureRect.new()
-	icon.name = "Icon"
-	icon.set_anchors_preset(Control.PRESET_FULL_RECT)
-	icon.offset_left = ICON_INSET
-	icon.offset_top = ICON_INSET
-	icon.offset_right = -ICON_INSET
-	icon.offset_bottom = -ICON_INSET
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	slot.add_child(icon)
-	var frame_size := slot_size + Vector2(FRAME_OVERHANG, FRAME_OVERHANG) * 2.0
-	var selected_frame := TextureRect.new()
-	selected_frame.name = "SelectedFrame"
-	selected_frame.texture = selected_frame_texture
-	selected_frame.position = -Vector2(FRAME_OVERHANG, FRAME_OVERHANG)
-	selected_frame.size = frame_size
-	selected_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	selected_frame.stretch_mode = TextureRect.STRETCH_SCALE
-	selected_frame.pivot_offset = frame_size / 2.0
-	selected_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	selected_frame.visible = false
-	slot.add_child(selected_frame)
-	slot.set_meta(&"icon", icon)
-	slot.set_meta(&"backdrop", backdrop)
-	slot.set_meta(&"frame", selected_frame)
+	# Слот - копия шаблона из сцены: рамка, инсет иконки и подсветка
+	# выбора настраиваются в редакторе, код не задаёт ни текстур, ни размеров.
+	var slot := _template.duplicate() as TextureRect
+	slot.visible = true
 	return slot
 
 
 func _set_slot_item(slot: Control, entry: TerminalLootEntry) -> void:
 	slot.set_meta(&"entry", entry)
-	(slot.get_meta(&"icon") as TextureRect).texture = entry.icon if entry != null else null
-	var backdrop := slot.get_meta(&"backdrop") as TextureRect
+	(slot.get_node("Icon") as TextureRect).texture = entry.icon if entry != null else null
+	var backdrop := slot.get_node("RarityBackdrop") as TextureRect
 	var tier := entry.rarity if entry != null else null
 	if tier == null or tier.backdrop == null:
 		backdrop.texture = null
 		return
 	backdrop.texture = tier.backdrop
-	backdrop.modulate = tier.color
 
 
 func _slot_at(index: int) -> Control:

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://wmbddy6dsq2j"]
+
+[ext_resource type="Script" uid="uid://eits61ss4n0g" path="res://scripts/actor/abilities/active_stun.gd" id="1_effect"]
+[ext_resource type="Texture2D" uid="uid://cbjspqnha5lg3" path="res://assets/sprites/abilities/green/active/active_stun.tres" id="3_yqys5"]
+[ext_resource type="Texture2D" uid="uid://cnhdbl63k0j5b" path="res://assets/sprites/effects/abilities/stun.png" id="fx_sparks"]
+
+[node name="ActiveStun" type="Node" unique_id=1615067158]
+script = ExtResource("1_effect")
+sparks_sheet = ExtResource("fx_sparks")
+reward_id = "stun"
+icon = ExtResource("3_yqys5")
+duration = 2
+cooldown = 12

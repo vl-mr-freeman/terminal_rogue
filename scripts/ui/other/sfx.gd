@@ -1,30 +1,16 @@
 extends Node
 
-@export var press_sound: AudioStream
-@export var release_sound: AudioStream
-
 var _player: AudioStreamPlayer
 var _music: AudioStreamPlayer
 
 
 func _ready() -> void:
-	assert(press_sound != null, "Sfx: press_sound is not assigned in the editor")
-	assert(release_sound != null, "Sfx: release_sound is not assigned in the editor")
 	_player = AudioStreamPlayer.new()
 	_player.stream = AudioStreamPolyphonic.new()
 	_player.bus = _resolve_bus(&"SFX")
 	_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_player)
 	_player.play()
-
-
-func play_press() -> void:
-	_play(press_sound, Vector2(0.95, 1.05))
-
-
-func play_release() -> void:
-	_play(release_sound, Vector2(0.85, 0.95))
-
 
 func play_stream(stream: AudioStream, pitch_range := Vector2(0.95, 1.05)) -> void:
 	_play(stream, pitch_range)

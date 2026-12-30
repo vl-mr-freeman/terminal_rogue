@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://dsvn8ak8mh8wp"]
+
+[ext_resource type="Texture2D" uid="uid://hj2k3xgyal6k" path="res://assets/sprites/ui/scrollbar/hscrollbar.png" id="1_2bhs2"]
+
+[resource]
+atlas = ExtResource("1_2bhs2")
+region = Rect2(0, 12, 32, 12)

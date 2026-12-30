@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://6j36t0ul4bby"
+path="res://.godot/imported/shoot_coilgun.sfxr-d69fcf66710aaa12c865c73c5768092e.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/coilgun/shoot_coilgun.sfxr"
+dest_files=["res://.godot/imported/shoot_coilgun.sfxr-d69fcf66710aaa12c865c73c5768092e.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0
