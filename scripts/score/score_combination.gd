@@ -1,56 +1,51 @@
-class_name ScoreCombination
-extends Node
+class_name ScoreCombo extends Resource
 
 @export_group("Multiplier")
-@export var multiplier_curve: Curve
-@export_group("Timing")
-@export_range(0.5, 30.0, 0.1) var hold_time := 3.0
-@export_range(0.01, 1.0, 0.01) var combo_step := 0.25
-@export_range(0.0, 1.0, 0.01) var lazy_step_ratio := 0.5
+@export var multiplier_curve: Curve:
+		set(value):
+				multiplier_curve = value
+				if multiplier_curve == null:
+						_apply_default_curve()
+@export_range(1.0, 10.0, 0.1) var multiplier_min := 1.0
+@export_range(1.0, 10.0, 0.1) var multiplier_max := 3.0
+@export_group("Combo")
+@export_range(0.1, 10.0, 0.1) var combo_window := 2.5
+@export_range(0.0, 1.0, 0.01) var heat_per_hit := 0.1
+@export_range(0.0, 1.0, 0.01) var heat_decay := 0.12
+@export_range(0.1, 10.0, 0.05) var merge_delay := 5.0
 
-var _progress := 0.0
-var _idle_time := 0.0
-var _started := false
+var heat := 0.0
 
-
-func _ready() -> void:
-		PlayerScore.award_received.connect(_on_award_received)
-		GameEvents.world_evaporated.connect(_on_world_evaporated)
-
-
-func _process(delta: float) -> void:
-		if not _started:
-				return
-		_idle_time += delta
-		if _idle_time >= hold_time:
-				_expire()
-
-
-func _on_award_received(_reason: int, _amount: int) -> void:
-		var quickness := lazy_step_ratio
-		if _started:
-				quickness = 1.0 - clampf(_idle_time / maxf(hold_time, 0.01), 0.0, 1.0)
-		_started = true
-		_idle_time = 0.0
-		_progress = minf(_progress + combo_step * lerpf(lazy_step_ratio, 1.0, quickness), 1.0)
-		PlayerScore.multiplier = _sample_multiplier()
-
-
-func _expire() -> void:
-		_started = false
-		_progress = 0.0
-		_idle_time = 0.0
-		PlayerScore.multiplier = 1.0
-		PlayerScore.commit_pending()
-
-
-func _on_world_evaporated() -> void:
-		_started = false
-		_progress = 0.0
-		_idle_time = 0.0
-
-
-func _sample_multiplier() -> float:
+func _init() -> void:
 		if multiplier_curve == null:
-				return 1.0 + 2.0 * _progress
-		return multiplier_curve.sample(_progress)
+				_apply_default_curve()
+
+func register_hit() -> float:
+		heat = minf(heat + heat_per_hit, 1.0)
+		return current_multiplier()
+
+func tick(delta: float) -> void:
+		heat = maxf(heat - heat_decay * delta, 0.0)
+
+func current_multiplier() -> float:
+		var t := clampf(heat, 0.0, 1.0)
+		var shaped := multiplier_curve.sample_baked(t) if multiplier_curve else t
+		return lerpf(multiplier_min, multiplier_max, clampf(shaped, 0.0, 1.0))
+
+func reset() -> void:
+		heat = 0.0
+
+func _apply_default_curve() -> void:
+		var curve := Curve.new()
+		curve.min_value = 0.0
+		curve.max_value = 1.0
+		curve.min_domain = 0.0
+		curve.max_domain = 1.0
+		var segments := 8
+		for i in range(segments + 1):
+				var t := float(i) / float(segments)
+				var y := t * t * (3.0 - 2.0 * t)
+				var index := curve.add_point(Vector2(t, y))
+				curve.set_point_left_mode(index, Curve.TANGENT_LINEAR)
+				curve.set_point_right_mode(index, Curve.TANGENT_LINEAR)
+		multiplier_curve = curve

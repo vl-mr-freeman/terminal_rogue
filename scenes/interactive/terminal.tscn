@@ -1,61 +1,52 @@
 [gd_scene format=3 uid="uid://c77yu0hm3cfag"]
 
-[ext_resource type="PackedScene" path="res://scenes/actor/abilities/actives/active_decoy.tscn" id="scene_decoy"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_decoy.png" id="icon_decoy"]
-
-[ext_resource type="PackedScene" path="res://scenes/actor/abilities/actives/active_slow_time.tscn" id="scene_slow_time"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_slow_time.png" id="icon_slow_time"]
-
-[ext_resource type="PackedScene" path="res://scenes/actor/abilities/active_makedonian.tscn" id="scene_makedonian"]
-[ext_resource type="PackedScene" path="res://scenes/actor/abilities/active_dash.tscn" id="scene_dash"]
-[ext_resource type="PackedScene" path="res://scenes/actor/abilities/active_stun.tscn" id="scene_stun"]
-[ext_resource type="PackedScene" path="res://scenes/actor/abilities/active_conversion.tscn" id="scene_conversion"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_conversion.png" id="icon_conversion"]
-[ext_resource type="PackedScene" path="res://scenes/actor/abilities/active_summon.tscn" id="scene_summon"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_summon.png" id="icon_summon"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_dash.png" id="icon_dash"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_stun.png" id="icon_stun"]
 [ext_resource type="Texture2D" uid="uid://c8qygxlgbmnuo" path="res://assets/sprites/interactive/terminal.png" id="1_m430i"]
-[ext_resource type="Material" uid="uid://34p15uib3gbx" path="res://assets/materials/rain_glitch_tileset.tres" id="1_sy66w"]
+[ext_resource type="Material" uid="uid://34p15uib3gbx" path="res://resources/materials/m_matrix_tileset.tres" id="1_sy66w"]
 [ext_resource type="Script" uid="uid://ddx3yt6d8muvv" path="res://scripts/interactive/terminal.gd" id="1_vs6ym"]
 [ext_resource type="Script" uid="uid://c0y1s1pyda7bc" path="res://scripts/interactive/terminal_loot_entry.gd" id="2_2y75x"]
-[ext_resource type="Texture2D" uid="uid://woqiyd5wojda" path="res://assets/sprites/weapon/pioner.png" id="3_1lbp2"]
+[ext_resource type="Texture2D" uid="uid://ciw861acu232l" path="res://assets/sprites/weapon/weapon_pioner.tres" id="3_pbr26"]
 [ext_resource type="PackedScene" uid="uid://d1w57o3f5434k" path="res://scenes/weapon/pioner.tscn" id="4_j2um3"]
-[ext_resource type="Resource" uid="uid://bjllk8pdwys2e" path="res://assets/rarity/purple_rarity.tres" id="5_hwh0y"]
-[ext_resource type="Texture2D" uid="uid://6rlejnkv3gtw" path="res://assets/sprites/weapon/uzi.png" id="5_j2um3"]
+[ext_resource type="Resource" uid="uid://bjllk8pdwys2e" path="res://resources/rarity/r_rarity2.tres" id="5_hwh0y"]
 [ext_resource type="PackedScene" uid="uid://coiy8uy76mu4x" path="res://scenes/weapon/uzi.tscn" id="6_h4jlt"]
-[ext_resource type="Texture2D" uid="uid://cn37j0kqx064a" path="res://assets/sprites/weapon/mp5.png" id="7_x1132"]
+[ext_resource type="Texture2D" uid="uid://ciegl7p3h13nh" path="res://assets/sprites/weapon/weapon_uzi.tres" id="6_pbr26"]
 [ext_resource type="PackedScene" uid="uid://cmddss8kmmnro" path="res://scenes/weapon/mp5.tscn" id="8_i23fb"]
-[ext_resource type="Resource" uid="uid://d16grwj54teda" path="res://assets/rarity/blue_rarity.tres" id="9_i23fb"]
-[ext_resource type="Texture2D" uid="uid://bupxrkkol1q2x" path="res://assets/sprites/weapon/p90.png" id="9_k8ass"]
+[ext_resource type="Texture2D" uid="uid://bwc6n08g41wbj" path="res://assets/sprites/weapon/weapon_mp5.tres" id="8_pbr26"]
+[ext_resource type="Resource" uid="uid://d16grwj54teda" path="res://resources/rarity/r_rarity1.tres" id="9_i23fb"]
 [ext_resource type="PackedScene" uid="uid://c8d4p641c0psv" path="res://scenes/weapon/p90.tscn" id="10_ga4cl"]
-[ext_resource type="Texture2D" uid="uid://hfp8txl4ij6x" path="res://assets/sprites/weapon/rifle.png" id="13_i23fb"]
+[ext_resource type="Texture2D" uid="uid://bqowunni6vugd" path="res://assets/sprites/weapon/weapon_p90.tres" id="10_pbr26"]
+[ext_resource type="Texture2D" uid="uid://b1qnvgfnwy02m" path="res://assets/sprites/weapon/weapon_rifle.tres" id="12_pbr26"]
 [ext_resource type="PackedScene" uid="uid://crq8j7te7os34" path="res://scenes/weapon/rifle.tscn" id="14_k8ass"]
-[ext_resource type="Texture2D" uid="uid://s5ys2tsrb3u6" path="res://assets/sprites/weapon/coilgun.png" id="15_ga4cl"]
+[ext_resource type="Texture2D" uid="uid://452yi6f0fpy2" path="res://assets/sprites/weapon/weapon_coilgun.tres" id="15_pbr26"]
 [ext_resource type="PackedScene" uid="uid://c2qd662hn2ub6" path="res://scenes/weapon/coilgun.tscn" id="16_vfmbk"]
-[ext_resource type="Texture2D" uid="uid://bcqgspqv444w7" path="res://assets/sprites/weapon/viper.png" id="17_hwh0y"]
+[ext_resource type="Texture2D" uid="uid://coqxesqqvo6py" path="res://assets/sprites/weapon/weapon_viper.tres" id="17_pbr26"]
 [ext_resource type="PackedScene" uid="uid://dk58vsa436rir" path="res://scenes/weapon/viper.tscn" id="18_k8mto"]
-[ext_resource type="Texture2D" uid="uid://ducolv6rwbs4w" path="res://assets/sprites/weapon/autogun.png" id="19_hyl6t"]
+[ext_resource type="Texture2D" uid="uid://d1miqwcxkgttc" path="res://assets/sprites/weapon/weapon_autogun.tres" id="19_pbr26"]
 [ext_resource type="PackedScene" uid="uid://csk54rbc5onda" path="res://scenes/weapon/autogun.tscn" id="20_okia7"]
 [ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="20_outline"]
-[ext_resource type="Texture2D" uid="uid://buorjid3pm8sx" path="res://assets/sprites/abilities/active/ability_double_fire.png" id="21_activeicon"]
-[ext_resource type="Texture2D" uid="uid://bbhto01k2173p" path="res://assets/sprites/weapon/shotgun.png" id="21_xvea7"]
-[ext_resource type="Resource" uid="uid://bs44341pdqh45" path="res://assets/rarity/red_rarity.tres" id="22_1ejq1"]
+[ext_resource type="Texture2D" uid="uid://bq3mxrdaohr4m" path="res://assets/sprites/weapon/weapon_shotgun.tres" id="21_pbr26"]
+[ext_resource type="Resource" uid="uid://bs44341pdqh45" path="res://resources/rarity/r_rarity3.tres" id="22_1ejq1"]
 [ext_resource type="PackedScene" uid="uid://b33drci8du64q" path="res://scenes/weapon/shotgun.tscn" id="23_r06xq"]
-[ext_resource type="Texture2D" uid="uid://dokyvysktcuh0" path="res://assets/sprites/weapon/smg.png" id="24_tn4j2"]
+[ext_resource type="Texture2D" uid="uid://b3sl0kyhelvp4" path="res://assets/sprites/weapon/weapon_smg.tres" id="24_pbr26"]
 [ext_resource type="PackedScene" uid="uid://dytgkbiy6ipuk" path="res://scenes/weapon/smg.tscn" id="25_8tald"]
-[ext_resource type="Texture2D" uid="uid://dtqoft0dxjcs5" path="res://assets/sprites/weapon/snipe.png" id="26_tn4j2"]
-[ext_resource type="Resource" uid="uid://b7kwaj7snc2r" path="res://assets/rarity/yellow_rarity.tres" id="27_8tald"]
+[ext_resource type="Texture2D" uid="uid://b03ial4drouvx" path="res://assets/sprites/weapon/weapon_snipe.tres" id="26_pbr26"]
+[ext_resource type="Resource" uid="uid://b7kwaj7snc2r" path="res://resources/rarity/r_rarity4.tres" id="27_8tald"]
 [ext_resource type="PackedScene" uid="uid://d4g5y1mxufcyy" path="res://scenes/weapon/snipe.tscn" id="28_4mts6"]
-[ext_resource type="Texture2D" uid="uid://btvba6tu23aeg" path="res://assets/sprites/weapon/launcher.png" id="29_6ual0"]
+[ext_resource type="Texture2D" uid="uid://dwc1udct0oiwb" path="res://assets/sprites/weapon/weapon_launcher.tres" id="29_pbr26"]
 [ext_resource type="PackedScene" uid="uid://x7ebogyk3nuj" path="res://scenes/weapon/launcher.tscn" id="30_gmnsf"]
-[ext_resource type="Texture2D" uid="uid://caxdwe4pxeb3f" path="res://assets/sprites/abilities/passive/passive_speed_boost.png" id="PassiveIcon_01"]
-[ext_resource type="Texture2D" uid="uid://7axtcc55r5a2" path="res://assets/sprites/abilities/passive/passive_vampirism.png" id="PassiveIcon_02"]
-[ext_resource type="Texture2D" uid="uid://ds1ott8wjk4rx" path="res://assets/sprites/abilities/passive/passive_shield_restore.png" id="PassiveIcon_03"]
-[ext_resource type="Texture2D" uid="uid://bd3j6jjlhsb0t" path="res://assets/sprites/abilities/passive/passive_death_explosion.png" id="PassiveIcon_04"]
-[ext_resource type="Texture2D" uid="uid://blpyj6itjbs04" path="res://assets/sprites/abilities/passive/passive_wounded_speed.png" id="PassiveIcon_05"]
-[ext_resource type="Texture2D" uid="uid://c87kpugkbyuoi" path="res://assets/sprites/abilities/passive/passive_berserk.png" id="PassiveIcon_06"]
-[ext_resource type="Texture2D" uid="uid://dm1ymdtnugxnn" path="res://assets/sprites/abilities/passive/passive_fast_cooldown.png" id="PassiveIcon_07"]
+[ext_resource type="Texture2D" uid="uid://kngsaj6wlvss" path="res://assets/sprites/abilities/white/passive/passive_speed_boost.tres" id="31_pbr26"]
+[ext_resource type="Texture2D" uid="uid://cf0qlxuks4xtg" path="res://assets/sprites/abilities/white/passive/passive_vampirism.tres" id="33_pbr26"]
+[ext_resource type="Texture2D" uid="uid://coer5mco3ejq4" path="res://assets/sprites/abilities/white/passive/passive_shield_restore.tres" id="35_pbr26"]
+[ext_resource type="Texture2D" uid="uid://t8drfvgmyjrw" path="res://assets/sprites/abilities/white/passive/passive_death_explosion.tres" id="37_pbr26"]
+[ext_resource type="Texture2D" uid="uid://drmynltt6v87y" path="res://assets/sprites/abilities/white/passive/passive_wounded_speed.tres" id="39_pbr26"]
+[ext_resource type="Texture2D" uid="uid://bdik1mmyre23g" path="res://assets/sprites/abilities/white/passive/passive_berserk.tres" id="41_pbr26"]
+[ext_resource type="Texture2D" uid="uid://ogifj8eag5tc" path="res://assets/sprites/abilities/white/passive/passive_fast_cooldown.tres" id="43_pbr26"]
+[ext_resource type="Texture2D" uid="uid://bc2llka4oppnm" path="res://assets/sprites/abilities/white/active/active_makedonian.tres" id="46_pbr26"]
+[ext_resource type="Texture2D" uid="uid://d3q7epoqgnigm" path="res://assets/sprites/abilities/white/active/active_dash.tres" id="48_pbr26"]
+[ext_resource type="Texture2D" uid="uid://dyoefm2ynx3nh" path="res://assets/sprites/abilities/white/active/active_stun.tres" id="50_jnygx"]
+[ext_resource type="Texture2D" uid="uid://b7jue6m3pgon8" path="res://assets/sprites/abilities/white/active/active_conversion.tres" id="52_tp6xy"]
+[ext_resource type="Texture2D" uid="uid://blate6kp557rg" path="res://assets/sprites/abilities/white/active/active_summon.tres" id="54_pbr26"]
+[ext_resource type="Texture2D" uid="uid://uiqohiiu0vij" path="res://assets/sprites/abilities/white/active/active_decoy.tres" id="56_pbr26"]
+[ext_resource type="Texture2D" uid="uid://c6g5qe3rwdncp" path="res://assets/sprites/abilities/white/active/active_slow_time.tres" id="58_pbr26"]
 [ext_resource type="PackedScene" uid="uid://8fqkbnn7tlit" path="res://scenes/actor/abilities/passives/passive_speed_boost.tscn" id="PassiveScene_01"]
 [ext_resource type="PackedScene" uid="uid://belc2305osqkn" path="res://scenes/actor/abilities/passives/passive_vampirism.tscn" id="PassiveScene_02"]
 [ext_resource type="PackedScene" uid="uid://2al0ggbka8x2" path="res://scenes/actor/abilities/passives/passive_shield_restore.tscn" id="PassiveScene_03"]
@@ -63,39 +54,46 @@
 [ext_resource type="PackedScene" uid="uid://ca8jxiiv0ec27" path="res://scenes/actor/abilities/passives/passive_wounded_speed.tscn" id="PassiveScene_05"]
 [ext_resource type="PackedScene" uid="uid://cppsk1iudgxxe" path="res://scenes/actor/abilities/passives/passive_berserk.tscn" id="PassiveScene_06"]
 [ext_resource type="PackedScene" uid="uid://cnjgpyremex32" path="res://scenes/actor/abilities/passives/passive_fast_cooldown.tscn" id="PassiveScene_07"]
+[ext_resource type="PackedScene" uid="uid://dlgjfsd712rls" path="res://scenes/actor/abilities/actives/active_conversion.tscn" id="scene_conversion"]
+[ext_resource type="PackedScene" uid="uid://tflosqp2ynin" path="res://scenes/actor/abilities/actives/active_dash.tscn" id="scene_dash"]
+[ext_resource type="PackedScene" uid="uid://usf3kr7n4a1q" path="res://scenes/actor/abilities/actives/active_decoy.tscn" id="scene_decoy"]
+[ext_resource type="PackedScene" uid="uid://d0wm6veu4ue70" path="res://scenes/actor/abilities/actives/active_makedonian.tscn" id="scene_makedonian"]
+[ext_resource type="PackedScene" uid="uid://0hnwy80fksnp" path="res://scenes/actor/abilities/actives/active_slow_time.tscn" id="scene_slow_time"]
+[ext_resource type="PackedScene" uid="uid://wmbddy6dsq2j" path="res://scenes/actor/abilities/actives/active_stun.tscn" id="scene_stun"]
+[ext_resource type="PackedScene" uid="uid://c7ey0py772cwa" path="res://scenes/actor/abilities/actives/active_summon.tscn" id="scene_summon"]
 
 [sub_resource type="Resource" id="Resource_wmnmg"]
 script = ExtResource("2_2y75x")
 scene = ExtResource("4_j2um3")
-icon = ExtResource("3_1lbp2")
+icon = ExtResource("3_pbr26")
 rarity = ExtResource("9_i23fb")
 reward_id = "pioner"
 
 [sub_resource type="Resource" id="Resource_h4jlt"]
 script = ExtResource("2_2y75x")
 scene = ExtResource("6_h4jlt")
-icon = ExtResource("5_j2um3")
+icon = ExtResource("6_pbr26")
 rarity = ExtResource("9_i23fb")
 reward_id = "uzi"
 
 [sub_resource type="Resource" id="Resource_ljdt1"]
 script = ExtResource("2_2y75x")
 scene = ExtResource("8_i23fb")
-icon = ExtResource("7_x1132")
+icon = ExtResource("8_pbr26")
 rarity = ExtResource("9_i23fb")
 reward_id = "mp5"
 
 [sub_resource type="Resource" id="Resource_m6xkt"]
 script = ExtResource("2_2y75x")
 scene = ExtResource("10_ga4cl")
-icon = ExtResource("9_k8ass")
+icon = ExtResource("10_pbr26")
 rarity = ExtResource("9_i23fb")
 reward_id = "p90"
 
 [sub_resource type="Resource" id="Resource_mej3f"]
 script = ExtResource("2_2y75x")
 scene = ExtResource("14_k8ass")
-icon = ExtResource("13_i23fb")
+icon = ExtResource("12_pbr26")
 rarity = ExtResource("5_hwh0y")
 reward_id = "rifle"
 metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
@@ -103,7 +101,7 @@ metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
 [sub_resource type="Resource" id="Resource_ga4cl"]
 script = ExtResource("2_2y75x")
 scene = ExtResource("16_vfmbk")
-icon = ExtResource("15_ga4cl")
+icon = ExtResource("15_pbr26")
 rarity = ExtResource("5_hwh0y")
 reward_id = "coilgun"
 metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
@@ -111,7 +109,7 @@ metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
 [sub_resource type="Resource" id="Resource_hwh0y"]
 script = ExtResource("2_2y75x")
 scene = ExtResource("18_k8mto")
-icon = ExtResource("17_hwh0y")
+icon = ExtResource("17_pbr26")
 rarity = ExtResource("5_hwh0y")
 reward_id = "viper"
 metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
@@ -119,7 +117,7 @@ metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
 [sub_resource type="Resource" id="Resource_w1dli"]
 script = ExtResource("2_2y75x")
 scene = ExtResource("20_okia7")
-icon = ExtResource("19_hyl6t")
+icon = ExtResource("19_pbr26")
 rarity = ExtResource("5_hwh0y")
 reward_id = "autogun"
 metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
@@ -127,7 +125,7 @@ metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
 [sub_resource type="Resource" id="Resource_4x3dr"]
 script = ExtResource("2_2y75x")
 scene = ExtResource("23_r06xq")
-icon = ExtResource("21_xvea7")
+icon = ExtResource("21_pbr26")
 rarity = ExtResource("22_1ejq1")
 reward_id = "shotgun"
 metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
@@ -135,7 +133,7 @@ metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
 [sub_resource type="Resource" id="Resource_83iny"]
 script = ExtResource("2_2y75x")
 scene = ExtResource("25_8tald")
-icon = ExtResource("24_tn4j2")
+icon = ExtResource("24_pbr26")
 rarity = ExtResource("22_1ejq1")
 reward_id = "smg"
 metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
@@ -143,7 +141,7 @@ metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
 [sub_resource type="Resource" id="Resource_4mts6"]
 script = ExtResource("2_2y75x")
 scene = ExtResource("28_4mts6")
-icon = ExtResource("26_tn4j2")
+icon = ExtResource("26_pbr26")
 rarity = ExtResource("27_8tald")
 reward_id = "snipe"
 metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
@@ -151,7 +149,7 @@ metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
 [sub_resource type="Resource" id="Resource_6ual0"]
 script = ExtResource("2_2y75x")
 scene = ExtResource("30_gmnsf")
-icon = ExtResource("29_6ual0")
+icon = ExtResource("29_pbr26")
 rarity = ExtResource("27_8tald")
 reward_id = "launcher"
 metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
@@ -160,7 +158,7 @@ metadata/_custom_type_script = "uid://c0y1s1pyda7bc"
 resource_name = "Passive 01"
 script = ExtResource("2_2y75x")
 passive_scene = ExtResource("PassiveScene_01")
-icon = ExtResource("PassiveIcon_01")
+icon = ExtResource("31_pbr26")
 rarity = ExtResource("9_i23fb")
 category = 1
 reward_id = "01"
@@ -169,7 +167,7 @@ reward_id = "01"
 resource_name = "Passive 02"
 script = ExtResource("2_2y75x")
 passive_scene = ExtResource("PassiveScene_02")
-icon = ExtResource("PassiveIcon_02")
+icon = ExtResource("33_pbr26")
 rarity = ExtResource("5_hwh0y")
 category = 1
 reward_id = "02"
@@ -178,7 +176,7 @@ reward_id = "02"
 resource_name = "Passive 03"
 script = ExtResource("2_2y75x")
 passive_scene = ExtResource("PassiveScene_03")
-icon = ExtResource("PassiveIcon_03")
+icon = ExtResource("35_pbr26")
 rarity = ExtResource("9_i23fb")
 category = 1
 reward_id = "03"
@@ -187,7 +185,7 @@ reward_id = "03"
 resource_name = "Passive 04"
 script = ExtResource("2_2y75x")
 passive_scene = ExtResource("PassiveScene_04")
-icon = ExtResource("PassiveIcon_04")
+icon = ExtResource("37_pbr26")
 rarity = ExtResource("27_8tald")
 category = 1
 reward_id = "04"
@@ -196,7 +194,7 @@ reward_id = "04"
 resource_name = "Passive 05"
 script = ExtResource("2_2y75x")
 passive_scene = ExtResource("PassiveScene_05")
-icon = ExtResource("PassiveIcon_05")
+icon = ExtResource("39_pbr26")
 rarity = ExtResource("5_hwh0y")
 category = 1
 reward_id = "05"
@@ -205,7 +203,7 @@ reward_id = "05"
 resource_name = "Passive 06"
 script = ExtResource("2_2y75x")
 passive_scene = ExtResource("PassiveScene_06")
-icon = ExtResource("PassiveIcon_06")
+icon = ExtResource("41_pbr26")
 rarity = ExtResource("22_1ejq1")
 category = 1
 reward_id = "06"
@@ -214,7 +212,7 @@ reward_id = "06"
 resource_name = "Passive 07"
 script = ExtResource("2_2y75x")
 passive_scene = ExtResource("PassiveScene_07")
-icon = ExtResource("PassiveIcon_07")
+icon = ExtResource("43_pbr26")
 rarity = ExtResource("9_i23fb")
 category = 1
 reward_id = "07"
@@ -223,7 +221,7 @@ reward_id = "07"
 resource_name = "Makedonian"
 script = ExtResource("2_2y75x")
 active_scene = ExtResource("scene_makedonian")
-icon = ExtResource("21_activeicon")
+icon = ExtResource("46_pbr26")
 rarity = ExtResource("9_i23fb")
 category = 2
 reward_id = "makedonian"
@@ -232,8 +230,7 @@ reward_id = "makedonian"
 resource_name = "Dash"
 script = ExtResource("2_2y75x")
 active_scene = ExtResource("scene_dash")
-icon = ExtResource("icon_dash")
-item_weight = 1.0
+icon = ExtResource("48_pbr26")
 rarity = ExtResource("9_i23fb")
 category = 2
 reward_id = "dash"
@@ -242,8 +239,7 @@ reward_id = "dash"
 resource_name = "Stun"
 script = ExtResource("2_2y75x")
 active_scene = ExtResource("scene_stun")
-icon = ExtResource("icon_stun")
-item_weight = 1.0
+icon = ExtResource("50_jnygx")
 rarity = ExtResource("5_hwh0y")
 category = 2
 reward_id = "stun"
@@ -252,8 +248,7 @@ reward_id = "stun"
 resource_name = "Conversion"
 script = ExtResource("2_2y75x")
 active_scene = ExtResource("scene_conversion")
-icon = ExtResource("icon_conversion")
-item_weight = 1.0
+icon = ExtResource("52_tp6xy")
 rarity = ExtResource("22_1ejq1")
 category = 2
 reward_id = "conversion"
@@ -262,31 +257,28 @@ reward_id = "conversion"
 resource_name = "Summon"
 script = ExtResource("2_2y75x")
 active_scene = ExtResource("scene_summon")
-icon = ExtResource("icon_summon")
-item_weight = 1.0
+icon = ExtResource("54_pbr26")
 rarity = ExtResource("27_8tald")
 category = 2
 reward_id = "summon"
-
-[sub_resource type="Resource" id="Active_slow_time"]
-resource_name = "ActiveSlowTime"
-script = ExtResource("2_2y75x")
-active_scene = ExtResource("scene_slow_time")
-icon = ExtResource("icon_slow_time")
-item_weight = 1.0
-rarity = ExtResource("27_8tald")
-category = 2
-reward_id = "slow_time"
 
 [sub_resource type="Resource" id="Active_decoy"]
 resource_name = "ActiveDecoy"
 script = ExtResource("2_2y75x")
 active_scene = ExtResource("scene_decoy")
-icon = ExtResource("icon_decoy")
-item_weight = 1.0
+icon = ExtResource("56_pbr26")
 rarity = ExtResource("5_hwh0y")
 category = 2
 reward_id = "decoy"
+
+[sub_resource type="Resource" id="Active_slow_time"]
+resource_name = "ActiveSlowTime"
+script = ExtResource("2_2y75x")
+active_scene = ExtResource("scene_slow_time")
+icon = ExtResource("58_pbr26")
+rarity = ExtResource("27_8tald")
+category = 2
+reward_id = "slow_time"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
 shader = ExtResource("20_outline")

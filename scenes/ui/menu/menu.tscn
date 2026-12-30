@@ -2,13 +2,12 @@
 
 [ext_resource type="Script" uid="uid://d1tifihpfjll4" path="res://scripts/ui/menu/menu.gd" id="1_1pxh0"]
 [ext_resource type="PackedScene" uid="uid://ko75b6ivteet" path="res://scenes/ui/menu/menu_main.tscn" id="1_cghgw"]
+[ext_resource type="PackedScene" uid="uid://blqafrdnm7xks" path="res://scenes/ui/menu/menu_ingame.tscn" id="5_tub5d"]
 [ext_resource type="PackedScene" uid="uid://b854ho4dn6cdm" path="res://scenes/ui/menu/menu_pause.tscn" id="2_1pxh0"]
 [ext_resource type="PackedScene" uid="uid://bea5pe1oljiw5" path="res://scenes/ui/menu/menu_settings.tscn" id="3_e11en"]
 [ext_resource type="PackedScene" uid="uid://ds2wktm4p8gsa" path="res://scenes/ui/menu/menu_statistics.tscn" id="4_288ov"]
-[ext_resource type="PackedScene" uid="uid://blqafrdnm7xks" path="res://assets/menu_ingame.tscn" id="5_tub5d"]
 [ext_resource type="PackedScene" uid="uid://21eowaxcj7je" path="res://scenes/ui/menu/menu_gameover.tscn" id="6_dnmb1"]
 [ext_resource type="PackedScene" uid="uid://nsbwbjg7ilet" path="res://scenes/ui/menu/menu_terminal.tscn" id="7_5j7hh"]
-[ext_resource type="Script" uid="uid://bkgckqj2hgcir" path="res://scripts/ui/other/ui_sfx.gd" id="9_2nsh4"]
 
 [node name="Control (Menu)" type="Control" unique_id=42958877]
 process_mode = 3
@@ -20,27 +19,18 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1pxh0")
 
-[node name="MainMenu" parent="." unique_id=1702909115 instance=ExtResource("1_cghgw")]
-layout_mode = 1
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1548266509]
 
-[node name="PauseMenu" parent="." unique_id=99596166 instance=ExtResource("2_1pxh0")]
-layout_mode = 1
+[node name="MainMenu" parent="CanvasLayer" unique_id=1702909115 instance=ExtResource("1_cghgw")]
 
-[node name="SettingsMenu" parent="." unique_id=5547235 instance=ExtResource("3_e11en")]
-layout_mode = 1
+[node name="InGameMenu" parent="CanvasLayer" unique_id=2123018119 instance=ExtResource("5_tub5d")]
 
-[node name="StatisticsMenu" parent="." unique_id=2081542661 instance=ExtResource("4_288ov")]
-layout_mode = 1
+[node name="PauseMenu" parent="CanvasLayer" unique_id=99596166 instance=ExtResource("2_1pxh0")]
 
-[node name="InGameMenu" parent="." unique_id=2123018119 instance=ExtResource("5_tub5d")]
-layout_mode = 1
+[node name="SettingsMenu" parent="CanvasLayer" unique_id=5547235 instance=ExtResource("3_e11en")]
 
-[node name="GameoverMenu" parent="." unique_id=195101534 instance=ExtResource("6_dnmb1")]
-layout_mode = 1
+[node name="StatisticsMenu" parent="CanvasLayer" unique_id=2081542661 instance=ExtResource("4_288ov")]
 
-[node name="TerminalMenu" parent="." unique_id=27178910 instance=ExtResource("7_5j7hh")]
-layout_mode = 1
+[node name="GameoverMenu" parent="CanvasLayer" unique_id=195101534 instance=ExtResource("6_dnmb1")]
 
-[node name="UISfx" type="Node2D" parent="." unique_id=1478266176]
-script = ExtResource("9_2nsh4")
-metadata/_custom_type_script = "uid://bkgckqj2hgcir"
+[node name="TerminalMenu" parent="CanvasLayer" unique_id=27178910 instance=ExtResource("7_5j7hh")]

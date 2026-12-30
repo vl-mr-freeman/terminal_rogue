@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://kngsaj6wlvss"]
+
+[ext_resource type="Texture2D" uid="uid://33v2j8y3ofc7" path="res://assets/sprites/abilities/white/passive/passives.png" id="1_7hv7k"]
+
+[resource]
+atlas = ExtResource("1_7hv7k")
+region = Rect2(0, 16, 16, 16)
+margin = Rect2(2, 2, 4, 4)

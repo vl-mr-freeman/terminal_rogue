@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://bvhnrwsx0xhrl"
+path="res://.godot/imported/reload_viper.sfxr-cb1b036dfad799804bf9cceb97751404.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/viper/reload_viper.sfxr"
+dest_files=["res://.godot/imported/reload_viper.sfxr-cb1b036dfad799804bf9cceb97751404.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://cjgiu1ljlecnd"
+path="res://.godot/imported/shoot_autogun.sfxr-61833e0ac311d8e8a30247e305939e86.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/autogun/shoot_autogun.sfxr"
+dest_files=["res://.godot/imported/shoot_autogun.sfxr-61833e0ac311d8e8a30247e305939e86.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

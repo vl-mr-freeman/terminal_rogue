@@ -1,12 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://usf3kr7n4a1q"]
 
-[ext_resource type="Script" path="res://scripts/actor/abilities/actives/active_decoy.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_decoy.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/effects/passive_explosion.png" id="3"]
-[node name="ActiveDecoy" type="Node"]
+[ext_resource type="Script" uid="uid://cjd4bysk8mfof" path="res://scripts/actor/abilities/actives/active_decoy.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cp6fm6wt1clsa" path="res://assets/sprites/effects/passive_explosion.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cyus6pubtl4dt" path="res://assets/sprites/abilities/green/active/active_decoy.tres" id="3_mcb67"]
+
+[node name="ActiveDecoy" type="Node" unique_id=2021123198]
 script = ExtResource("1")
+explosion_texture = ExtResource("3")
 reward_id = "decoy"
-icon = ExtResource("2")
+icon = ExtResource("3_mcb67")
 duration = 6.0
 cooldown = 20.0
-explosion_texture = ExtResource("3")

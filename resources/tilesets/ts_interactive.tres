@@ -1,0 +1,15 @@
+[gd_resource type="TileSet" format=3 uid="uid://b8kh8dcg1waaw"]
+
+[ext_resource type="PackedScene" uid="uid://c77yu0hm3cfag" path="res://scenes/interactive/terminal.tscn" id="3_spqi5"]
+[ext_resource type="PackedScene" uid="uid://bvj5k5h1jy5du" path="res://scenes/interactive/trigger.tscn" id="4_ypet4"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_cnrs8"]
+scenes/1/scene = ExtResource("3_spqi5")
+scenes/2/scene = ExtResource("4_ypet4")
+
+[resource]
+tile_shape = 1
+tile_size = Vector2i(46, 24)
+occlusion_layer_0/light_mask = 1
+navigation_layer_0/layers = 1
+sources/1 = SubResource("TileSetScenesCollectionSource_cnrs8")

@@ -1,21 +1,22 @@
 class_name InGameMenu extends MenuScreen
 
-@onready var _health_bar: Bar = $"CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Health)/Bar (Health)"
-@onready var _protection_bar: Bar = $"CanvasLayer/VBoxContainer (Statistics)/HBoxContainer/Bar (Protection)"
-@onready var _skill_icon: TextureRect = $"CanvasLayer/Container (Buttons)/TextureRect (Skill)"
-@onready var _skill_bar: TextureProgressBar = $"CanvasLayer/Container (Buttons)/TextureProgressBar (Skill)"
-@onready var _shoot_bar: TextureProgressBar = $"CanvasLayer/Container (Buttons)/TextureProgressBar (Shoot)"
-@onready var _passive_box: HBoxContainer = $"CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Abilities)/Box (Passives)"
-@onready var _debuff_box: HBoxContainer = $"CanvasLayer/VBoxContainer (Statistics)/HBoxContainer (Abilities)/Box (Debuffs)"
-@onready var _score_label: Label = $"CanvasLayer/Container (Score)/Label (Score)"
-@onready var _added_label: Label = $"CanvasLayer/Container (Score)/Label (Added Score)"
-@onready var _multiplier_label: Label = $"CanvasLayer/Container (Score)/Label (Multiplier)"
+@onready var _health_bar: Bar = $"VBoxContainer (Statistics)/HBoxContainer (Health)/Bar (Health)"
+@onready var _protection_bar: Bar = $"VBoxContainer (Statistics)/HBoxContainer/Bar (Protection)"
+@onready var _skill_button: Button = $"Button (Skill)"
+@onready var _skill_bar: TextureProgressBar = $"Button (Skill)/TextureProgressBar (Skill)"
+@onready var _shoot_bar: TextureProgressBar = $"Button (Shoot)/TextureProgressBar (Shoot)"
+@onready var _passive_box: HBoxContainer = $"VBoxContainer (Statistics)/HBoxContainer (Abilities)/Box (Passives)"
+@onready var _debuff_box: HBoxContainer = $"VBoxContainer (Statistics)/HBoxContainer (Abilities)/Box (Debuffs)"
+@onready var _score_label: Label = $"Container (Score)/Label (Score)"
+@onready var _added_label: Label = $"Container (Score)/Label (Added Score)"
+@onready var _multiplier_label: Label = $"Container (Score)/Label (Multiplier)"
 
 const ADDED_GAP := 4.0
 const POP_SCALE := 1.45
 const POP_TIME := 0.28
 const MERGE_TIME := 0.45
 const GLITCH_TIME := 0.25
+const PASSIVE_DIM_ALPHA := 0.35
 
 var _reloading := false
 var _reload_tween: Tween
@@ -23,8 +24,6 @@ var _merge_tween: Tween
 var _displayed := 0
 var _pop_tweens: Dictionary = {}
 var _mat_tweens: Dictionary = {}
-
-var _dimmed_icons: Dictionary[Texture2D, Texture2D] = {}
 
 func _ready() -> void:
 		super._ready()
@@ -89,7 +88,8 @@ func _on_reload_finished() -> void:
 				_reload_tween.kill()
 
 func _on_ability_changed(_reward_id: String, icon: Texture2D) -> void:
-		_skill_icon.texture = icon
+	_skill_button.icon = icon
+	#_skill_icon.texture = icon
 
 func _on_ability_charge_changed(current: float, maximum: float) -> void:
 		_skill_bar.max_value = maximum
@@ -205,32 +205,20 @@ func _on_passives_changed(effects: Array[PassiveEffect]) -> void:
 				icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 				icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 				_passive_box.add_child(icon)
-				register_glitch_item(icon)
+				icon.use_parent_material = true
 		for i in PassiveSlot.LIMIT:
 				var view := _passive_box.get_child(i) as TextureRect
 				view.visible = i < effects.size() and is_instance_valid(effects[i])
 				if view.visible:
 						var effect := effects[i]
 						var slot := effect.get_parent() as PassiveSlot
-						var texture := effect.display_icon()
-						view.texture = _dimmed_icon(texture) if texture and slot and not slot.is_charged(effect) else texture
+						view.texture = effect.display_icon()
+						# Шейдер умножает альфу на modulate: затемнение неактивного
+						# эффекта делается модуляцией, без копий текстур.
+						var dimmed := slot != null and not slot.is_charged(effect)
+						view.modulate.a = PASSIVE_DIM_ALPHA if dimmed else 1.0
 		_passive_box.visible = not effects.is_empty()
 
-
-func _dimmed_icon(icon: Texture2D) -> Texture2D:
-		# rain_glitch читает альфу текстуры напрямую, игнорируя modulate.
-		if not _dimmed_icons.has(icon):
-				var image := icon.get_image()
-				if image.is_compressed():
-						image.decompress()
-				image.convert(Image.FORMAT_RGBA8)
-				for y in image.get_height():
-						for x in image.get_width():
-								var pixel := image.get_pixel(x, y)
-								pixel.a *= 0.35
-								image.set_pixel(x, y, pixel)
-				_dimmed_icons[icon] = ImageTexture.create_from_image(image)
-		return _dimmed_icons[icon]
 
 func _on_debuffs_changed(active: Array[DebuffEffect]) -> void:
 		for child in _debuff_box.get_children():
@@ -246,13 +234,65 @@ func _on_debuffs_changed(active: Array[DebuffEffect]) -> void:
 				icon.texture = debuff.display_icon()
 				icon.modulate = Color.WHITE
 				_debuff_box.add_child(icon)
-				register_glitch_item(icon)
+				icon.use_parent_material = true
 				shown = true
 		_debuff_box.visible = shown
 
 
-func _on_player_died() -> void:
-		MenuEvents.emit_menu_requested(MenuEvents.Type.GAMEOVER, false)
+# Материалы +N/xN очков — уникальные (встроены в сцену), поэтому на переходах
+# экрана их нужно вести вручную: наследование материала корня на них не
+# действует.
+func _on_show_started() -> void:
+		if _added_label.visible:
+				_tween_materialize(_added_label, 1.0, materialize_duration)
+				_tween_materialize(_multiplier_label, 1.0, materialize_duration)
 
-func _on_touch_screen_button_pause_released() -> void:
-		MenuEvents.emit_menu_requested(MenuEvents.Type.PAUSE, false)
+
+func _on_hide_started() -> void:
+		_tween_materialize(_added_label, 0.0, evaporate_duration)
+		_tween_materialize(_multiplier_label, 0.0, evaporate_duration)
+
+
+func _on_player_died() -> void:
+	MenuEvents.emit_menu_requested(MenuEvents.Type.GAMEOVER)
+
+func _on_button_pause_pressed() -> void:
+	MenuEvents.emit_menu_requested(MenuEvents.Type.PAUSE)
+
+func _on_button_skill_button_down() -> void:
+	_press_action(&"ability")
+
+func _on_button_skill_button_up() -> void:
+	_release_action(&"ability")
+
+
+func _on_button_shoot_button_down() -> void:
+	_press_action(&"shoot")
+
+
+func _on_button_shoot_button_up() -> void:
+	_release_action(&"shoot")
+
+
+func _on_button_switch_button_down() -> void:
+	_press_action(&"equip")
+
+
+func _on_button_switch_button_up() -> void:
+	_release_action(&"equip")
+
+
+# action_press/release только меняют состояние действия в InputMap и не доставляют
+# события в _input(), поэтому эмулируем настоящий InputEventAction.
+func _press_action(action: StringName) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	Input.parse_input_event(event)
+
+
+func _release_action(action: StringName) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = false
+	Input.parse_input_event(event)

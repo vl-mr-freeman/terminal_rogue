@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_jk5jc"]
 [ext_resource type="PackedScene" uid="uid://dmkdyfyqkfshg" path="res://scenes/weapon/bullet/grenade.tscn" id="2_jk5jc"]
-[ext_resource type="Texture2D" uid="uid://btvba6tu23aeg" path="res://assets/sprites/weapon/launcher.png" id="4_jk5jc"]
-[ext_resource type="AudioStream" uid="uid://bfiqc0x1udand" path="res://assets/audio/weapon/shoot_launcher.sfxr" id="5_lpp5c"]
+[ext_resource type="Texture2D" uid="uid://dwc1udct0oiwb" path="res://assets/sprites/weapon/weapon_launcher.tres" id="5_e6pwv"]
+[ext_resource type="AudioStream" uid="uid://bfiqc0x1udand" path="res://assets/audio/weapon/launcher/shoot_launcher.sfxr" id="5_lpp5c"]
 [ext_resource type="Texture2D" uid="uid://bnwuprvy4ifbr" path="res://assets/sprites/effects/muzzle_flash4.png" id="6_e6pwv"]
-[ext_resource type="AudioStream" uid="uid://ea0kt3xm86bv" path="res://assets/audio/weapon/reload_launcher.sfxr" id="reload_launcher"]
+[ext_resource type="AudioStream" uid="uid://ea0kt3xm86bv" path="res://assets/audio/weapon/launcher/reload_launcher.sfxr" id="reload_launcher"]
 
 [node name="Weapon (Launcher)" type="Node2D" unique_id=736353347 groups=["Weapon"]]
 y_sort_enabled = true
@@ -20,7 +20,7 @@ reload_sound = ExtResource("reload_launcher")
 scene_path = "res://scenes/weapon/launcher.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1007649859]
-texture = ExtResource("4_jk5jc")
+texture = ExtResource("5_e6pwv")
 
 [node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=1586789652]
 z_index = 1
@@ -29,4 +29,5 @@ position = Vector2(17, -2)
 
 [node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="." unique_id=635916540]
 visible = false
+position = Vector2(18, -2)
 texture = ExtResource("6_e6pwv")

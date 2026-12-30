@@ -1,140 +1,137 @@
 [gd_scene format=3 uid="uid://21eowaxcj7je"]
 
 [ext_resource type="Script" uid="uid://c588e2espwp34" path="res://scripts/ui/menu/gameover_menu.gd" id="1_re26l"]
-[ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/rain_glitch_ui_background.tres" id="2_dvidh"]
-[ext_resource type="Texture2D" uid="uid://da85d2radfffr" path="res://assets/sprites/ui/scrollbar/scrollbar_slider.png" id="3_5by3u"]
-[ext_resource type="Material" uid="uid://u4ipu6jfrr70" path="res://assets/materials/rain_glitch_ui_button.tres" id="4_dvidh"]
-[ext_resource type="Texture2D" uid="uid://b88aku3ltsj3k" path="res://assets/sprites/ui/buttons/resume_button.png" id="4_eq1ft"]
-[ext_resource type="Texture2D" uid="uid://dg4f1onhxy5wo" path="res://assets/sprites/ui/scrollbar/scrollbar_grabber.png" id="4_q742b"]
-[ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://assets/materials/rain_glitch_ui_texture.tres" id="4_th27l"]
-[ext_resource type="Texture2D" uid="uid://botnju5hi05hg" path="res://assets/sprites/ui/buttons/resume_button_pressed.png" id="5_aoe7j"]
-[ext_resource type="Texture2D" uid="uid://dnsp6o85aip6o" path="res://assets/sprites/ui/buttons/ads_button.png" id="6_5by3u"]
-[ext_resource type="Texture2D" uid="uid://u8ojew4jpr2o" path="res://assets/sprites/ui/buttons/ads_button_pressed.png" id="7_q742b"]
-[ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="7_td27n"]
-[ext_resource type="PackedScene" uid="uid://b88647782gl34" path="res://scenes/ui/other/player_row.tscn" id="8_row"]
-[ext_resource type="Texture2D" uid="uid://diedo28myfwe0" path="res://assets/sprites/ui/background/background.png" id="13_q742b"]
+[ext_resource type="Texture2D" uid="uid://bh54oeouwlk2r" path="res://assets/sprites/ui/texture/button/icon_gamepad.tres" id="4_aoe7j"]
+[ext_resource type="PackedScene" uid="uid://dfl34lfe7q55y" path="res://scenes/ui/other/leaderboard.tscn" id="8_lb"]
+[ext_resource type="Texture2D" uid="uid://b40v2ui257r6n" path="res://assets/sprites/ui/button/button_pressed.tres" id="11_5by3u"]
+[ext_resource type="Texture2D" uid="uid://c1bx38g6ol158" path="res://assets/sprites/ui/texture/button/icon_cross.tres" id="13_q742b"]
+[ext_resource type="Texture2D" uid="uid://dj70d1mj5hbey" path="res://assets/sprites/ui/texture/button/icon_ad.tres" id="13_td27n"]
+[ext_resource type="Material" uid="uid://dq8m2xmatr1x" path="res://resources/materials/m_matrix_ui.tres" id="1_uimat"]
 
 [node name="Control (MenuGameover)" type="Control" unique_id=192548198]
+material = ExtResource("1_uimat")
 process_mode = 3
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_re26l")
-row_scene = ExtResource("8_row")
-scroll_track = ExtResource("3_5by3u")
-scroll_grabber = ExtResource("4_q742b")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482535323]
-
-[node name="NinePatchRect (Background)" type="NinePatchRect" parent="CanvasLayer" unique_id=217990695]
-material = ExtResource("2_dvidh")
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=217990695]
+use_parent_material = true
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -164.0
-offset_top = -105.0
-offset_right = 164.0
-offset_bottom = 105.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("13_q742b")
-region_rect = Rect2(0, 0, 32, 32)
-patch_margin_left = 16
-patch_margin_top = 16
-patch_margin_right = 16
-patch_margin_bottom = 6
 
-[node name="Lable (Name)" type="Label" parent="CanvasLayer" unique_id=1430598439]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -57.5
-offset_top = -93.14
-offset_right = 57.5
-offset_bottom = -70.14006
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.5372549, 0.8, 0.5372549, 1)
-theme_override_colors/font_outline_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
-theme_override_fonts/font = ExtResource("7_td27n")
-theme_override_font_sizes/font_size = 18
-text = "Game Over"
-uppercase = true
-
-[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer" unique_id=1452609548]
-material = ExtResource("4_th27l")
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -156.0
-offset_top = -68.0
-offset_right = 156.0
-offset_bottom = 50.0
-grow_horizontal = 2
-grow_vertical = 2
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 2
-
-[node name="Rows" type="VBoxContainer" parent="CanvasLayer/ScrollContainer" unique_id=1683961273]
-custom_minimum_size = Vector2(298, 166)
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=435051580]
+use_parent_material = true
 layout_mode = 2
-size_flags_horizontal = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=950643077]
+use_parent_material = true
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=120403240]
-custom_minimum_size = Vector2(92, 42)
-custom_maximum_size = Vector2(92, 42)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -46.0
-offset_top = 54.0
-offset_right = 46.0
-offset_bottom = 96.0
+[node name="HBoxContainer (Title)" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1430598439]
+use_parent_material = true
+custom_minimum_size = Vector2(0, 32)
+custom_maximum_size = Vector2(-1, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="TextureRect (Title Icon)" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer (Title)" unique_id=1430598440]
+use_parent_material = true
+custom_minimum_size = Vector2(24, 24)
+custom_maximum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_aoe7j")
+stretch_mode = 5
+
+[node name="Label (Title Name)" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer (Title)" unique_id=1430598441]
+use_parent_material = true
+custom_minimum_size = Vector2(-1, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "MENU_GAMEOVER"
+vertical_alignment = 1
+
+[node name="Button (Close)" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer (Title)" unique_id=1430598442]
+use_parent_material = true
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+icon = ExtResource("13_q742b")
+flat = true
+icon_alignment = 1
+
+[node name="Leaderboard" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=25655117 instance=ExtResource("8_lb")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button (Ad)" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1456490339]
+use_parent_material = true
+custom_minimum_size = Vector2(120, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureProgressBar (Ad)" type="TextureProgressBar" parent="PanelContainer/MarginContainer/VBoxContainer/Button (Ad)" unique_id=1861951993]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="TouchScreenButton (Resume)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=1726236470]
-material = ExtResource("4_dvidh")
-texture_normal = ExtResource("4_eq1ft")
-texture_pressed = ExtResource("5_aoe7j")
-
-[node name="TextureProgressBar (Ads)" type="TextureProgressBar" parent="CanvasLayer/HBoxContainer" unique_id=1861951993]
-custom_minimum_size = Vector2(42, 42)
-custom_maximum_size = Vector2(42, 42)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(50, 0)
+mouse_filter = 2
 max_value = 5.0
 step = 0.1
-value = 2.5
 fill_mode = 3
-texture_under = ExtResource("6_5by3u")
-texture_progress = ExtResource("7_q742b")
+nine_patch_stretch = true
+stretch_margin_left = 5
+stretch_margin_top = 5
+stretch_margin_right = 5
+stretch_margin_bottom = 5
+texture_progress = ExtResource("11_5by3u")
 
-[node name="TouchScreenButton (Ads)" type="TouchScreenButton" parent="CanvasLayer/HBoxContainer" unique_id=953742543]
-material = ExtResource("4_dvidh")
-position = Vector2(50, 0)
-texture_normal = ExtResource("6_5by3u")
-texture_pressed = ExtResource("7_q742b")
+[node name="HBoxContainer (Content)" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Button (Ad)" unique_id=864201357]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
 
-[node name="Timer" type="Timer" parent="." unique_id=727236886]
-wait_time = 5.0
-one_shot = true
+[node name="TextureRect (Ad Icon)" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/Button (Ad)/HBoxContainer (Content)" unique_id=1064738229]
+use_parent_material = true
+custom_minimum_size = Vector2(28, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("13_td27n")
+expand_mode = 1
+stretch_mode = 5
 
-[connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Resume)" to="." method="_on_touch_screen_button_resume_released"]
-[connection signal="released" from="CanvasLayer/HBoxContainer/TouchScreenButton (Ads)" to="." method="_on_touch_screen_button_ads_released"]
+[node name="Label (Text)" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Button (Ad)/HBoxContainer (Content)" unique_id=271908644]
+use_parent_material = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "BTN_CONTINUE"
+vertical_alignment = 1
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer (Title)/Button (Close)" to="." method="_on_button_close_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Button (Ad)" to="." method="_on_button_ad_pressed"]

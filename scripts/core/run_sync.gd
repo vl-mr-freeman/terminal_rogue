@@ -33,6 +33,13 @@ var _cached_passive_paths := PackedStringArray()
 # нумерацию, чтобы TilemapEnemySpawner генерировал врагов нужной сложности.
 var restored_room := 1
 var _cached_room := 1
+# Режим текущего рана: сервер ведёт счёт и состояние забега по каждому
+# режиму отдельно (pve/pvp).
+var current_mode := &"pve" 
+
+
+func _on_game_mode_selected(mode: StringName) -> void:
+		current_mode = mode
 
 
 func begin_debug_session() -> void:
@@ -48,6 +55,7 @@ func begin_debug_session() -> void:
 
 
 func _enter_tree() -> void:
+		GameEvents.game_mode_selected.connect(_on_game_mode_selected)
 		PlayerScore.score_changed.connect(_on_score_changed)
 		PlayerEvents.health_changed.connect(_on_health_changed)
 		PlayerEvents.inventory_reported.connect(_on_inventory_reported)
@@ -158,6 +166,7 @@ func _send_commit() -> void:
 		_consolidate(_in_flight_deltas)
 		var payload := {
 				"player_id": LeaderboardClient.player_id,
+				"mode": String(current_mode),
 				"deltas": _in_flight_deltas,
 				"state":
 				{
@@ -181,7 +190,8 @@ func _send_commit() -> void:
 # Сброс счёта на сервере (ран умер) с последующим восстановлением состояния.
 func _discard_then_restore() -> void:
 		_busy = true
-		var body := JSON.stringify({"player_id": LeaderboardClient.player_id})
+		var body := JSON.stringify(
+						{"player_id": LeaderboardClient.player_id, "mode": String(current_mode)})
 		if not LeaderboardClient.request(
 				"/run/discard", HTTPClient.METHOD_POST, body, _on_restart_discard_response.bind(_generation)
 		):
@@ -235,7 +245,10 @@ func _on_restart_discard_response(_code: int, _chunk: PackedByteArray, generatio
 
 func _fetch_run_state() -> void:
 		var generation := _generation
-		var query := "/run/state?player_id=%s" % LeaderboardClient.player_id
+		var query := "/run/state?player_id=%s&mode=%s" % [
+						LeaderboardClient.player_id,
+						String(current_mode),
+		]
 		if not LeaderboardClient.request(query, HTTPClient.METHOD_GET, "", _on_state_response.bind(generation)):
 				run_restore_finished.emit(false)
 

@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dk58vsa436rir"]
 
 [ext_resource type="Script" uid="uid://ly8s527sn5q6" path="res://scripts/weapon/weapon.gd" id="1_tunjv"]
-[ext_resource type="PackedScene" path="res://scenes/weapon/bullet/viper_bullet.tscn" id="2_pmpra"]
-[ext_resource type="Texture2D" uid="uid://bcqgspqv444w7" path="res://assets/sprites/weapon/viper.png" id="4_tunjv"]
-[ext_resource type="AudioStream" uid="uid://xel56gbgiqfc" path="res://assets/audio/weapon/shoot_viper.sfxr" id="5_jwu15"]
+[ext_resource type="PackedScene" uid="uid://bip8h75yhfyfr" path="res://scenes/weapon/bullet/viper_bullet.tscn" id="2_pmpra"]
+[ext_resource type="AudioStream" uid="uid://xel56gbgiqfc" path="res://assets/audio/weapon/viper/shoot_viper.sfxr" id="5_jwu15"]
+[ext_resource type="Texture2D" uid="uid://coqxesqqvo6py" path="res://assets/sprites/weapon/weapon_viper.tres" id="5_qcl1m"]
 [ext_resource type="Texture2D" uid="uid://bnwuprvy4ifbr" path="res://assets/sprites/effects/muzzle_flash4.png" id="6_jwu15"]
-[ext_resource type="AudioStream" uid="uid://bvhnrwsx0xhrl" path="res://assets/audio/weapon/reload_viper.sfxr" id="reload_viper"]
+[ext_resource type="AudioStream" uid="uid://bvhnrwsx0xhrl" path="res://assets/audio/weapon/viper/reload_viper.sfxr" id="reload_viper"]
 
 [node name="Weapon (viper)" type="Node2D" unique_id=1004223843 groups=["Weapon"]]
 y_sort_enabled = true
@@ -21,7 +21,7 @@ scene_path = "res://scenes/weapon/viper.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1598263852]
 y_sort_enabled = true
-texture = ExtResource("4_tunjv")
+texture = ExtResource("5_qcl1m")
 
 [node name="Marker2D (Muzzle)" type="Marker2D" parent="." unique_id=486497942]
 z_index = 1
@@ -29,5 +29,5 @@ y_sort_enabled = true
 position = Vector2(18, -2)
 
 [node name="Sprite2D (Muzzle Flash)" type="Sprite2D" parent="." unique_id=2117135327]
-visible = false
+position = Vector2(21, -2)
 texture = ExtResource("6_jwu15")

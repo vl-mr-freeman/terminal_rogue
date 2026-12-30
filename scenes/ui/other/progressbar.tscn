@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://brsh04iya8us6"]
+
+[ext_resource type="Script" uid="uid://c8yfcxulofjv7" path="res://scripts/ui/other/bar.gd" id="3_1bxfd"]
+[ext_resource type="Material" uid="uid://dq8m2xmatr1x" path="res://resources/materials/m_matrix_ui.tres" id="1_uimat"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gox6x"]
+load_path = "res://.godot/imported/progressbar.png-85b0464c2b97ce8388ee4a64006232cd.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gu3u"]
+atlas = SubResource("CompressedTexture2D_gox6x")
+region = Rect2(3, 35, 27, 10)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_grl3q"]
+texture = SubResource("AtlasTexture_3gu3u")
+texture_margin_left = 6.0
+texture_margin_top = 1.0
+texture_margin_bottom = 1.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3gu3u"]
+
+[node name="Bar" type="Control" unique_id=1247822424]
+use_parent_material = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_1bxfd")
+
+[node name="DelayTimer" type="Timer" parent="." unique_id=1841891904]
+use_parent_material = true
+unique_name_in_owner = true
+wait_time = 0.5
+one_shot = true
+
+[node name="ProgressBar (Back)" type="ProgressBar" parent="." unique_id=746208443]
+use_parent_material = true
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 183.0
+offset_bottom = 13.0
+theme_override_styles/fill = SubResource("StyleBoxTexture_grl3q")
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="ProgressBar (Front)" type="ProgressBar" parent="." unique_id=1314986739]
+use_parent_material = true
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 183.0
+offset_bottom = 13.0
+theme_override_styles/background = SubResource("StyleBoxTexture_3gu3u")
+step = 1.0
+value = 50.0
+show_percentage = false

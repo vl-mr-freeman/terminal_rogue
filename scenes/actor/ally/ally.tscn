@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cc6eelmwqbhfu"]
+
+[ext_resource type="Script" uid="uid://bacnmt418tw3w" path="res://scripts/actor/abilities/ally_robot.gd" id="1_robot"]
+[ext_resource type="Texture2D" uid="uid://52i55gqjsl63" path="res://assets/sprites/abilities/white/active/ally.png" id="2_sprite"]
+[ext_resource type="Script" uid="uid://b43vtels5n8e2" path="res://scripts/actor/actor_detector.gd" id="3_detector"]
+
+[sub_resource type="CapsuleShape2D" id="feet"]
+radius = 6.0
+height = 20.0
+
+[sub_resource type="CircleShape2D" id="range"]
+radius = 325.0
+
+[node name="AllyRobot" type="CharacterBody2D" unique_id=1244955546]
+collision_layer = 0
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_robot")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=738237354]
+position = Vector2(0, -7)
+rotation = 1.5708
+shape = SubResource("feet")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=577597921]
+path_desired_distance = 6.0
+target_desired_distance = 6.0
+path_postprocessing = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1900874412]
+texture = ExtResource("2_sprite")
+
+[node name="WeaponMount" type="Node2D" parent="." unique_id=1272990275]
+visible = false
+
+[node name="Aim Detector" type="Area2D" parent="." unique_id=1873900094]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("3_detector")
+mode = 2
+ray_cast_collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Aim Detector" unique_id=301105744]
+shape = SubResource("range")

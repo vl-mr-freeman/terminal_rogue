@@ -1,236 +1,225 @@
 class_name TerminalWheel extends Control
+## Колонка-колесо терминала, устроенная как классический слот-автомат.
+## В wheel_column.tscn всё уже стоит: окно ровно на три предмета (42 x 126)
+## и кольцо из пяти слотов - три видны, два работают на краях при прокрутке.
+## Код не создаёт ни одного узла интерфейса: он читает раскладку слотов из
+## сцены, прокручивает полосу, а слот, целиком вышедший за верхний край окна,
+## переносит в конец кольца, подставляя ему иконку и свечение редкости.
+## Разгон, торможение и тик на каждую смену предмета - из оригинального колеса.
 
 signal spin_started
 
 signal spin_finished(entry: TerminalLootEntry)
 
-@export_group("Wheel")
-@export var slot_size: Vector2 = Vector2(42, 42)
-@export_range(0, 32, 1) var slot_gap: int = 4
-@export_range(1, 11, 2) var visible_slots: int = 5
-@export_range(10, 200, 1) var strip_length: int = 40
+@export_group("Spin")
+## Минимальный ход колеса в предметах. От четырёх: приз подставляется в слот
+## за три клетки до остановки, чтобы до старта спина его нельзя было подсмотреть.
+@export_range(4, 100, 1) var min_spin_steps: int = 15
+@export_range(4, 100, 1) var max_spin_steps: int = 25
 @export_range(0.5, 10.0, 0.1) var spin_duration: float = 3.5
-@export_range(1, 100, 1) var min_spin_steps: int = 15
-@export_range(1, 100, 1) var max_spin_steps: int = 25
-@export var slot_frame_texture: Texture2D
 @export_group("Audio")
+## Звук старта прокрутки - назначается в редакторе.
 @export var spin_sound: AudioStream
+## Звук на каждую смену предмета в среднем ряду - назначается в редакторе.
 @export var tick_sound: AudioStream
-const ICON_INSET := 4.0
 
-var _window: Control
-var _strip: Control
+@onready var _strip: Control = $"Window/Strip"
+@onready var _selected_frame: NinePatchRect = $"Frame (Selected)"
+
 var _slots: Array[Control] = []
 var _entries: Array[TerminalLootEntry] = []
-var _center_index := 0
+var _center: Control
+var _result: TerminalLootEntry
+var _selected := false
+var _step_size := 1.0
+var _ring_size := 0.0
 var _spinning := false
 var _spin_elapsed := 0.0
-var _spin_from_x := 0.0
-var _spin_to_x := 0.0
-var _spin_target := 0
-var _last_passed_cell := -1
+var _spin_steps := 0
+var _passed := 0
 
 
 func _ready() -> void:
-	_window = Control.new()
-	_window.name = "Window"
-	_window.clip_contents = true
-	_window.use_parent_material = true
-	_window.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_window)
-	_strip = Control.new()
-	_strip.name = "Strip"
-	_strip.use_parent_material = true
-	_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_window.add_child(_strip)
-	_layout_window()
+		# Кольцо целиком собрано в сцене: код лишь запоминает слоты по порядку
+		# сверху вниз и находит тот, что стоит по середине окна.
+		for child in _strip.get_children():
+				if child is Control:
+						_slots.append(child)
+		_slots.sort_custom(_lower_than)
+		if _slots.size() < 4:
+				push_error("TerminalWheel: the strip needs at least 4 slots in the scene")
+				return
+		_measure_strip()
+		_refresh_center()
 
 
-func setup(entries: Array[TerminalLootEntry]) -> void:
-	_entries = entries
-	_kill_spin()
-	_rebuild_strip()
-	_center_index = int(_slots.size() / 2.0)
-	_apply_offset_for_center()
+func setup(entries: Array[TerminalLootEntry], center_entry: TerminalLootEntry = null) -> void:
+		if _slots.is_empty():
+				return
+		_entries = entries
+		_kill_spin()
+		_arrange_ring()
+		for slot in _slots:
+				_set_slot_item(slot, _roll_weighted_entry())
+		if center_entry != null and _center != null:
+				# По середине - текущий предмет игрока для этого слота.
+				_set_slot_item(_center, center_entry)
+		_update_items_visibility()
 
 
 func spin(result: TerminalLootEntry) -> void:
-	if _spinning:
-		return
-	if _entries.is_empty():
-		push_warning("TerminalWheel: the entries list is empty, nothing to spin")
-		return
-	_kill_spin()
-	_ensure_strip_room()
-	var target := _center_index + randi_range(min_spin_steps, max_spin_steps)
-	_set_slot_item(_slots[target], result)
-	_begin_spin(target)
+		if _spinning or _slots.is_empty():
+				return
+		if _entries.is_empty():
+				push_warning("TerminalWheel: the entries list is empty, nothing to spin")
+				return
+		_result = result
+		_kill_spin()
+		_arrange_ring()
+		_spin_steps = maxi(randi_range(min_spin_steps, max_spin_steps), 4)
+		_spin_elapsed = 0.0
+		_passed = 0
+		_spinning = true
+		spin_started.emit()
+		_play(spin_sound)
+		set_process(true)
 
 
 func is_spinning() -> bool:
-	return _spinning
-
-
-func current_entry() -> TerminalLootEntry:
-	if _center_index < 0 or _center_index >= _slots.size():
-		return null
-	return _slots[_center_index].get_meta(&"entry") as TerminalLootEntry
+		return _spinning
 
 
 func stop() -> void:
-	_kill_spin()
+		if not _spinning:
+				return
+		_kill_spin()
+		_arrange_ring()
+		_refresh_center()
+		_update_items_visibility()
+
+
+func current_entry() -> TerminalLootEntry:
+		if _center == null:
+				return null
+		return _center.get_meta(&"entry") as TerminalLootEntry
+
+
+func play_reward(entry: TerminalLootEntry) -> void:
+		if entry != null and entry.rarity != null:
+				_play(entry.rarity.drop_sound)
+
+
+func set_selected(value: bool) -> void:
+		_selected = value
+		_selected_frame.visible = value
+		_update_items_visibility()
+
+
+func _update_items_visibility() -> void:
+		# Видны только предметы выбранной колонки: у неё открыты все три ряда,
+		# у остальных - только предмет по середине. Крутящаяся колонка всегда
+		# показывает все три ряда, чтобы прокрутка не мигала.
+		for slot in _slots:
+				slot.visible = _selected or _spinning or slot == _center
 
 
 func _process(_delta: float) -> void:
-	if not _spinning:
-		return
-	_spin_elapsed += RealTime.delta(self)
-	var t := clampf(_spin_elapsed / maxf(spin_duration, 0.01), 0.0, 1.0)
-	var eased := 1.0 - pow(1.0 - t, 4.0)
-	_apply_strip_x(lerpf(_spin_from_x, _spin_to_x, eased))
-	if t >= 1.0:
-		set_process(false)
-		_on_spin_finished(_spin_target)
+		if not _spinning:
+				return
+		_spin_elapsed += RealTime.delta(self)
+		var t := clampf(_spin_elapsed / maxf(spin_duration, 0.01), 0.0, 1.0)
+		# Торможение из оригинального колеса: резкий разгон и мягкий стоп.
+		var eased := 1.0 - pow(1.0 - t, 4.0)
+		_strip.position.y = -eased * float(_spin_steps) * _step_size
+		var passed := int(floor(eased * float(_spin_steps)))
+		while _passed < passed:
+				_passed += 1
+				_on_cell_passed(_passed)
+		if t >= 1.0:
+				_finish_spin()
 
 
-func _begin_spin(target: int) -> void:
-	_spinning = true
-	_last_passed_cell = _center_index
-	spin_started.emit()
-	_play(spin_sound)
-	_spin_from_x = _strip.position.x
-	_spin_to_x = _strip_x_for_center(target)
-	_spin_elapsed = 0.0
-	_spin_target = target
-	set_process(true)
+func _lower_than(a: Control, b: Control) -> bool:
+		return a.position.y < b.position.y
 
 
-func _on_spin_finished(target: int) -> void:
-	_spinning = false
-	_center_index = target
-	spin_finished.emit(current_entry())
+func _measure_strip() -> void:
+		# Шаг ячеек и длина кольца измеряются по раскладке сцены один раз,
+		# никаких констант в коде. Живые позиции слотов брать нельзя:
+		# при прокрутке они постоянно переносятся по кольцу.
+		_step_size = maxf(_slots[1].position.y - _slots[0].position.y, 1.0)
+		_ring_size = _step_size * float(_slots.size())
 
 
-func play_reward(landed: TerminalLootEntry) -> void:
-	if landed != null and landed.rarity != null:
-		_play(landed.rarity.drop_sound)
-
-
-func _kill_spin() -> void:
-	_spinning = false
-	set_process(false)
-
-
-func _step() -> float:
-	return slot_size.x + float(slot_gap)
-
-
-func _layout_window() -> void:
-	var window_size := Vector2(
-		float(visible_slots) * slot_size.x + float(visible_slots - 1) * float(slot_gap), slot_size.y
-	)
-	_window.size = window_size
-	_window.position = (size - window_size) / 2.0
-
-
-func _rebuild_strip() -> void:
-	for child in _strip.get_children():
-		_strip.remove_child(child)
-		child.queue_free()
-	_slots.clear()
-	for i in range(strip_length):
-		var slot := _create_slot()
-		_strip.add_child(slot)
-		slot.position = Vector2(float(i) * _step(), 0.0)
-		_slots.append(slot)
-		_set_slot_item(slot, _roll_weighted_entry())
-
-
-func _strip_x_for_center(index: int) -> float:
-	return _window.size.x / 2.0 - float(index) * _step() - slot_size.x / 2.0
-
-
-func _apply_offset_for_center() -> void:
-	_strip.position.x = _strip_x_for_center(_center_index)
-
-
-func _ensure_strip_room() -> void:
-	if _center_index + max_spin_steps < _slots.size() - 1:
-		return
-	_center_index = mini(int(_slots.size() / 4.0), 8)
-	var need := _center_index + max_spin_steps + 2
-	if need > _slots.size():
-		_extend_strip(need - _slots.size())
-	_apply_offset_for_center()
-
-
-func _extend_strip(count: int) -> void:
-	for _i in range(count):
-		var slot := _create_slot()
-		slot.position = Vector2(float(_slots.size()) * _step(), 0.0)
-		_strip.add_child(slot)
-		_slots.append(slot)
-		_set_slot_item(slot, _roll_weighted_entry())
-
-
-func _create_slot() -> TextureRect:
-	var slot := TextureRect.new()
-	slot.custom_minimum_size = slot_size
-	slot.size = slot_size
-	slot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	slot.stretch_mode = TextureRect.STRETCH_SCALE
-	slot.texture = slot_frame_texture
-	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	slot.use_parent_material = true
-	var backdrop := TextureRect.new()
-	backdrop.name = "RarityBackdrop"
-	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
-	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	backdrop.stretch_mode = TextureRect.STRETCH_SCALE
-	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	slot.add_child(backdrop)
-	var icon := TextureRect.new()
-	icon.name = "Icon"
-	icon.set_anchors_preset(Control.PRESET_FULL_RECT)
-	icon.offset_left = ICON_INSET
-	icon.offset_top = ICON_INSET
-	icon.offset_right = -ICON_INSET
-	icon.offset_bottom = -ICON_INSET
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	slot.add_child(icon)
-	slot.set_meta(&"icon", icon)
-	slot.set_meta(&"backdrop", backdrop)
-	return slot
-
-
-func _set_slot_item(slot: Control, entry: TerminalLootEntry) -> void:
-	slot.set_meta(&"entry", entry)
-	(slot.get_meta(&"icon") as TextureRect).texture = entry.icon if entry != null else null
-	var backdrop := slot.get_meta(&"backdrop") as TextureRect
-	var tier := entry.rarity if entry != null else null
-	if tier == null or tier.backdrop == null:
-		backdrop.texture = null
-		return
-	backdrop.texture = tier.backdrop
-	backdrop.modulate = tier.color
-
-
-func _apply_strip_x(value: float) -> void:
-	_strip.position.x = value
-	var cell := int(floor((_window.size.x / 2.0 - value) / _step()))
-	if cell != _last_passed_cell:
-		_last_passed_cell = cell
+func _on_cell_passed(step_index: int) -> void:
+		# Одна клетка прошла средний ряд. Слот, целиком вышедший за верхний
+		# край окна, переносится в конец кольца и получает следующий предмет.
+		# Приз подставляется в слот при переносе за три клетки до остановки:
+		# он входит в окно только за клетку до остановки и встаёт по середине.
+		var slot := _topmost_slot()
+		slot.position.y += _ring_size
+		var entry := _roll_weighted_entry()
+		if step_index == _spin_steps - 3:
+				entry = _result
+		_set_slot_item(slot, entry)
 		_play(tick_sound)
 
 
+func _topmost_slot() -> Control:
+		var top: Control = _slots[0]
+		for slot in _slots:
+				if slot.position.y < top.position.y:
+						top = slot
+		return top
+
+
+func _finish_spin() -> void:
+		_spinning = false
+		set_process(false)
+		_arrange_ring()
+		_refresh_center()
+		_update_items_visibility()
+		spin_finished.emit(current_entry())
+
+
+func _kill_spin() -> void:
+		_spinning = false
+		set_process(false)
+
+
+func _arrange_ring() -> void:
+		# Покой: полоса стоит на нуле, слоты выровнены по сетке ячеек.
+		# Сдвиг на длину кольца не меняет на экране ни одного пикселя,
+		# а округление к сетке нужно только при экстренном stop() на ходу.
+		for slot in _slots:
+				var y := floorf((slot.position.y + _strip.position.y) / _step_size + 0.5) * _step_size
+				slot.position.y = fposmod(y, _ring_size)
+		_strip.position.y = 0.0
+
+
+func _refresh_center() -> void:
+		# По середине окна стоит слот, чей центр совпадает с центром окна.
+		for slot in _slots:
+				if is_equal_approx(slot.position.y + slot.size.y * 0.5, size.y * 0.5):
+						_center = slot
+						return
+		_center = null
+
+
+func _set_slot_item(slot: Control, entry: TerminalLootEntry) -> void:
+		slot.set_meta(&"entry", entry)
+		(slot.get_node("Icon") as TextureRect).texture = entry.icon if entry != null else null
+		# Свечение за предметом - текстура редкости (backdrop) из терминала.
+		var tier := entry.rarity if entry != null else null
+		(slot.get_node("RarityBackdrop") as TextureRect).texture = tier.backdrop if tier != null else null
+
+
 func _roll_weighted_entry() -> TerminalLootEntry:
-	if _entries.is_empty():
-		return null
-	return _entries.pick_random() as TerminalLootEntry
+		if _entries.is_empty():
+				return null
+		return _entries.pick_random() as TerminalLootEntry
 
 
 func _play(stream: AudioStream) -> void:
-	if stream != null:
-		Sfx.play_stream(stream)
+		if stream != null:
+				Sfx.play_stream(stream)

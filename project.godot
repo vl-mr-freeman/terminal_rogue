@@ -22,11 +22,11 @@ boot_splash/bg_color=Color(0.09411765, 0.09411765, 0.09411765, 1)
 boot_splash/show_image=false
 boot_splash/use_filter=false
 boot_splash/image="uid://di7blt54xgw4"
-config/icon="uid://di7blt54xgw4"
+config/icon="uid://dhno2c4elnmrx"
 
 [audio]
 
-buses/default_bus_layout="res://assets/audio/audio_layout.tres"
+buses/default_bus_layout="res://assets/audio/al_main.tres"
 
 [autoload]
 
@@ -50,7 +50,7 @@ window/size/viewport_height=360
 window/size/borderless=true
 window/size/window_width_override=1280
 window/size/window_height_override=720
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
 [dotnet]
@@ -59,13 +59,19 @@ project/assembly_name="Terminal Rogue"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/AS2P/plugin.cfg", "res://addons/AsepriteWizard/plugin.cfg", "res://addons/gdfxr/plugin.cfg")
+enabled=PackedStringArray("res://addons/gdfxr/plugin.cfg")
 
 [global_group]
 
 Enemy=""
 Player=""
 Weapon=""
+
+[gui]
+
+fonts/dynamic_fonts/use_oversampling=false
+theme/custom="uid://cbydn2es6l7wl"
+theme/custom_font="uid://bqr5qjt5fno7i"
 
 [input]
 
@@ -288,6 +294,10 @@ ability={
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://assets/localization/localization.en.translation", "res://assets/localization/localization.ru.translation")
 
 [layer_names]
 

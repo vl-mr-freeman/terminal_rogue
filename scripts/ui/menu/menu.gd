@@ -1,27 +1,29 @@
 class_name Menu extends Control
 const FREEZE_DURATION := 0.35
 const THAW_DURATION := 0.45
-@onready var _menus: Dictionary[MenuEvents.Type, MenuScreen] = {
-	MenuEvents.Type.MAIN: $MainMenu,
-	MenuEvents.Type.INGAME: $InGameMenu,
-	MenuEvents.Type.PAUSE: $PauseMenu,
-	MenuEvents.Type.SETTINGS: $SettingsMenu,
-	MenuEvents.Type.STATISTICS: $StatisticsMenu,
-	MenuEvents.Type.GAMEOVER: $GameoverMenu,
-	MenuEvents.Type.TERMINAL: $TerminalMenu,
-}
-@onready var _paused_menus: Array[MenuEvents.Type] = [
-	MenuEvents.Type.PAUSE, MenuEvents.Type.TERMINAL, MenuEvents.Type.GAMEOVER
+const FROZEN_MENUS: Array[MenuEvents.Type] = [
+	MenuEvents.Type.PAUSE, MenuEvents.Type.TERMINAL, MenuEvents.Type.GAMEOVER,
 ]
+const HOLD_MENUS: Array[MenuEvents.Type] = [MenuEvents.Type.SETTINGS, MenuEvents.Type.STATISTICS]
+@onready var _menus: Dictionary[MenuEvents.Type, MenuScreen] = {
+	MenuEvents.Type.MAIN: $CanvasLayer/MainMenu,
+	MenuEvents.Type.INGAME: $CanvasLayer/InGameMenu,
+	MenuEvents.Type.PAUSE: $CanvasLayer/PauseMenu,
+	MenuEvents.Type.SETTINGS: $CanvasLayer/SettingsMenu,
+	MenuEvents.Type.STATISTICS: $CanvasLayer/StatisticsMenu,
+	MenuEvents.Type.GAMEOVER: $CanvasLayer/GameoverMenu,
+	MenuEvents.Type.TERMINAL: $CanvasLayer/TerminalMenu,
+}
 
 var _base: MenuEvents.Type = MenuEvents.Type.MAIN
-var _overlay: MenuEvents.Type = MenuEvents.Type.NONE
+var _stack: Array[MenuEvents.Type] = []
 var _leaving := false
-var _gameplay_locked := true
 
 
 func _ready() -> void:
 	MenuEvents.menu_requested.connect(_on_menu_requested)
+	GameEvents.game_mode_selected.connect(_on_game_mode_selected)
+	MenuEvents.menu_back_requested.connect(_on_menu_back_requested)
 	TimeScale.froze.connect(_on_time_scale_froze)
 	GameEvents.quit_requested.connect(_on_quit_requested)
 	GameEvents.restart_requested.connect(_on_restart_requested)
@@ -34,37 +36,54 @@ func _ready() -> void:
 	GameEvents.gameplay_locked.emit()
 
 
-func _on_menu_requested(type: MenuEvents.Type, overlay := false) -> void:
-	if type == MenuEvents.Type.NONE or _leaving:
+## Выбор режима — единственная точка старта игры: разблокируем геймплей
+## (спавн врагов, управление) и открываем HUD. Из главного меню и его
+## подменю (настройки, статистика) мир по-прежнему не стартует.
+func _on_game_mode_selected(_mode: StringName) -> void:
+	if _leaving:
 		return
-	if overlay:
-		_toggle_overlay(type)
-	else:
-		_open_base(type)
+	GameEvents.gameplay_unlocked.emit()
+	_base = MenuEvents.Type.INGAME
+	_stack.clear()
+	_apply()
 
 
-func _open_base(type: MenuEvents.Type) -> void:
+func _on_menu_requested(type: MenuEvents.Type) -> void:
+	if type == MenuEvents.Type.NONE or _leaving or type == _base:
+		return
+	_stack.append(_base)
 	_base = type
-	_overlay = MenuEvents.Type.NONE
 	_apply()
 
 
-func _toggle_overlay(type: MenuEvents.Type) -> void:
-	_overlay = MenuEvents.Type.NONE if _overlay == type else type
+func _on_menu_back_requested() -> void:
+	if _leaving:
+		return
+	var target: MenuEvents.Type = _stack.pop_back() if not _stack.is_empty() else _fallback_menu()
+	if target == MenuEvents.Type.NONE or target == _base:
+		return
+	_base = target
 	_apply()
+
+
+func _fallback_menu() -> MenuEvents.Type:
+	match _base:
+		MenuEvents.Type.PAUSE, MenuEvents.Type.TERMINAL:
+			return MenuEvents.Type.INGAME
+		_:
+			return MenuEvents.Type.MAIN
 
 
 func _apply() -> void:
 	for id in _menus:
-		_menus[id].set_target(id == _base or id == _overlay)
+		_menus[id].set_target(id == _base)
 	_apply_time_state()
 
 
 func _apply_time_state() -> void:
-	if _gameplay_locked and _base != MenuEvents.Type.MAIN:
-		_gameplay_locked = false
-		GameEvents.gameplay_unlocked.emit()
-	var should_freeze: bool = _base in _paused_menus
+	var below: MenuEvents.Type = _stack.back() if not _stack.is_empty() else MenuEvents.Type.NONE
+	var should_freeze: bool = _base in FROZEN_MENUS \
+			or (_base in HOLD_MENUS and below in FROZEN_MENUS)
 	if should_freeze:
 		if get_tree().paused:
 			return
@@ -75,7 +94,8 @@ func _apply_time_state() -> void:
 
 
 func _on_time_scale_froze() -> void:
-	if _base in _paused_menus:
+	if _base in FROZEN_MENUS or (_base in HOLD_MENUS and not _stack.is_empty()
+			and _stack.back() in FROZEN_MENUS):
 		get_tree().paused = true
 
 
@@ -92,7 +112,7 @@ func _fade_menus_and_evaporate() -> void:
 		return
 	_leaving = true
 	_base = MenuEvents.Type.NONE
-	_overlay = MenuEvents.Type.NONE
+	_stack.clear()
 	for id in _menus:
 		_menus[id].set_target(false)
 	GameEvents.world_evaporate_requested.emit()

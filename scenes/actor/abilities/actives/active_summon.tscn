@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c7ey0py772cwa"]
+
+[ext_resource type="Script" uid="uid://3fmstc7mpun8" path="res://scripts/actor/abilities/active_summon.gd" id="1_effect"]
+[ext_resource type="PackedScene" path="res://scenes/actor/ally/ally.tscn" id="3_robot"]
+[ext_resource type="PackedScene" uid="uid://cmddss8kmmnro" path="res://scenes/weapon/mp5.tscn" id="4_fallback"]
+[ext_resource type="Texture2D" uid="uid://c48vdltfl4y1y" path="res://assets/sprites/abilities/green/active/active_summon.tres" id="5_1hct7"]
+[ext_resource type="Texture2D" uid="uid://dihonjx2ghxlg" path="res://assets/sprites/effects/abilities/summon.png" id="fx_boot"]
+
+[node name="ActiveSummon" type="Node" unique_id=1125618423]
+script = ExtResource("1_effect")
+robot_scene = ExtResource("3_robot")
+fallback_weapon = ExtResource("4_fallback")
+boot_sheet = ExtResource("fx_boot")
+reward_id = "summon"
+icon = ExtResource("5_1hct7")
+duration = 12.0
+cooldown = 20.0

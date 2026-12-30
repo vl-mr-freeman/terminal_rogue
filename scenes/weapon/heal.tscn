@@ -1,17 +1,8 @@
 [gd_scene format=3 uid="uid://d0nd53swmei6m"]
 
 [ext_resource type="Script" uid="uid://q8kdlvcpfxun" path="res://scripts/weapon/heal.gd" id="1_mcyp3"]
-[ext_resource type="Shader" uid="uid://dumbdqgihw1qe" path="res://assets/shaders/outline.gdshader" id="2_gosym"]
 [ext_resource type="Texture2D" uid="uid://dh8pdj5h0wiu" path="res://assets/sprites/weapon/heal.png" id="2_mcyp3"]
-[ext_resource type="Script" path="res://scripts/utils/actor_floor_glitch.gd" id="glfloor_scr"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ly1a2"]
-resource_local_to_scene = true
-shader = ExtResource("2_gosym")
-shader_parameter/outline_color = Color(1, 1, 1, 1)
-shader_parameter/blink_color = Color(0, 0, 0, 1)
-shader_parameter/blink_intensity = 0.0
-shader_parameter/outline_thickness = 1.0
+[ext_resource type="Script" uid="uid://xni0kypvdsph" path="res://scripts/utils/actor_floor_glitch.gd" id="glfloor_scr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gosym"]
 radius = 17.5
@@ -53,27 +44,26 @@ _data = {
 &"RESET": SubResource("Animation_c5jdn")
 }
 
-[node name="Heal" type="Node2D"]
+[node name="Heal" type="Node2D" unique_id=1403268398]
 y_sort_enabled = true
 script = ExtResource("1_mcyp3")
 heal = 125
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-material = SubResource("ShaderMaterial_ly1a2")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1951137640]
 texture = ExtResource("2_mcyp3")
 
-[node name="Area2D (Collider)" type="Area2D" parent="."]
+[node name="Area2D (Collider)" type="Area2D" parent="." unique_id=373408662]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)"]
+[node name="CollisionShape2D (Collider)" type="CollisionShape2D" parent="Area2D (Collider)" unique_id=1068947624]
 position = Vector2(0, 0.5)
 shape = SubResource("CircleShape2D_gosym")
 
-[node name="FloorGlitch" type="Node" parent="."]
+[node name="FloorGlitch" type="Node" parent="." unique_id=1245040939]
 script = ExtResource("glfloor_scr")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=778067149]
 libraries/ = SubResource("AnimationLibrary_i4cfg")
 autoplay = &"Idle"
 

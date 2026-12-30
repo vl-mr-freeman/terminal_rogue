@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d0wm6veu4ue70"]
+
+[ext_resource type="Script" uid="uid://b3p40pfmmgw3c" path="res://scripts/actor/abilities/active_makedonian.gd" id="1_effect"]
+[ext_resource type="Texture2D" uid="uid://l80acqio56bf" path="res://assets/sprites/abilities/green/active/active_makedonian.tres" id="2_8aoic"]
+
+[node name="ActiveMakedonian" type="Node" unique_id=774537991]
+script = ExtResource("1_effect")
+reward_id = "makedonian"
+icon = ExtResource("2_8aoic")

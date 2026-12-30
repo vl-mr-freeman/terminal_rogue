@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://belc2305osqkn"]
 
 [ext_resource type="Script" uid="uid://dgsqkrwjpcql0" path="res://scripts/actor/abilities/passives/passive_vampirism.gd" id="1_aviv3"]
-[ext_resource type="Texture2D" uid="uid://7axtcc55r5a2" path="res://assets/sprites/abilities/passive/passive_vampirism.png" id="2_3qkte"]
-[ext_resource type="Texture2D" uid="uid://dfn0s8fkw2ukw" path="res://assets/sprites/ui/abilities/passive/passive_vampirism.png" id="9_uiicon"]
+[ext_resource type="Texture2D" uid="uid://cf0qlxuks4xtg" path="res://assets/sprites/abilities/white/passive/passive_vampirism.tres" id="2_3qkte"]
+[ext_resource type="Texture2D" uid="uid://w8ptnnb2kqje" path="res://assets/sprites/abilities/green/passive/passive_vampirism.tres" id="3_3qkte"]
 
-[node name="PassiveVampirism" type="Node"]
+[node name="PassiveVampirism" type="Node" unique_id=1960020582]
 script = ExtResource("1_aviv3")
 icon = ExtResource("2_3qkte")
-ui_icon = ExtResource("9_uiicon")
+ui_icon = ExtResource("3_3qkte")

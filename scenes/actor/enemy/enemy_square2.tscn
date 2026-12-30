@@ -1,20 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://cr0vwgjpvbubd"]
+[gd_scene format=3 uid="uid://cr0vwgjpvbubd"]
 
 [ext_resource type="PackedScene" uid="uid://c3nemybase01" path="res://scenes/actor/enemy/enemy_base.tscn" id="1_base"]
-[ext_resource type="SpriteFrames" path="res://scenes/actor/enemy/frames/frames_enemy_square2.tres" id="2_frames"]
-[ext_resource type="Texture2D" uid="uid://wldsh1pmjgg1" path="res://assets/sprites/shield/shield_red_small.png" id="3_shield"]
+[ext_resource type="SpriteFrames" uid="uid://brsbv76scfsw2" path="res://scenes/actor/enemy/frames/frames_enemy_square2.tres" id="2_frames"]
+[ext_resource type="Texture2D" uid="uid://ibs28shitt0j" path="res://assets/sprites/shield/shield_small_red.tres" id="3_labux"]
 
-[node name="Enemy Controller" instance=ExtResource("1_base")]
+[node name="Enemy Controller" unique_id=549798417 instance=ExtResource("1_base")]
 speed = 125.0
 
-[node name="AnimatedSprite2D" parent="." index="2"]
+[node name="AnimatedSprite2D" parent="." index="2" unique_id=454942632]
 sprite_frames = ExtResource("2_frames")
 
-[node name="Shield" parent="." index="5"]
-texture = ExtResource("3_shield")
+[node name="Shield" parent="." index="5" unique_id=348747349]
+texture = ExtResource("3_labux")
 
-[node name="ActorHealth" parent="." index="8"]
-_health_max = 40.0
-
-[node name="ActorAimer" parent="." index="10"]
+[node name="ActorAimer" parent="." index="11" unique_id=2126989213]
 rotation_speed = 5.0

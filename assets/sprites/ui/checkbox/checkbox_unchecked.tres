@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://d250smyqdv81j"]
+
+[ext_resource type="Texture2D" uid="uid://guqcjpas2qdo" path="res://assets/sprites/ui/checkbox/checkboxes.png" id="1_1jvtb"]
+
+[resource]
+atlas = ExtResource("1_1jvtb")
+region = Rect2(0, 16, 32, 16)

@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://bpun8ju2jfgab"
+path="res://.godot/imported/as_ui_rejected.sfxr-daf374ad57f7d405e26eef99cf9ef858.sample"
+
+[deps]
+
+source_file="res://assets/audio/ui/as_ui_rejected.sfxr"
+dest_files=["res://.godot/imported/as_ui_rejected.sfxr-daf374ad57f7d405e26eef99cf9ef858.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

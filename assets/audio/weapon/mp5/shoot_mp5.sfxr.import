@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://cuq0cxgfaa8e0"
+path="res://.godot/imported/shoot_mp5.sfxr-a5c4d590138b89468032b17fcaabfd19.sample"
+
+[deps]
+
+source_file="res://assets/audio/weapon/mp5/shoot_mp5.sfxr"
+dest_files=["res://.godot/imported/shoot_mp5.sfxr-a5c4d590138b89468032b17fcaabfd19.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

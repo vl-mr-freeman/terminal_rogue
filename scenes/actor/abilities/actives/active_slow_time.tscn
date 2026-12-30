@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://0hnwy80fksnp"]
 
-[ext_resource type="Script" path="res://scripts/actor/abilities/actives/active_slow_time.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/active/ability_slow_time.png" id="2"]
-[node name="ActiveSlowTime" type="Node"]
+[ext_resource type="Script" uid="uid://b1aomd65j0w42" path="res://scripts/actor/abilities/actives/active_slow_time.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bq1tadkg2vmul" path="res://assets/sprites/abilities/green/active/active_slow_time.tres" id="2_qruvt"]
+
+[node name="ActiveSlowTime" type="Node" unique_id=1969153848]
 script = ExtResource("1")
 reward_id = "slow_time"
-icon = ExtResource("2")
-duration = 5.0
+icon = ExtResource("2_qruvt")
 cooldown = 20.0

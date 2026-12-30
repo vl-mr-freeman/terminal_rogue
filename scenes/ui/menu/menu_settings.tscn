@@ -1,271 +1,241 @@
 [gd_scene format=3 uid="uid://bea5pe1oljiw5"]
 
 [ext_resource type="Script" uid="uid://dkhqfvlydgigh" path="res://scripts/ui/menu/settings_menu.gd" id="1_x2hje"]
-[ext_resource type="Material" uid="uid://ddmxg5f5627px" path="res://assets/materials/rain_glitch_ui_background.tres" id="2_h271e"]
-[ext_resource type="Texture2D" uid="uid://dbxh8alx2ajt8" path="res://assets/sprites/ui/slider/slider_grabber.png" id="2_mhswj"]
-[ext_resource type="Texture2D" uid="uid://h7vtr27nair8" path="res://assets/sprites/ui/slider/slider_track.png" id="3_x3vyp"]
-[ext_resource type="Texture2D" uid="uid://dlju4rbcxmg8y" path="res://assets/sprites/ui/texture/volume.png" id="4_0b1cv"]
-[ext_resource type="Material" uid="uid://boxwpu4cbhgvo" path="res://assets/materials/rain_glitch_ui_texture.tres" id="4_7dpwb"]
-[ext_resource type="Texture2D" uid="uid://diedo28myfwe0" path="res://assets/sprites/ui/background/background.png" id="5_148am"]
-[ext_resource type="Texture2D" uid="uid://c0d851ggkrxu6" path="res://assets/sprites/ui/texture/vfx.png" id="5_ywggk"]
-[ext_resource type="Texture2D" uid="uid://bv0srn7cxevrl" path="res://assets/sprites/ui/texture/gear.png" id="6_jv11q"]
-[ext_resource type="Material" path="res://assets/materials/rain_glitch_ui_text.tres" id="6_n7qrg"]
-[ext_resource type="Texture2D" uid="uid://h5g7muluabpr" path="res://assets/sprites/ui/texture/music.png" id="6_ngbvi"]
-[ext_resource type="Texture2D" uid="uid://ds3k51m8j3iys" path="res://assets/sprites/ui/texture/vibration.png" id="8_mishw"]
-[ext_resource type="Texture2D" uid="uid://d3ynqkd1f6ee8" path="res://assets/sprites/ui/frame/input_frame.png" id="9_nick"]
-[ext_resource type="FontFile" uid="uid://bqr5qjt5fno7i" path="res://assets/fonts/TerminalRogue-Regular.ttf" id="10_nick"]
-[ext_resource type="Texture2D" uid="uid://dpdfqk48na3o5" path="res://assets/sprites/ui/texture/sfx.png" id="11_4rkto"]
-[ext_resource type="AudioBusLayout" uid="uid://bnai447prvu75" path="res://assets/audio/audio_layout.tres" id="11_bus"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0b1cv"]
-texture = ExtResource("3_x3vyp")
-expand_margin_top = 6.0
-expand_margin_bottom = 6.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ywggk"]
-texture = ExtResource("3_x3vyp")
-expand_margin_top = 6.0
-expand_margin_bottom = 6.0
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nick"]
+[ext_resource type="Texture2D" uid="uid://cbpqj468q3ckm" path="res://assets/sprites/ui/texture/button/icon_gear.tres" id="5_4rkto"]
+[ext_resource type="Texture2D" uid="uid://c1bx38g6ol158" path="res://assets/sprites/ui/texture/button/icon_cross.tres" id="6_jv11q"]
+[ext_resource type="Texture2D" uid="uid://0rk3wjalmu8v" path="res://assets/sprites/ui/texture/sound/icon_volume.tres" id="9_4rkto"]
+[ext_resource type="Texture2D" uid="uid://db2gkqrkyn34l" path="res://assets/sprites/ui/texture/sound/icon_music.tres" id="10_4rkto"]
+[ext_resource type="Texture2D" uid="uid://b615um5w3gakl" path="res://assets/sprites/ui/texture/sound/icon_vfx.tres" id="11_148am"]
+[ext_resource type="Texture2D" uid="uid://bxknuingyxru8" path="res://assets/sprites/ui/texture/button/icon_user.tres" id="11_b26v6"]
+[ext_resource type="Texture2D" uid="uid://q5jhqnld3dto" path="res://assets/sprites/ui/texture/flags/flag_usa.tres" id="11_nc2ap"]
+[ext_resource type="Texture2D" uid="uid://dujvjyxqmw8li" path="res://assets/sprites/ui/texture/sound/icon_sfx.tres" id="12_4rkto"]
+[ext_resource type="Texture2D" uid="uid://bxboc3niykpus" path="res://assets/sprites/ui/texture/flags/flag_russia.tres" id="12_b26v6"]
+[ext_resource type="Texture2D" uid="uid://bguvybxwbdv75" path="res://assets/sprites/ui/texture/sound/icon_vibration.tres" id="13_4rkto"]
+[ext_resource type="Material" uid="uid://dq8m2xmatr1x" path="res://resources/materials/m_matrix_ui.tres" id="1_uimat"]
 
 [node name="Control (MenuSettings)" type="Control" unique_id=416807894]
+material = ExtResource("1_uimat")
 process_mode = 3
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_x2hje")
-bus_layout = ExtResource("11_bus")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=703378382]
-
-[node name="NinePatchRect (Background)" type="NinePatchRect" parent="CanvasLayer" unique_id=681315870]
-material = ExtResource("2_h271e")
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -104.0
-offset_top = -94.0
-offset_right = 104.0
-offset_bottom = 94.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("5_148am")
-region_rect = Rect2(0, 0, 32, 32)
-patch_margin_left = 16
-patch_margin_top = 16
-patch_margin_right = 16
-patch_margin_bottom = 6
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1708210624]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = -86.0
-offset_right = 69.99994
-offset_bottom = -63.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect (Icon)" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=2068296848]
-custom_minimum_size = Vector2(23, 23)
-custom_maximum_size = Vector2(23, 23)
-layout_mode = 2
-texture = ExtResource("6_jv11q")
-
-[node name="Lable (Name)" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1524341745]
-material = ExtResource("6_n7qrg")
-custom_minimum_size = Vector2(112, 19)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.5372549, 0.8, 0.5372549, 1)
-theme_override_colors/font_outline_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
-theme_override_fonts/font = ExtResource("10_nick")
-theme_override_font_sizes/font_size = 18
-text = "Settings"
-horizontal_alignment = 1
-uppercase = true
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1474966727]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -90.0
-offset_top = -62.0
-offset_right = 88.00189
-offset_bottom = 85.000305
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="HBoxContainer (Master)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1110724049]
-custom_minimum_size = Vector2(144, 18)
-layout_mode = 2
-
-[node name="TextureRect (Master)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Master)" unique_id=474772953]
-material = ExtResource("4_7dpwb")
-layout_mode = 2
-texture = ExtResource("4_0b1cv")
-
-[node name="MasterVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Master)" unique_id=1576371844]
-material = ExtResource("4_7dpwb")
-custom_minimum_size = Vector2(144, 18)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(2, 2)
-theme_override_icons/grabber = ExtResource("2_mhswj")
-theme_override_icons/grabber_highlight = ExtResource("2_mhswj")
-theme_override_styles/slider = SubResource("StyleBoxTexture_0b1cv")
-max_value = 1.0
-step = 0.1
-value = 1.0
-metadata/_edit_use_anchors_ = true
-
-[node name="HBoxContainer (Music)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=25210396]
-custom_minimum_size = Vector2(144, 18)
-layout_mode = 2
-
-[node name="TextureRect (Music)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Music)" unique_id=141785405]
-material = ExtResource("4_7dpwb")
-layout_mode = 2
-texture = ExtResource("6_ngbvi")
-
-[node name="MusicVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Music)" unique_id=1961764844]
-material = ExtResource("4_7dpwb")
-custom_minimum_size = Vector2(144, 18)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(1, 2)
-theme_override_icons/grabber = ExtResource("2_mhswj")
-theme_override_icons/grabber_highlight = ExtResource("2_mhswj")
-theme_override_styles/slider = SubResource("StyleBoxTexture_ywggk")
-max_value = 1.0
-step = 0.1
-value = 1.0
-metadata/_edit_use_anchors_ = true
-
-[node name="HBoxContainer (Effects)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1989411757]
-custom_minimum_size = Vector2(144, 18)
-layout_mode = 2
-
-[node name="TextureRect (Effects)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Effects)" unique_id=138579035]
-material = ExtResource("4_7dpwb")
-layout_mode = 2
-texture = ExtResource("5_ywggk")
-
-[node name="EffectsVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Effects)" unique_id=2010190226]
-material = ExtResource("4_7dpwb")
-custom_minimum_size = Vector2(144, 18)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 2)
-theme_override_icons/grabber = ExtResource("2_mhswj")
-theme_override_icons/grabber_highlight = ExtResource("2_mhswj")
-theme_override_styles/slider = SubResource("StyleBoxTexture_ywggk")
-max_value = 1.0
-step = 0.1
-value = 1.0
-metadata/_edit_use_anchors_ = true
-
-[node name="HBoxContainer (SFX)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1516944639]
-custom_minimum_size = Vector2(144, 18)
-layout_mode = 2
-
-[node name="TextureRect (SFX)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (SFX)" unique_id=152299069]
-material = ExtResource("4_7dpwb")
-layout_mode = 2
-texture = ExtResource("11_4rkto")
-
-[node name="SfxVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (SFX)" unique_id=660138615]
-material = ExtResource("4_7dpwb")
-custom_minimum_size = Vector2(144, 18)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(2, 2)
-theme_override_icons/grabber = ExtResource("2_mhswj")
-theme_override_icons/grabber_highlight = ExtResource("2_mhswj")
-theme_override_styles/slider = SubResource("StyleBoxTexture_0b1cv")
-max_value = 1.0
-step = 0.1
-value = 1.0
-metadata/_edit_use_anchors_ = true
-
-[node name="HBoxContainer (Vibration)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1655538859]
-custom_minimum_size = Vector2(144, 18)
-layout_mode = 2
-
-[node name="TextureRect (Vibration)" type="TextureRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)" unique_id=1547921225]
-material = ExtResource("4_7dpwb")
-layout_mode = 2
-texture = ExtResource("8_mishw")
-
-[node name="VibrationVolume" type="HSlider" parent="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)" unique_id=712321707]
-material = ExtResource("4_7dpwb")
-custom_minimum_size = Vector2(144, 18)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(3, 2)
-theme_override_icons/grabber = ExtResource("2_mhswj")
-theme_override_icons/grabber_highlight = ExtResource("2_mhswj")
-theme_override_styles/slider = SubResource("StyleBoxTexture_ywggk")
-max_value = 1.0
-step = 0.1
-value = 1.0
-metadata/_edit_use_anchors_ = true
-
-[node name="HBoxContainer (Nickname)" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1052564875]
-custom_minimum_size = Vector2(144, 20)
-layout_mode = 2
-
-[node name="NicknameFrame" type="NinePatchRect" parent="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)" unique_id=978744119]
-material = ExtResource("4_7dpwb")
-layout_mode = 2
-size_flags_horizontal = 3
-texture = ExtResource("9_nick")
-patch_margin_left = 4
-patch_margin_top = 4
-patch_margin_right = 4
-patch_margin_bottom = 4
-
-[node name="NicknameEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)/NicknameFrame" unique_id=413604645]
-material = ExtResource("4_7dpwb")
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 4.0
-offset_top = -2.0
-offset_right = -4.0
-offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.537255, 0.8, 0.537255, 1)
-theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
-theme_override_colors/font_placeholder_color = Color(0.537255, 0.8, 0.537255, 0.4)
-theme_override_colors/caret_color = Color(0.537255, 0.8, 0.537255, 1)
-theme_override_colors/selection_color = Color(0.537255, 0.8, 0.537255, 0.3)
-theme_override_fonts/font = ExtResource("10_nick")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxEmpty_nick")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_nick")
+mouse_filter = 2
+script = ExtResource("1_x2hje")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1566874849]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=341211680]
+use_parent_material = true
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1622526047]
+use_parent_material = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="HBoxContainer (Title)" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=373725556]
+use_parent_material = true
+custom_minimum_size = Vector2(0, 32)
+custom_maximum_size = Vector2(-1, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="TextureRect (Title Icon)" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer (Title)" unique_id=75426221]
+use_parent_material = true
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("5_4rkto")
+
+[node name="Label (Title Name)" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer (Title)" unique_id=1798267651]
+use_parent_material = true
+custom_minimum_size = Vector2(-1, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+translation_context = &"MENU_SETTINGS"
+text = "MENU_SETTINGS"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Button (Close)" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer (Title)" unique_id=352911625]
+use_parent_material = true
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+icon = ExtResource("6_jv11q")
+flat = true
+icon_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=534157999]
+use_parent_material = true
+custom_minimum_size = Vector2(256, 208)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer (Volume)" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1474966727]
+use_parent_material = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer (Master)" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)" unique_id=1110724049]
+use_parent_material = true
+custom_minimum_size = Vector2(144, 18)
+layout_mode = 2
+
+[node name="TextureRect (Master)" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (Master)" unique_id=474772953]
+use_parent_material = true
+custom_minimum_size = Vector2(32, 24)
+layout_mode = 2
+texture = ExtResource("9_4rkto")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="MasterVolume" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (Master)" unique_id=1576371844]
+use_parent_material = true
+custom_minimum_size = Vector2(144, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.1
+value = 0.5
+
+[node name="HBoxContainer (Music)" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)" unique_id=25210396]
+use_parent_material = true
+custom_minimum_size = Vector2(144, 18)
+layout_mode = 2
+
+[node name="TextureRect (Music)" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (Music)" unique_id=141785405]
+use_parent_material = true
+custom_minimum_size = Vector2(32, 24)
+layout_mode = 2
+texture = ExtResource("10_4rkto")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="MusicVolume" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (Music)" unique_id=1961764844]
+use_parent_material = true
+custom_minimum_size = Vector2(144, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="HBoxContainer (Effects)" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)" unique_id=1989411757]
+use_parent_material = true
+custom_minimum_size = Vector2(144, 18)
+layout_mode = 2
+
+[node name="TextureRect (Effects)" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (Effects)" unique_id=138579035]
+use_parent_material = true
+custom_minimum_size = Vector2(32, 24)
+layout_mode = 2
+texture = ExtResource("11_148am")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="EffectsVolume" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (Effects)" unique_id=2010190226]
+use_parent_material = true
+custom_minimum_size = Vector2(144, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="HBoxContainer (SFX)" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)" unique_id=1516944639]
+use_parent_material = true
+custom_minimum_size = Vector2(144, 18)
+layout_mode = 2
+
+[node name="TextureRect (SFX)" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (SFX)" unique_id=152299069]
+use_parent_material = true
+custom_minimum_size = Vector2(32, 24)
+layout_mode = 2
+texture = ExtResource("12_4rkto")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="SfxVolume" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (SFX)" unique_id=660138615]
+use_parent_material = true
+custom_minimum_size = Vector2(144, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="HBoxContainer (Vibration)" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)" unique_id=1655538859]
+use_parent_material = true
+custom_minimum_size = Vector2(144, 18)
+layout_mode = 2
+
+[node name="TextureRect (Vibration)" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (Vibration)" unique_id=1547921225]
+use_parent_material = true
+custom_minimum_size = Vector2(32, 24)
+layout_mode = 2
+texture = ExtResource("13_4rkto")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="VibrationVolume" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (Vibration)" unique_id=712321707]
+use_parent_material = true
+custom_minimum_size = Vector2(144, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="LineEdit (Nickname)" type="LineEdit" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)" unique_id=413604645]
+use_parent_material = true
+layout_mode = 2
 text = "Nick"
 max_length = 16
 emoji_menu_enabled = false
 caret_blink = true
+right_icon = ExtResource("11_b26v6")
 
-[connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Master)/MasterVolume" to="." method="_on_volume_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Music)/MusicVolume" to="." method="_on_music_volume_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Effects)/EffectsVolume" to="." method="_on_effects_volume_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (SFX)/SfxVolume" to="." method="_on_sfx_volume_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Vibration)/VibrationVolume" to="." method="_on_vibration_value_changed"]
-[connection signal="text_changed" from="CanvasLayer/VBoxContainer/HBoxContainer (Nickname)/NicknameFrame/NicknameEdit" to="." method="_on_nickname_text_changed"]
+[node name="OptionButton" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)" unique_id=1080445876]
+use_parent_material = true
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "LANG_EN"
+popup/item_0/icon = ExtResource("11_nc2ap")
+popup/item_0/id = 0
+popup/item_1/text = "LANG_RU"
+popup/item_1/icon = ExtResource("12_b26v6")
+popup/item_1/id = 1
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer (Title)/Button (Close)" to="." method="_on_button_close_pressed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (Master)/MasterVolume" to="." method="_on_volume_value_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (Music)/MusicVolume" to="." method="_on_music_volume_value_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (Effects)/EffectsVolume" to="." method="_on_effects_volume_value_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (SFX)/SfxVolume" to="." method="_on_sfx_volume_value_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/HBoxContainer (Vibration)/VibrationVolume" to="." method="_on_vibration_value_changed"]
+[connection signal="text_changed" from="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/LineEdit (Nickname)" to="." method="_on_nickname_text_changed"]
+[connection signal="item_selected" from="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer (Volume)/OptionButton" to="." method="_on_option_button_item_selected"]

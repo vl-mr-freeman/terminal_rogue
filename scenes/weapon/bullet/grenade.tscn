@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dmkdyfyqkfshg"]
 
 [ext_resource type="Script" uid="uid://calltwpwt2kbn" path="res://scripts/weapon/grenade.gd" id="1_x2p08"]
-[ext_resource type="Texture2D" uid="uid://bm8bwrhwen2wq" path="res://assets/sprites/weapon/bullet/grenade.png" id="2_x2p08"]
+[ext_resource type="Texture2D" uid="uid://dfej3pctot4qb" path="res://assets/sprites/weapon/bullet/grenade.tres" id="4_1dd5m"]
 [ext_resource type="Script" uid="uid://cc75f16fcemgr" path="res://scripts/weapon/damage_source.gd" id="90_dmg"]
-[ext_resource type="AudioStream" uid="uid://dw4l6kbmj2fhq" path="res://assets/audio/sfx/explosion.sfxr" id="91_snd"]
+[ext_resource type="AudioStream" uid="uid://dw4l6kbmj2fhq" path="res://assets/audio/sfx/as_explosion.sfxr" id="91_snd"]
 [ext_resource type="PackedScene" path="res://scenes/weapon/effect/explosion_effect.tscn" id="92_fx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hxwj"]
-size = Vector2(5, 3)
+size = Vector2(8, 6)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1wgcd"]
 radius = 25.0
@@ -16,11 +16,11 @@ radius = 25.0
 y_sort_enabled = true
 script = ExtResource("1_x2p08")
 explosion_sound = ExtResource("91_snd")
-impact_effect = ExtResource("92_fx")
 speed_range = Vector2(450, 600)
+impact_effect = ExtResource("92_fx")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1930046604]
-texture = ExtResource("2_x2p08")
+texture = ExtResource("4_1dd5m")
 
 [node name="Area2D (Collider)" type="Area2D" parent="." unique_id=69483701]
 collision_layer = 16

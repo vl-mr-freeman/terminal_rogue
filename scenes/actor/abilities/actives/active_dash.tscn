@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://tflosqp2ynin"]
+
+[ext_resource type="Script" uid="uid://c654g0hne3wfr" path="res://scripts/actor/abilities/active_dash.gd" id="1_effect"]
+[ext_resource type="Texture2D" uid="uid://dlnhwi1pwosre" path="res://assets/sprites/abilities/green/active/active_dash.tres" id="4_ihe76"]
+[ext_resource type="Texture2D" uid="uid://8bt38h1kbvp0" path="res://assets/sprites/effects/abilities/dash-arrive.png" id="fx_arrive"]
+[ext_resource type="Texture2D" uid="uid://b62pieaw81akl" path="res://assets/sprites/effects/abilities/dash-depart.png" id="fx_depart"]
+
+[node name="ActiveDash" type="Node" unique_id=368727843]
+script = ExtResource("1_effect")
+distance = 250.0
+depart_sheet = ExtResource("fx_depart")
+arrive_sheet = ExtResource("fx_arrive")
+reward_id = "dash"
+icon = ExtResource("4_ihe76")
+duration = 0.15
+cooldown = 4

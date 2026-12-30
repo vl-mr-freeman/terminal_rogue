@@ -1,0 +1,17 @@
+[remap]
+
+importer="com.timothyqiu.gdfxr.importer"
+type="AudioStreamWAV"
+uid="uid://bfbwpiqyf1yx3"
+path="res://.godot/imported/as_enemy_hit_health.sfxr-90379119c1d6f94ca80c2744383049d5.sample"
+
+[deps]
+
+source_file="res://assets/audio/enemy/as_enemy_hit_health.sfxr"
+dest_files=["res://.godot/imported/as_enemy_hit_health.sfxr-90379119c1d6f94ca80c2744383049d5.sample"]
+
+[params]
+
+loop=false
+bit_depth=0
+sample_rate=0

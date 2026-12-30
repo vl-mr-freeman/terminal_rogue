@@ -44,7 +44,6 @@ func _ready():
 	_reload_timer.timeout.connect(_on_reload_finished)
 	add_child(_reload_timer)
 	_muzzle_flash.visible = false
-	_muzzle_flash.position = muzzle.position
 
 func get_ammo() -> int:
 	return _current_ammo
@@ -109,8 +108,6 @@ func _play_muzzle_flash() -> void:
 	if _flash_tween and _flash_tween.is_valid():
 		_flash_tween.kill()
 	_muzzle_flash.visible = true
-	_muzzle_flash.position = muzzle.position
-	_muzzle_flash.rotation = 0.0
 	_muzzle_flash.modulate.a = 1.0
 	_muzzle_flash.scale = Vector2.ONE * muzzle_flash_scale
 	_flash_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
