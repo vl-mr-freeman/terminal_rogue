@@ -27,11 +27,14 @@ var effect_id: int:
 
 var _effect: ActiveEffect
 var _remaining := 0.0
+var _arena_transition := false
 @onready var _health: ActorHealth = $"../ActorHealth"
 
 
 func _ready() -> void:
 	_health.died.connect(_on_died)
+	GameEvents.battle_requested.connect(_on_battle_requested)
+	GameEvents.room_generated.connect(_on_room_generated)
 	equip_scene(initial_effect)
 
 
@@ -62,6 +65,8 @@ func equip_scene(scene: PackedScene, expected_id := "") -> bool:
 
 func activate() -> bool:
 	if not can_use or not _effect or _health.is_dead() or get_tree().paused:
+		return false
+	if _arena_transition and _effect is ActiveDash:
 		return false
 	if not _effect.try_start(get_parent() as ActorMovement):
 		return false
@@ -117,5 +122,18 @@ func _on_died(_source: ActorHealth, _allow_chain: bool) -> void:
 	phase_changed.emit(false, false)
 
 
+func _on_battle_requested() -> void:
+	_arena_transition = true
+	if is_active and _effect is ActiveDash:
+		_finish_action()
+
+
+func _on_room_generated(_room_index: int, _center: Vector2, _spawn_points: Array[Vector2]) -> void:
+	_arena_transition = false
+
+
 func _exit_tree() -> void:
+	GameEvents.battle_requested.disconnect(_on_battle_requested)
+	GameEvents.room_generated.disconnect(_on_room_generated)
+	_arena_transition = false
 	_cancel()
